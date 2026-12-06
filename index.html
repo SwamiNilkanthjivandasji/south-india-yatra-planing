@@ -7,19 +7,24 @@
 <title>યાત્રા આયોજક – ટાઇમટેબલ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Bhujmandir-Hari.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Bhujmandir-Hari-B.ttf" as="font" type="font/ttf" crossorigin>
+<!-- બેકઅપ ફોન્ટ: Bhujmandir Hari માં ન હોય તેવા ચિહ્નો (→ • ✓) માટે -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Cpath d='M32 12c5 7 5 12 0 17-5-5-5-10 0-17z' fill='%23E8891C'/%3E%3Cpath d='M12 34h40c-2 10-10 16-20 16S14 44 12 34z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:'Bhujmandir Hari';src:url('fonts/Bhujmandir-Hari.ttf') format('truetype');font-weight:300 500;font-display:swap;size-adjust:116%}
+@font-face{font-family:'Bhujmandir Hari';src:url('fonts/Bhujmandir-Hari-B.ttf') format('truetype');font-weight:600 900;font-display:swap;size-adjust:111%}
 :root{
   --maroon:#7A1F2B; --maroon-d:#5C1520; --saffron:#E8891C; --saffron-l:#FDF0E1; --gold:#C9A227;
   --bg:#F7F3EE; --card:#FFFFFF; --ink:#2A1E1A; --muted:#6F625C; --line:#E8DFD6; --line2:#F1EAE3;
   --ok:#2E7D32; --warn:#B45309; --danger:#B91C1C; --blue:#2F6FB0;
   --r:14px; --sh:0 1px 2px rgba(60,30,20,.06),0 4px 16px rgba(60,30,20,.06);
-  --font:'Noto Sans Gujarati','Mukta Vaani',system-ui,sans-serif; --serif:'Noto Serif Gujarati','Noto Sans Gujarati',serif;
+  --font:'Bhujmandir Hari','Noto Sans Gujarati',system-ui,sans-serif; --serif:'Bhujmandir Hari','Noto Sans Gujarati',serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
@@ -29,17 +34,17 @@ button{cursor:pointer}
 .appbar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
-.brand h1{font-family:var(--serif);font-size:19px;margin:0;line-height:1.15;white-space:nowrap}
-.brand small{display:block;font-size:12px;opacity:.8;font-family:var(--font)}
+.brand h1{font-family:var(--serif);font-size:21px;margin:0;line-height:1.15;white-space:nowrap}
+.brand small{display:block;font-size:13.5px;opacity:.8;font-family:var(--font)}
 .spacer{flex:1}
-.ab-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 12px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.ab-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15.5px;white-space:nowrap}
 .ab-btn:hover{background:rgba(255,255,255,.2)}
 .ab-btn.primary{background:var(--saffron);color:#fff}
 .ab-btn.primary:hover{background:#d97b12}
 .ab-btn:disabled{opacity:.4;cursor:default}
 .ab-btn svg{width:18px;height:18px}
 .tabs{max-width:1100px;margin:0 auto;display:flex;gap:4px;padding:0 10px}
-.tab{border:0;background:none;color:rgba(255,255,255,.75);padding:9px 14px 11px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;display:flex;gap:6px;align-items:center}
+.tab{border:0;background:none;color:rgba(255,255,255,.8);padding:9px 14px 11px;font-weight:700;font-size:16.5px;border-bottom:3px solid transparent;display:flex;gap:6px;align-items:center}
 .tab.on{color:#fff;border-color:var(--saffron)}
 .tab svg{width:17px;height:17px}
 
@@ -49,18 +54,18 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line2)}
 .settings{padding:16px;display:grid;grid-template-columns:repeat(12,1fr);gap:12px 14px;margin-bottom:14px}
 .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
-.fld label{font-size:13px;color:var(--muted);font-weight:600}
-.in,select.in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;transition:border .15s,box-shadow .15s;font-size:15px}
+.fld label{font-size:14.5px;color:var(--muted);font-weight:600}
+.in,select.in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;transition:border .15s,box-shadow .15s;font-size:16.5px}
 .in:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(232,137,28,.15)}
 .c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c12{grid-column:span 12}.c8{grid-column:span 8}
 .yatra-pick{display:flex;gap:8px;align-items:center}
 .switches{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;user-select:none}
 .sw input{appearance:none;width:38px;height:22px;border-radius:20px;background:#D9CFC6;position:relative;transition:.2s;cursor:pointer;flex:none}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .sw input:checked{background:var(--ok)}
 .sw input:checked::after{left:19px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:15.5px;white-space:nowrap}
 .btn:hover{border-color:#d6c8bb;background:#FCFAF7}
 .btn svg{width:17px;height:17px}
 .btn.pri{background:var(--maroon);border-color:var(--maroon);color:#fff}
@@ -69,18 +74,18 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.ghost:hover{background:var(--line2)}
 .btn.danger{color:var(--danger)}
-.btn.sm{padding:5px 9px;font-size:13px;border-radius:8px}
+.btn.sm{padding:5px 10px;font-size:14.5px;border-radius:8px}
 .icon-btn{border:0;background:transparent;width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;color:var(--muted);flex:none}
 .icon-btn:hover{background:var(--line2);color:var(--ink)}
 .icon-btn svg{width:18px;height:18px}
 
 /* ---------- Summary strip ---------- */
 .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:15px;font-weight:600;color:var(--muted)}
 .pill b{color:var(--ink)}
 .daynav{position:sticky;top:104px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 6px;background:var(--bg);scrollbar-width:none}
 .daynav::-webkit-scrollbar{display:none}
-.daynav button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:4px 12px;font-size:13.5px;font-weight:700;color:var(--maroon)}
+.daynav button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--maroon)}
 .daynav button:hover{border-color:var(--saffron)}
 .toolbar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}
 
@@ -97,30 +102,30 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
 .date-edit input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .date-edit svg{width:15px;height:15px}
 .wk{font-weight:600;color:var(--muted);font-size:15px}
-.day-sub{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+.day-sub{font-size:14.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
 .chev{transition:transform .2s}
 .day.closed .chev{transform:rotate(-90deg)}
 .day.closed .day-b{display:none}
 .day-b{padding:8px 10px 12px}
 .stayrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:4px 4px 10px;border-bottom:1px dashed var(--line);margin-bottom:6px}
-.stayrow label{font-size:13px;font-weight:700;color:var(--muted)}
+.stayrow label{font-size:14.5px;font-weight:700;color:var(--muted)}
 .stayrow .in{max-width:260px;padding:6px 10px}
 
 .item{display:grid;grid-template-columns:150px 1fr 82px 200px 36px;gap:8px;align-items:center;padding:6px 4px 6px 10px;border-radius:10px;position:relative}
 .item:hover{background:#FCFAF7}
 .item::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--cat,#cbbdb0)}
 .item .in{padding:7px 9px}
-.ihead{display:grid;grid-template-columns:150px 1fr 82px 200px 36px;gap:8px;padding:2px 4px 2px 10px;font-size:12px;font-weight:700;color:var(--muted)}
+.ihead{display:grid;grid-template-columns:150px 1fr 82px 200px 36px;gap:8px;padding:2px 4px 2px 10px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .tbtn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;min-height:44px;text-align:left;line-height:1.25;width:100%}
 .tbtn:hover{border-color:var(--saffron)}
-.tbtn small{font-size:11.5px;color:var(--muted);font-weight:600}
-.tbtn span{font-weight:700;font-size:15px;white-space:nowrap}
+.tbtn small{font-size:13px;color:var(--muted);font-weight:600}
+.tbtn span{font-weight:700;font-size:16.5px;white-space:nowrap}
 .tbtn.empty{border-style:dashed;border-color:#E5B98A;color:var(--warn);background:#FFFBF5}
 .tbtn .pin{color:var(--blue)}
 .km-in{text-align:center}
 textarea.in.det{resize:none;overflow:hidden;min-height:40px;line-height:1.4;display:block}
 .add-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 4px 2px}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 11px;font-size:13.5px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:15px;font-weight:600}
 .chip:hover{border-color:var(--saffron);background:var(--saffron-l)}
 .chip svg{width:15px;height:15px}
 .chip.main{background:var(--maroon);color:#fff;border-color:var(--maroon)}
@@ -132,7 +137,7 @@ textarea.in.det{resize:none;overflow:hidden;min-height:40px;line-height:1.4;disp
 .ptabs .chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
 .panel{padding:16px;margin-bottom:14px}
 .panel h3{margin:0 0 4px;font-family:var(--serif);font-size:18px;color:var(--maroon)}
-.panel p.hint{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.panel p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
 .addform{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:8px;margin-bottom:12px}
 .addform.r{grid-template-columns:1.5fr 1.5fr 90px auto}
 .addform.a{grid-template-columns:2fr 110px auto}
@@ -171,30 +176,62 @@ body.pv main{padding-bottom:0}
 .m-f .left{margin-right:auto}
 .m-b .fld{margin-bottom:12px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-h>div{min-width:0}
 
 /* time picker */
-.tp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.tp-tab{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;text-align:left;line-height:1.25}
-.tp-tab small{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.tp-tab b{font-size:19px}
-.tp-tab.on{border-color:var(--saffron);background:var(--saffron-l)}
-.tp-tab.dis b{color:#bbb}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line2);border-radius:11px;padding:3px;margin-bottom:10px}
-.seg button{border:0;background:none;border-radius:9px;padding:7px;font-weight:700;font-size:14px;color:var(--muted)}
-.seg button.on{background:#fff;color:var(--maroon);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
-.grid6 button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:700;font-size:15px}
-.grid6 button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
-.glabel{font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 5px}
-.nudge{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
-.nudge button{border:1.5px solid var(--line);background:#FCFAF7;border-radius:9px;padding:6px 0;font-weight:700;font-size:13px}
-.tp-info{font-size:13px;color:var(--muted);background:#F6F9F3;border:1px solid #DDEBD3;border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start}
-.tp-info svg,.prev-bar svg,.pill svg{width:16px;height:16px;flex:none;margin-top:2px}
-.tp-info.warn{background:#FFF8EE;border-color:#F3D9B5}
+.tp-what{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-cards{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:12px}
+.tp-card{border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;text-align:left;line-height:1.2;min-height:64px}
+.tp-card small{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.tp-card b{font-size:22px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tp-card b i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
+.tp-card b em{font-style:normal;font-size:11px;color:var(--warn);font-weight:700;width:100%}
+.tp-card.on{border-color:var(--saffron);background:var(--saffron-l);box-shadow:0 0 0 3px rgba(232,137,28,.15)}
+.tp-card.dis b{color:#b9aea6;font-size:17px}
+.tp-dur span{display:inline-block;background:var(--maroon);color:#fff;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tp-dur span.no{background:var(--line2);color:var(--muted)}
+.tp-dial{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:10px}
+.wheel-box{position:relative;width:86px;display:flex;flex-direction:column;align-items:center}
+.wheel-cap{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.wheel-box::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:44px;border-radius:12px;background:var(--saffron-l);border:2px solid var(--saffron);z-index:0;pointer-events:none}
+.wheel{position:relative;z-index:1;width:100%;height:132px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wheel-pad{height:44px}
+.wheel-it{height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#9b8f88;scroll-snap-align:center;cursor:pointer;user-select:none}
+.wheel-it.on{color:var(--maroon);font-weight:700;font-size:26px}
+.tp-colon{font-size:28px;font-weight:700;color:var(--maroon);padding-bottom:50px}
+.tp-ap{display:flex;flex-direction:column;gap:6px;margin-left:6px;padding-bottom:2px}
+.tp-ap button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:5px 12px;min-width:86px;line-height:1.15;text-align:center}
+.tp-ap button b{display:block;font-size:17px}
+.tp-ap button small{font-size:11.5px;color:var(--muted);font-weight:700}
+.tp-ap button.on{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.tp-ap button.on small{color:#f3d9dc}
+.tp-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.tp-quick button{border:1.5px solid var(--line);background:#FCFAF7;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.tp-quick button.wide{flex-basis:100%;justify-content:center;color:var(--blue)}
+.tp-quick button svg{width:16px;height:16px}
+.tp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tp-chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 11px;font-weight:700;font-size:13.5px}
+.tp-chips button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.glabel{font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 6px}
+.tp-effect{background:#F6F9F3;border:1px solid #DDEBD3;border-radius:12px;padding:9px 11px;font-size:13.5px}
+.tp-effect svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--ok)}
+.fx-h{display:flex;gap:7px;align-items:flex-start;margin-bottom:4px}
+.fx-r{display:grid;grid-template-columns:52px 16px 52px 1fr;gap:4px;align-items:center;padding:2px 0 2px 23px}
+.fx-r s{color:#9b8f88}
+.fx-r b{color:var(--ok)}
+.fx-r em{font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-more{padding-left:23px;color:var(--muted)}
+.fx-warn{margin-top:6px;color:var(--danger);font-weight:700}
+.tbtn.warn{border-color:#E8A0A0;background:#FFF6F6}
+.tbtn .wtag{font-size:10.5px;font-weight:700;color:var(--danger)}
+.day-sub .bad{color:var(--danger);font-weight:700}
+.day-sub .miss{color:var(--warn);font-weight:700}
+.datehelp{font-size:12.5px;color:var(--maroon);font-weight:700;margin-top:2px}
 
 /* popover menu */
 .menu{position:fixed;z-index:120;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.22);padding:6px;min-width:220px;animation:pop .12s}
-.menu button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:8px;font-size:14.5px;font-weight:600;text-align:left}
+.menu button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:8px;font-size:16px;font-weight:600;text-align:left}
 .menu button:hover{background:var(--line2)}
 .menu button.danger{color:var(--danger)}
 .menu button svg{width:17px;height:17px;color:var(--muted)}
@@ -237,49 +274,57 @@ body.pv main{padding-bottom:0}
 }
 
 /* =================== PRINT PAGES (A4) =================== */
-.pg{--fs:15;width:210mm;height:297mm;background:#fff;color:#1E1512;position:relative;overflow:hidden;font-family:var(--font);font-size:calc(var(--fs) * 1pt);line-height:1.38;display:flex;flex-direction:column;padding:11mm 12mm 9mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg-body{flex:1;display:flex;flex-direction:column;min-height:0}
-.pg-head{display:flex;align-items:stretch;border-radius:4mm;overflow:hidden;background:linear-gradient(120deg,#7A1F2B,#5C1520);color:#fff;margin-bottom:4mm}
-.pg-num{background:#E8891C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5mm 6mm;min-width:30mm;line-height:1.05}
-.pg-num small{font-size:.72em;opacity:.95;font-weight:600}
-.pg-num b{font-family:var(--serif);font-size:2.1em}
-.pg-title{flex:1;padding:3mm 5mm;display:flex;flex-direction:column;justify-content:center}
-.pg-title .dt{font-family:var(--serif);font-size:1.45em;font-weight:700;line-height:1.2}
-.pg-title .yt{font-size:.78em;opacity:.85;margin-top:.6mm}
-.pg-chips{display:flex;flex-wrap:wrap;gap:2mm;margin-bottom:4mm}
-.pg-chip{border:0.3mm solid #E5D7C8;background:#FBF6F0;border-radius:2.5mm;padding:1.2mm 3mm;font-size:.8em;color:#5a4a43}
-.pg-chip b{color:#1E1512}
-table.tt{width:100%;border-collapse:separate;border-spacing:0;border:0.35mm solid #D9C9B8;border-radius:3mm;overflow:hidden}
-table.tt th{background:#F4E9DC;color:#5C1520;font-weight:700;font-size:.82em;text-align:left;padding:2mm 3mm;border-bottom:0.35mm solid #D9C9B8}
-table.tt td{padding:1.9mm 3mm;vertical-align:middle;border-bottom:0.25mm solid #EFE4D8}
-table.tt tr:last-child td{border-bottom:0}
-table.tt tbody tr:nth-child(even) td{background:#FCF9F5}
-table.tt td.t{width:31mm;white-space:nowrap;font-weight:700;border-left:1.6mm solid var(--cat,#d8c8b8)}
-table.tt td.t small{display:block;font-size:.66em;color:#8a766c;font-weight:600;line-height:1.1}
-table.tt td.t .nx{display:block;font-size:.62em;color:#8a766c;font-weight:600}
-table.tt td.d{font-weight:500}
-table.tt td.k{width:17mm;text-align:center;font-weight:700;color:#2F6FB0}
-table.tt td.p{width:46mm;font-size:.88em;color:#7a3d0c;font-weight:600}
-table.tt th.k{text-align:center}
-.pg-note{margin-top:3mm;border-left:1.2mm solid #E8891C;background:#FBF6F0;padding:2mm 3.5mm;border-radius:0 2mm 2mm 0;font-size:.86em}
-.pg-foot{display:flex;justify-content:space-between;align-items:center;font-size:.68em;color:#8a766c;border-top:0.3mm solid #E5D7C8;padding-top:2mm;margin-top:3mm}
+.pg{--fs:17;width:210mm;height:297mm;background:#fff;color:#1E1512;position:relative;overflow:hidden;font-family:var(--font);font-size:calc(var(--fs) * 1pt);line-height:1.35;display:flex;flex-direction:column;padding:10mm 11mm 8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg-body{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.pg-body>*,.pg-foot{flex:none}            /* ભીડવાળા પાનામાં પણ શીર્ષક દબાય નહીં */
+.pg-head{display:flex;align-items:stretch;border-radius:3.5mm;overflow:hidden;background:#7A1F2B;color:#fff;margin-bottom:3.5mm;min-height:20mm}
+.pg-num{background:#E8891C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm 5mm;min-width:27mm;flex:none;line-height:1.05}
+.pg-num small{font-size:13pt;font-weight:700}
+.pg-num b{font-size:30pt;line-height:1}
+.pg-title{flex:1;min-width:0;padding:2.5mm 5mm;display:flex;flex-direction:column;justify-content:center;gap:.6mm}
+.pg-title .dt{font-size:21pt;font-weight:700;line-height:1.2}
+.pg-title .yt{font-size:12.5pt;opacity:.9;line-height:1.25}
+.pg-info{display:grid;grid-template-columns:auto 1fr;gap:1.2mm 3mm;margin-bottom:3.5mm;font-size:12.5pt;line-height:1.35;padding:2.5mm 4mm;border:0.3mm solid #E3D3C1;border-radius:3mm;background:#FCF8F3}
+.pg-info span{color:#8a6f60;font-weight:700;white-space:nowrap}
+.pg-info b{color:#1E1512}
+/* table */
+table.tt{width:100%;border-collapse:collapse;table-layout:fixed}
+table.tt th{background:#7A1F2B;color:#fff;font-weight:700;font-size:.78em;text-align:left;padding:1.8mm 2.4mm;border:0.3mm solid #7A1F2B}
+table.tt td{padding:1.7mm 2.4mm;vertical-align:middle;border:0.3mm solid #DCCBB9}
+table.tt tbody tr:nth-child(even):not(.grp) td{background:#FBF7F2}
+table.tt col.c-s,table.tt col.c-e{width:22mm}
+table.tt col.c-k{width:16mm}
+table.tt col.c-p{width:40mm}
+table.tt td.s,table.tt td.e{white-space:nowrap;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+table.tt td.e{color:#5a4a43;font-weight:600}
+table.tt td.e small{display:block;font-size:.55em;font-weight:600;color:#8a766c;line-height:1.1}
+table.tt td.k{text-align:center;font-weight:700;color:#1F5C99}
+table.tt td.p{font-size:.86em;color:#8A4A0E;font-weight:700;line-height:1.25}
+table.tt th.c{text-align:center}
+table.tt tr.grp td{background:#F6E7D5;color:#7A1F2B;font-weight:700;font-size:.74em;padding:1mm 2.4mm;letter-spacing:.2mm;border-color:#E3CDB4}
+table.tt tr.empty td{text-align:center;color:#999;padding:8mm}
+.pg-note{margin-top:3mm;border-left:1.2mm solid #E8891C;background:#FBF6F0;padding:2mm 3.5mm;border-radius:0 2mm 2mm 0;font-size:.82em}
+.pg-foot{display:flex;justify-content:space-between;align-items:center;gap:4mm;font-size:10.5pt;color:#8a766c;border-top:0.3mm solid #E5D7C8;padding-top:2mm;margin-top:2.5mm}
 .pg-foot b{color:#7A1F2B}
 /* cover */
-.cv-top{text-align:center;padding:6mm 0 4mm}
-.cv-om{font-family:var(--serif);color:#E8891C;font-size:1.1em;letter-spacing:.5mm}
-.cv-title{font-family:var(--serif);font-size:2.6em;font-weight:700;color:#7A1F2B;line-height:1.2;margin:2mm 0 1mm}
-.cv-sub{font-size:1.25em;color:#5a4a43;font-weight:600}
-.orn{display:flex;align-items:center;gap:3mm;justify-content:center;margin:4mm auto;width:70%}
+.cv-top{text-align:center;padding:5mm 0 3mm}
+.cv-om{color:#E8891C;font-size:13pt;font-weight:700}
+.cv-title{font-size:34pt;font-weight:700;color:#7A1F2B;line-height:1.2;margin:2mm 0 1mm}
+.cv-sub{font-size:17pt;color:#5a4a43;font-weight:700}
+.orn{display:flex;align-items:center;gap:3mm;justify-content:center;margin:3.5mm auto;width:70%}
 .orn i{flex:1;height:0.4mm;background:linear-gradient(90deg,transparent,#C9A227,transparent)}
 .orn span{width:2.6mm;height:2.6mm;background:#E8891C;transform:rotate(45deg)}
-.cv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0 5mm}
-.cv-stat{border:0.35mm solid #E5D7C8;border-radius:3mm;padding:2.5mm;text-align:center;background:#FBF6F0}
-.cv-stat small{display:block;font-size:.72em;color:#8a766c;font-weight:600}
-.cv-stat b{font-size:1.15em;color:#5C1520}
-table.tt.cv td{padding:1.5mm 2.6mm;font-size:.86em}
-table.tt.cv td.n{width:13mm;text-align:center;font-weight:700;color:#7A1F2B}
-table.tt.cv td.dt{width:36mm;white-space:nowrap}
-table.tt.cv td.dt small{display:block;color:#8a766c;font-size:.85em}
+.cv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:1mm 0 4mm}
+.cv-stat{border:0.35mm solid #E5D7C8;border-radius:3mm;padding:2.2mm;text-align:center;background:#FBF6F0}
+.cv-stat small{display:block;font-size:10.5pt;color:#8a766c;font-weight:700}
+.cv-stat b{font-size:14pt;color:#5C1520}
+table.tt.cv col.c-n{width:12mm}
+table.tt.cv col.c-d{width:24mm}
+table.tt.cv col.c-w{width:22mm}
+table.tt.cv col.c-st{width:34mm}
+table.tt.cv td{padding:1.4mm 2.2mm;font-size:.9em;line-height:1.3}
+table.tt.cv td.n{text-align:center;font-weight:700;color:#7A1F2B}
+table.tt.cv td small{display:block;color:#6f5e55;font-size:.88em}
 
 @page{size:A4 portrait;margin:0}
 @media print{
@@ -289,6 +334,8 @@ table.tt.cv td.dt small{display:block;color:#8a766c;font-size:.85em}
   #previewWrap .pg{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}
   #previewWrap .pg:last-child{break-after:auto;page-break-after:auto}
 }
+
+.arw{width:.95em;height:.6em;margin:0 .25em;vertical-align:middle;color:#C46A0B}
 
 </style>
 </head>
@@ -459,7 +506,10 @@ function load() {
   S = defaults();
 }
 let saveT;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('સાચવવામાં તકલીફ: બ્રાઉઝરની જગ્યા ભરાઈ ગઈ છે'); } }, 250); }
+function saveNow() { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('સાચવવામાં તકલીફ: બ્રાઉઝરની જગ્યા ભરાઈ ગઈ છે'); } }
+function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); }
+window.addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
 const Y = () => S.yatras.find(y => y.id === S.currentId) || S.yatras[0];
 function commit(fn, opts = {}) {
   undoStack.push(JSON.stringify({ yatras: S.yatras, places: S.places, routes: S.routes, activities: S.activities, currentId: S.currentId }));
@@ -490,6 +540,8 @@ function dayRoute(d) {
   const pts = [cleanP(tr[0][1])]; tr.forEach(m => { const t = cleanP(m[2]); if (t && t !== pts[pts.length - 1]) pts.push(t); });
   return pts.join(' → ');
 }
+const ARW = '<svg class="arw" viewBox="0 0 16 10"><path d="M1 5h12M9 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const routeHTML = rt => rt.split(' → ').map(esc).join(ARW);
 const dayPlaces = d => [...new Set(d.items.map(it => (it.place || '').trim()).filter(Boolean))];
 
 /* =========================================================
@@ -538,12 +590,19 @@ function planHTML(y) {
     <div class="fld c6"><label>યાત્રાનું નામ</label><input class="in" data-y="title" value="${esc(y.title)}" placeholder="દા.ત. નિલકંઠ યાત્રા"></div>
     <div class="fld c6"><label>પેટા શીર્ષક</label><input class="in" data-y="subtitle" value="${esc(y.subtitle)}" placeholder="દા.ત. દક્ષિણ ભારત – ૪"></div>
     <div class="fld c12"><label>સારાંશ પાનાં પર ઉપર મંગલ વાક્ય (વૈકલ્પિક)</label><input class="in" data-y="blessing" value="${esc(y.blessing || '')}" placeholder="દા.ત. ॥ શ્રી સ્વામિનારાયણો વિજયતેતરામ્ ॥"></div>
-    <div class="fld c4"><label>પ્રથમ દિવસની તારીખ</label><input class="in" type="date" data-y="startDate" value="${esc(y.startDate)}"></div>
+    <div class="fld c4"><label>પ્રથમ દિવસની તારીખ</label><input class="in" type="date" data-y="startDate" value="${esc(y.startDate)}"><div class="datehelp">${first ? weekday(first) + ', ' + fmtLong(first) : ''}</div></div>
     <div class="fld c8"><label>પીડીએફ ફૂટરમાં લખાણ (વૈકલ્પિક)</label><input class="in" data-y="footer" value="${esc(y.footer)}" placeholder="દા.ત. સંસ્થાનું નામ / સંપર્ક નંબર"></div>
     <div class="c12 switches">
       <label class="sw"><input type="checkbox" data-set="autoShift" ${S.settings.autoShift ? 'checked' : ''}>સમય બદલતા પછીના કાર્યક્રમો આપમેળે ખસેડો</label>
       <label class="sw"><input type="checkbox" data-y="cover" ${y.cover ? 'checked' : ''}>પીડીએફમાં સારાંશ પાનું</label>
       <label class="sw"><input type="checkbox" data-set="gujDigits" ${S.settings.gujDigits ? 'checked' : ''}>ગુજરાતી અંક (૧૨૩)</label>
+    </div>
+    <div class="c12 switches" style="border-top:1px dashed var(--line);padding-top:10px">
+      <span style="font-size:13px;font-weight:700;color:var(--muted)">પીડીએફ:</span>
+      <label class="sw" style="gap:6px">અક્ષરનું કદ <select class="in" data-y="pdfSize" style="width:auto;padding:5px 8px">
+        ${[['m', 'મધ્યમ'], ['l', 'મોટું'], ['xl', 'ખૂબ મોટું']].map(([v, l]) => `<option value="${v}" ${(y.pdfSize || 'l') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="sw"><input type="checkbox" data-y="showKm" ${y.showKm !== false ? 'checked' : ''}>કિ.મી. કૉલમ</label>
+      <label class="sw"><input type="checkbox" data-y="showPlace" ${y.showPlace !== false ? 'checked' : ''}>દર્શનીય સ્થળ કૉલમ</label>
     </div>
   </section>
   <div class="summary">
@@ -562,8 +621,13 @@ function planHTML(y) {
   ${!y.days.length ? `<div class="card empty-day">હજુ કોઈ દિવસ નથી. ઉપર “નવો દિવસ ઉમેરો” દબાવો.</div>` : ''}`;
 }
 
+function daySubHTML(d) {
+  const km = dayKm(d), rt = dayRoute(d), iss = Object.values(timeIssues(d));
+  const bad = iss.filter(x => x !== 'missing').length, miss = iss.length - bad;
+  return `<span>${g(d.items.length)} કાર્યક્રમ</span>${km ? `<span>${g(km)} કિ.મી.</span>` : ''}${d.stay ? `<span>રોકાણ: ${esc(d.stay)}</span>` : ''}${rt ? `<span>${routeHTML(rt)}</span>` : ''}${bad ? `<span class="bad">⚠ ${g(bad)} સમય તપાસો</span>` : ''}${miss ? `<span class="miss">${g(miss)} સમય બાકી</span>` : ''}`;
+}
 function dayHTML(y, d, i) {
-  const dt = dayDate(y, i), km = dayKm(d), rt = dayRoute(d), closed = closedDays.has(d.id);
+  const dt = dayDate(y, i), closed = closedDays.has(d.id), iss = timeIssues(d);
   return `
   <section class="card day ${closed ? 'closed' : ''}" id="day-${i}" data-d="${i}">
     <div class="day-h" data-act="toggleDay" data-d="${i}">
@@ -574,9 +638,7 @@ function dayHTML(y, d, i) {
             <input type="date" data-act="dayDate" data-d="${i}" value="${dt ? iso(dt) : ''}"></span>
           <span class="wk">${weekday(dt)}</span>
         </div>
-        <div class="day-sub">
-          <span>${g(d.items.length)} કાર્યક્રમ</span>${km ? `<span>${g(km)} કિ.મી.</span>` : ''}${d.stay ? `<span>રોકાણ: ${esc(d.stay)}</span>` : ''}${rt ? `<span>${esc(rt)}</span>` : ''}
-        </div>
+        <div class="day-sub">${daySubHTML(d)}</div>
       </div>
       <button class="icon-btn" data-act="dayMenu" data-d="${i}" title="દિવસના વિકલ્પો">${ic('more')}</button>
       <span class="icon-btn chev">${ic('down')}</span>
@@ -587,7 +649,7 @@ function dayHTML(y, d, i) {
         <label>નોંધ</label><input class="in" data-day="note" data-d="${i}" value="${esc(d.note)}" placeholder="દા.ત. ગરમ કપડાં સાથે રાખવા" style="max-width:none;flex:1;min-width:180px">
       </div>
       ${d.items.length ? `<div class="ihead"><span>સમય</span><span>વિગત</span><span style="text-align:center">કિ.મી.</span><span>દર્શનીય સ્થળ</span><span></span></div>` : `<div class="empty-day">આ દિવસમાં હજુ કોઈ કાર્યક્રમ નથી.</div>`}
-      ${d.items.map((it, k) => itemHTML(it, i, k)).join('')}
+      ${d.items.map((it, k) => itemHTML(it, i, k, iss[k])).join('')}
       <div class="add-row">
         <button class="chip main" data-act="addItem" data-d="${i}">${ic('plus')} કાર્યક્રમ</button>
         <button class="chip" data-act="addTravel" data-d="${i}">${ic('bus')} પ્રવાસ</button>
@@ -599,11 +661,11 @@ function dayHTML(y, d, i) {
   </section>`;
 }
 
-function itemHTML(it, i, k) {
-  const c = cat(it.text);
+function itemHTML(it, i, k, issue) {
+  const c = cat(it.text), wl = { order: 'ક્રમ ઉલટો', overlap: 'સમય અથડાય છે' }[issue];
   const tb = it.start == null
     ? `<button class="tbtn empty" data-act="time" data-d="${i}" data-k="${k}"><small>સમય</small><span>+ ઉમેરો</span></button>`
-    : `<button class="tbtn" data-act="time" data-d="${i}" data-k="${k}"><small>${period(it.start)} ${it.pin ? ic('pin', 'pin') : ''}</small><span>${range(it)}</span>${nextDay(it) ? '<small>(બીજા દિવસે)</small>' : ''}</button>`;
+    : `<button class="tbtn ${wl ? 'warn' : ''}" data-act="time" data-d="${i}" data-k="${k}" ${wl ? `title="${wl}"` : ''}><small>${period(it.start)} ${it.pin ? ic('pin', 'pin') : ''}</small><span>${range(it)}</span>${nextDay(it) ? '<small>(બીજે દિવસે)</small>' : ''}${wl ? `<span class="wtag">⚠ ${wl}</span>` : ''}</button>`;
   return `<div class="item" style="--cat:${c.c}">
     <div class="c-t">${tb}</div>
     <div class="c-d"><textarea class="in det" rows="1" data-it="text" data-d="${i}" data-k="${k}" placeholder="વિગત લખો — નીચે ‘રોજિંદો કાર્યક્રમ’, ‘પ્રવાસ’, ‘દર્શન’ થી ઝડપથી ઉમેરો">${esc(it.text)}</textarea></div>
@@ -658,66 +720,78 @@ function previewBarHTML() {
 /* =========================================================
    PRINT PAGES
    ========================================================= */
+const GROUP = { 'સવારે': 'સવાર', 'બપોરે': 'બપોર', 'સાંજે': 'સાંજ', 'રાત્રે': 'રાત્રી' };
+const PDF_SIZES = { m: 15, l: 17, xl: 19 };
 function renderPrint(y) {
   const pages = [], total = y.days.length + (y.cover ? 1 : 0);
+  const showK = y.showKm !== false, showP = y.showPlace !== false, cols = 3 + (showK ? 1 : 0) + (showP ? 1 : 0);
   let n = 0;
-  const foot = () => `<div class="pg-foot"><span>${esc(y.footer || '')}</span><span>${esc(y.title)} • પાનું <b>${g(++n)}</b> / ${g(total)}</span></div>`;
+  const foot = () => `<div class="pg-foot"><span>${esc(y.footer || '')}</span><span>${esc(y.title)} &nbsp;|&nbsp; પાનું <b>${g(++n)}</b> / ${g(total)}</span></div>`;
   if (y.cover) {
     const f = dayDate(y, 0), l = dayDate(y, y.days.length - 1);
-    pages.push(`<div class="pg cover"><div class="pg-body">
+    pages.push(`<div class="pg cover" data-base="14"><div class="pg-body">
       <div class="cv-top">${y.blessing ? `<div class="cv-om">${esc(y.blessing)}</div>` : ''}
       <div class="cv-title">${esc(y.title)}</div>${y.subtitle ? `<div class="cv-sub">${esc(y.subtitle)}</div>` : ''}
       <div class="orn"><i></i><span></span><i></i></div></div>
       <div class="cv-stats"><div class="cv-stat"><small>તારીખ</small><b>${fmtShort(f)} થી ${fmtShort(l)}</b></div>
       <div class="cv-stat"><small>કુલ દિવસ</small><b>${g(y.days.length)}</b></div><div class="cv-stat"><small>કુલ અંતર</small><b>${g(yatraKm(y))} કિ.મી.</b></div></div>
-      <table class="tt cv"><thead><tr><th>દિવસ</th><th>તારીખ / વાર</th><th>માર્ગ અને દર્શનીય સ્થળો</th><th>રાત્રી રોકાણ</th></tr></thead><tbody>
-      ${y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); return `<tr><td class="n">${g(i + 1)}</td><td class="dt">${fmtShort(dt)}<small>${weekday(dt)}</small></td>
-        <td>${rt ? `<b>${esc(rt)}</b>` : ''}${rt && pl.length ? '<br>' : ''}${esc(pl.join(', '))}</td><td>${esc(d.stay || '')}</td></tr>`; }).join('')}
+      <table class="tt cv"><colgroup><col class="c-n"><col class="c-d"><col class="c-w"><col><col class="c-st"></colgroup>
+      <thead><tr><th class="c">દિવસ</th><th>તારીખ</th><th>વાર</th><th>માર્ગ અને દર્શનીય સ્થળો</th><th>રાત્રી રોકાણ</th></tr></thead><tbody>
+      ${y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); return `<tr><td class="n">${g(i + 1)}</td><td>${fmtShort(dt)}</td><td>${weekday(dt)}</td>
+        <td>${rt ? `<b>${routeHTML(rt)}</b>` : ''}${pl.length ? `<small>${esc(pl.join(', '))}</small>` : ''}</td><td>${esc(d.stay || '')}</td></tr>`; }).join('')}
       </tbody></table></div>${foot()}</div>`);
   }
   y.days.forEach((d, i) => {
     const dt = dayDate(y, i), km = dayKm(d), rt = dayRoute(d);
-    let prevP = null;
+    let grp = null;
     const rows = d.items.map(it => {
-      const c = cat(it.text); let lab = '';
-      if (it.start != null) { const p = period(it.start); if (p !== prevP) lab = p; prevP = p; }
-      return `<tr style="--cat:${c.c}"><td class="t">${lab ? `<small>${lab}</small>` : ''}${range(it)}${nextDay(it) ? '<span class="nx">(બીજા દિવસે)</span>' : ''}</td>
-        <td class="d">${esc(it.text)}</td><td class="k">${it.km ? g(it.km) : ''}</td><td class="p">${esc(it.place)}</td></tr>`;
+      let head = '';
+      if (it.start != null) { const p = GROUP[period(it.start)]; if (p !== grp) { grp = p; head = `<tr class="grp"><td colspan="${cols}">${p}</td></tr>`; } }
+      return head + `<tr><td class="s">${it.start != null ? clock(it.start) : ''}</td>
+        <td class="e">${it.end != null ? clock(it.end) + (nextDay(it) ? '<small>બીજે દિવસે</small>' : '') : ''}</td>
+        <td class="d">${esc(it.text)}</td>${showK ? `<td class="k">${it.km ? g(it.km) : ''}</td>` : ''}${showP ? `<td class="p">${esc(it.place)}</td>` : ''}</tr>`;
     }).join('');
-    pages.push(`<div class="pg"><div class="pg-body">
+    const info = [rt ? ['માર્ગ', routeHTML(rt)] : null, km ? ['અંતર', g(km) + ' કિ.મી.'] : null, d.stay ? ['રાત્રી રોકાણ', esc(d.stay)] : null].filter(Boolean);
+    pages.push(`<div class="pg" data-base="${PDF_SIZES[y.pdfSize] || 17}"><div class="pg-body">
       <div class="pg-head"><div class="pg-num"><small>દિવસ</small><b>${g(i + 1)}</b></div>
-        <div class="pg-title"><div class="dt">${fmtLong(dt)}${dt ? ' • ' + weekday(dt) : ''}</div><div class="yt">${esc(y.title)}${y.subtitle ? ' — ' + esc(y.subtitle) : ''}</div></div></div>
-      <div class="pg-chips">${rt ? `<span class="pg-chip">માર્ગ: <b>${esc(rt)}</b></span>` : ''}${km ? `<span class="pg-chip">અંતર: <b>${g(km)} કિ.મી.</b></span>` : ''}${d.stay ? `<span class="pg-chip">રાત્રી રોકાણ: <b>${esc(d.stay)}</b></span>` : ''}</div>
-      <table class="tt"><thead><tr><th>સમય</th><th>વિગત</th><th class="k">કિ.મી.</th><th>દર્શનીય સ્થળ</th></tr></thead><tbody>${rows || '<tr><td colspan="4" style="text-align:center;color:#999;padding:8mm">કાર્યક્રમ નક્કી થયો નથી</td></tr>'}</tbody></table>
+        <div class="pg-title"><div class="dt">${dt ? weekday(dt) + ', ' + fmtLong(dt) : 'તારીખ નક્કી કરો'}</div><div class="yt">${esc(y.title)}${y.subtitle ? ' — ' + esc(y.subtitle) : ''}</div></div></div>
+      ${info.length ? `<div class="pg-info">${info.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>` : ''}
+      <table class="tt"><colgroup><col class="c-s"><col class="c-e"><col>${showK ? '<col class="c-k">' : ''}${showP ? '<col class="c-p">' : ''}</colgroup>
+      <thead><tr><th class="c">શરૂઆત</th><th class="c">સુધી</th><th>કાર્યક્રમ</th>${showK ? '<th class="c">કિ.મી.</th>' : ''}${showP ? '<th>દર્શનીય સ્થળ</th>' : ''}</tr></thead>
+      <tbody>${rows || `<tr class="empty"><td colspan="${cols}">કાર્યક્રમ નક્કી થયો નથી</td></tr>`}</tbody></table>
       ${d.note ? `<div class="pg-note"><b>નોંધ:</b> ${esc(d.note)}</div>` : ''}
     </div>${foot()}</div>`);
   });
   $('#printRoot').innerHTML = pages.join('');
   fitPages();
 }
-/* each page must fit on one A4 sheet — shrink font step by step if needed */
+/* each page must fit on one A4 sheet: header stays fixed, only the table text shrinks if needed */
 function fitPages() {
   $$('#printRoot .pg').forEach(pg => {
     const body = pg.querySelector('.pg-body');
-    let fs = pg.classList.contains('cover') ? 14 : 17;
+    let fs = +pg.dataset.base || 17, guard = 0;
     pg.style.setProperty('--fs', fs);
-    let guard = 0;
-    while (body.scrollHeight > body.clientHeight + 1 && fs > 9 && guard++ < 30) { fs -= 0.5; pg.style.setProperty('--fs', fs); }
+    const used = () => { const l = body.lastElementChild; return l ? l.offsetTop + l.offsetHeight - body.offsetTop : 0; };
+    while ((used() > body.clientHeight - 6 || body.scrollHeight > body.clientHeight) && fs > 9 && guard++ < 40) { fs -= 0.5; pg.style.setProperty('--fs', fs); }
+    pg.dataset.fs = fs;
   });
 }
 function fitPreviewZoom() {
   const w = $('#previewWrap'), pg = $('#printRoot .pg'); if (!pg) return;
+  w.style.zoom = 1;
   const avail = Math.min(window.innerWidth, 1100) - 28, pw = pg.offsetWidth;
   w.style.zoom = avail < pw + 40 ? (avail - 16) / pw : 1;
 }
+const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load('700 20px "Bhujmandir Hari"', 'ક'), document.fonts.load('400 20px "Bhujmandir Hari"', 'ક')]).then(() => document.fonts.ready).catch(() => { }) : Promise.resolve());
 
 function printNow() {
-  const go = () => {
+  const go = async () => {
+    await fontsReady();
+    const w = $('#previewWrap'), z = w.style.zoom; w.style.zoom = 1;
     renderPrint(Y());
     const y = Y(), old = document.title;
     document.title = (y.title + (y.subtitle ? ' - ' + y.subtitle : '')).replace(/[\\/:*?"<>|]/g, ' ');
-    const z = $('#previewWrap').style.zoom; $('#previewWrap').style.zoom = 1;
-    setTimeout(() => { window.print(); document.title = old; $('#previewWrap').style.zoom = z; }, 60);
+    setTimeout(() => { window.print(); document.title = old; w.style.zoom = z; }, 80);
   };
   if (S.settings.tipSeen) return go();
   modal(`<div class="m-h"><h3>પીડીએફ સાચવવા માટે</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
@@ -737,20 +811,25 @@ function printNow() {
 /* =========================================================
    TIME LOGIC — cascade
    ========================================================= */
-function applyTime(di, k, ns, ne) {
-  const y = Y(), d = y.days[di], it = d.items[k];
+/* how much later items move when this item's time changes */
+function shiftOf(it, ns, ne) {
   const os = it.start, oe = it.end;
-  let shift = 0;
-  if (os != null && ns != null) shift = ((oe != null) === (ne != null) && ne != null) ? ne - oe : ns - os;
+  if (os == null || ns == null) return 0;
+  return ((oe != null) && (ne != null)) ? ne - oe : ns - os;
+}
+/* which later items will move (stops at a 📌 pinned item) */
+function affected(d, k) {
+  const out = [];
+  for (let j = k + 1; j < d.items.length; j++) { const x = d.items[j]; if (x.pin) break; if (x.start != null) out.push(x); }
+  return out;
+}
+function applyTime(di, k, ns, ne) {
+  const d = Y().days[di], it = d.items[k];
+  const shift = shiftOf(it, ns, ne);
   let moved = 0;
   commit(() => {
     it.start = ns; it.end = ns == null ? null : ne;
-    if (S.settings.autoShift && shift) {
-      for (let j = k + 1; j < d.items.length; j++) {
-        const x = d.items[j]; if (x.pin) break; if (x.start == null) continue;
-        x.start += shift; if (x.end != null) x.end += shift; moved++;
-      }
-    }
+    if (S.settings.autoShift && shift) affected(d, k).forEach(x => { x.start += shift; if (x.end != null) x.end += shift; moved++; });
   });
   if (moved) toast(`પછીના ${g(moved)} કાર્યક્રમોનો સમય ${durTxt(Math.abs(shift))} ${shift > 0 ? 'આગળ' : 'પાછળ'} ખસેડ્યો`, true);
 }
@@ -758,52 +837,112 @@ function suggestStart(d, k) {
   for (let j = k - 1; j >= 0; j--) { const x = d.items[j]; if (x.start != null) return x.end != null ? x.end : x.start + 30; }
   return 420;
 }
-
-/* ---------- time picker ---------- */
-function openTime(di, k) {
-  const d = Y().days[di], it = d.items[k];
-  const st = { s: it.start != null ? it.start : suggestStart(d, k), e: it.end, hasE: it.end != null, ed: 's' };
-  if (st.e == null) st.e = st.s + 60;
-  const after = d.items.slice(k + 1).filter(x => x.start != null).length;
-  modal(`<div class="m-h"><h3>સમય પસંદ કરો</h3><button class="icon-btn" data-close>${ic('x')}</button></div><div class="m-b" id="tpB"></div>
-   <div class="m-f"><button class="btn danger left" id="tpClr">સમય કાઢો</button><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="tpOk">સાચવો</button></div>`, m => {
-    const draw = () => {
-      const cur = st.ed === 's' ? st.s : st.e, x = mod(cur), h24 = Math.floor(x / 60), mm = x % 60, pm = h24 >= 12, h12 = h24 % 12 || 12;
-      const dur = st.hasE ? st.e - st.s : 0;
-      $('#tpB', m).innerHTML = `
-       <div class="tp-tabs"><button class="tp-tab ${st.ed === 's' ? 'on' : ''}" data-ed="s"><small>શરૂઆત</small><b>${period(st.s)} ${clock(st.s)}</b></button>
-       <button class="tp-tab ${st.ed === 'e' ? 'on' : ''} ${st.hasE ? '' : 'dis'}" data-ed="e"><small>સુધી (વૈકલ્પિક)</small><b>${st.hasE ? period(st.e) + ' ' + clock(st.e) : '— ઉમેરો'}</b></button></div>
-       ${st.ed === 'e' ? `<label class="sw" style="margin-bottom:10px"><input type="checkbox" id="tpHasE" ${st.hasE ? 'checked' : ''}>“થી … સુધી” સમય બતાવો</label>` : ''}
-       <div class="seg"><button data-ap="am" class="${!pm ? 'on' : ''}">AM • સવાર</button><button data-ap="pm" class="${pm ? 'on' : ''}">PM • બપોર / સાંજ / રાત</button></div>
-       <div class="glabel">કલાક</div><div class="grid6">${[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(h => `<button data-h="${h}" class="${h === h12 ? 'on' : ''}">${g(h)}</button>`).join('')}</div>
-       <div class="glabel">મિનિટ</div><div class="grid6">${[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(v => `<button data-m="${v}" class="${v === mm ? 'on' : ''}">${g(String(v).padStart(2, '0'))}</button>`).join('')}</div>
-       <div class="nudge">${[-30, -15, -5, 5, 15, 30].map(v => `<button data-n="${v}">${v > 0 ? '+' : '−'}${g(Math.abs(v))}</button>`).join('')}</div>
-       ${dur > 0 ? `<div class="glabel">સમયગાળો: ${durTxt(dur)}${Math.floor(st.e / 1440) > Math.floor(st.s / 1440) ? ' (બીજા દિવસે પૂરું)' : ''}</div>` : ''}
-       <div class="tp-info ${S.settings.autoShift ? '' : 'warn'}">${ic('info')}<span>${S.settings.autoShift ? (after ? `સાચવતા જ આ દિવસના પછીના ${g(after)} કાર્યક્રમોનો સમય એટલો જ ખસી જશે. (📌 સ્થિર કરેલા કાર્યક્રમ પર અટકશે)` : 'આ દિવસનો છેલ્લો કાર્યક્રમ છે.') : 'આપમેળે ખસેડવાનું બંધ છે — ફક્ત આ કાર્યક્રમ બદલાશે.'}</span></div>`;
-    };
-    const set = v => {
-      if (st.ed === 's') { const dlt = v - st.s; st.s = v; if (st.hasE) st.e += dlt; }
-      else { while (v <= st.s) v += 1440; while (v - st.s > 1440) v -= 1440; st.e = v; st.hasE = true; }
-    };
-    const base = () => (st.ed === 's' ? st.s : st.e);
-    m.addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (!b) return;
-      const cur = base(), x = mod(cur), day0 = cur - x, h24 = Math.floor(x / 60), mm = x % 60, pm = h24 >= 12;
-      if (b.dataset.ed) { st.ed = b.dataset.ed; if (st.ed === 'e' && !st.hasE) { st.hasE = true; st.e = st.s + 60; } }
-      else if (b.dataset.ap) { const want = b.dataset.ap === 'pm'; if (want !== pm) set(cur + (want ? 720 : -720)); }
-      else if (b.dataset.h) { const h = +b.dataset.h % 12 + (pm ? 12 : 0); set(day0 + h * 60 + mm); }
-      else if (b.dataset.m) { set(day0 + h24 * 60 + +b.dataset.m); }
-      else if (b.dataset.n) { set(cur + +b.dataset.n); }
-      else return;
-      draw();
-    });
-    m.addEventListener('change', ev => { if (ev.target.id === 'tpHasE') { st.hasE = ev.target.checked; if (!st.hasE) st.ed = 's'; draw(); } });
-    $('#tpOk', m).onclick = () => { closeModal(); applyTime(di, k, Math.max(0, st.s), st.hasE ? st.e : null); };
-    $('#tpClr', m).onclick = () => { closeModal(); commit(() => { it.start = null; it.end = null; }); };
-    draw();
+/* problems in a day's times: missing time, out of order, overlapping */
+function timeIssues(d) {
+  const res = {}; let prev = null;
+  d.items.forEach((it, k) => {
+    if (it.start == null) { res[k] = 'missing'; return; }
+    if (prev) {
+      if (it.start < prev.start) res[k] = 'order';
+      else if (prev.end != null && it.start < prev.end) res[k] = 'overlap';
+    }
+    prev = it;
   });
+  return res;
 }
 
+/* ---------- time picker: scroll wheels + duration chips + live effect preview ---------- */
+const DUR_CHIPS = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480];
+function wheel(values, labels, onPick) {
+  const H = 44, el = document.createElement('div');
+  el.className = 'wheel';
+  el.innerHTML = `<div class="wheel-pad"></div>${labels.map((l, i) => `<div class="wheel-it" data-i="${i}">${l}</div>`).join('')}<div class="wheel-pad"></div>`;
+  const w = { el, cur: 0 };
+  const mark = () => $$('.wheel-it', el).forEach((x, i) => x.classList.toggle('on', i === w.cur));
+  w.set = i => { w.cur = i; el.scrollTop = i * H; mark(); };
+  let t;
+  el.addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { const i = Math.max(0, Math.min(values.length - 1, Math.round(el.scrollTop / H))); if (i !== w.cur) { w.cur = i; mark(); onPick(values[i]); } }, 90);
+  }, { passive: true });
+  el.addEventListener('click', e => { const it = e.target.closest('.wheel-it'); if (it) el.scrollTo({ top: +it.dataset.i * H, behavior: 'smooth' }); });
+  return w;
+}
+function openTime(di, k) {
+  const d = Y().days[di], it = d.items[k];
+  const prevEnd = suggestStart(d, k);
+  const st = { s: it.start != null ? it.start : prevEnd, e: it.end, hasE: it.end != null, ed: 's' };
+  const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], MINS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+  modal(`<div class="m-h"><div><h3>સમય ગોઠવો</h3><div class="tp-what">${esc(it.text || 'નવો કાર્યક્રમ')}</div></div><button class="icon-btn" data-close>${ic('x')}</button></div>
+   <div class="m-b">
+     <div class="tp-cards">
+       <button class="tp-card" data-ed="s"><small>શરૂઆત</small><b id="tpS"></b></button>
+       <div class="tp-dur" id="tpDur"></div>
+       <button class="tp-card" data-ed="e"><small>સુધી</small><b id="tpE"></b></button>
+     </div>
+     <div class="tp-dial">
+       <div class="wheel-box" id="wbH"><span class="wheel-cap">કલાક</span></div><div class="tp-colon">:</div>
+       <div class="wheel-box" id="wbM"><span class="wheel-cap">મિનિટ</span></div>
+       <div class="tp-ap"><button data-ap="am"><b>AM</b><small>સવાર</small></button><button data-ap="pm"><b>PM</b><small>બપોર-રાત</small></button></div>
+     </div>
+     <div class="tp-quick">
+       <button data-n="-15">−${g(15)} મિ.</button><button data-n="-5">−${g(5)}</button><button data-n="5">+${g(5)}</button><button data-n="15">+${g(15)} મિ.</button>
+       ${k > 0 ? `<button data-prev="1" class="wide">${ic('clock')} પાછલા કાર્યક્રમ પછી (${clock(prevEnd)})</button>` : ''}
+     </div>
+     <div class="glabel">કેટલો સમય ચાલશે?</div>
+     <div class="tp-chips" id="tpChips"><button data-dur="0">ફક્ત શરૂઆત</button>${DUR_CHIPS.map(v => `<button data-dur="${v}">${durShort(v)}</button>`).join('')}</div>
+     <div class="tp-effect" id="tpFx"></div>
+   </div>
+   <div class="m-f"><button class="btn danger left" id="tpClr">સમય કાઢો</button><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="tpOk">સાચવો</button></div>`, m => {
+    const tgt = () => (st.ed === 's' ? st.s : st.e);
+    const setT = v => {
+      if (st.ed === 's') { const dl = v - st.s; st.s = v; if (st.hasE) st.e += dl; }
+      else { while (v <= st.s) v += 1440; while (v - st.s > 1440) v -= 1440; st.e = v; st.hasE = true; }
+      draw();
+    };
+    const wH = wheel(HOURS, HOURS.map(h => g(h)), h => { const x = mod(tgt()), pm = x >= 720; setT(tgt() - x + (h % 12 + (pm ? 12 : 0)) * 60 + x % 60); });
+    const wM = wheel(MINS, MINS.map(v => g(String(v).padStart(2, '0'))), mm => { const x = mod(tgt()); setT(tgt() - x + Math.floor(x / 60) * 60 + mm); });
+    $('#wbH', m).appendChild(wH.el); $('#wbM', m).appendChild(wM.el);
+    const syncWheels = () => { const x = mod(tgt()); wH.set(Math.floor(x / 60) % 12); wM.set(Math.round((x % 60) / 5) % 12); };
+    function draw() {
+      const x = mod(tgt()), pm = x >= 720;
+      $('#tpS', m).innerHTML = `<i>${period(st.s)}</i> ${clock(st.s)}`;
+      $('#tpE', m).innerHTML = st.hasE ? `<i>${period(st.e)}</i> ${clock(st.e)}${Math.floor(st.e / 1440) > Math.floor(st.s / 1440) ? '<em>બીજે દિવસે</em>' : ''}` : '<i>—</i> ઉમેરો';
+      $$('.tp-card', m).forEach(c => c.classList.toggle('on', c.dataset.ed === st.ed));
+      $('[data-ed="e"]', m).classList.toggle('dis', !st.hasE);
+      $('#tpDur', m).innerHTML = st.hasE ? `<span>${durShort(st.e - st.s)}</span>` : '<span class="no">—</span>';
+      $$('[data-ap]', m).forEach(b => b.classList.toggle('on', (b.dataset.ap === 'pm') === pm));
+      $$('#tpChips button', m).forEach(b => b.classList.toggle('on', +b.dataset.dur === (st.hasE ? st.e - st.s : 0)));
+      // live preview of what happens to the rest of the day
+      const ns = st.s, ne = st.hasE ? st.e : null, sh = shiftOf(it, ns, ne), list = affected(d, k);
+      const nxt = d.items.slice(k + 1).find(z => z.start != null);
+      let html = '';
+      if (it.start == null) html = `<div class="fx-h">${ic('info')} આ કાર્યક્રમનો નવો સમય ઉમેરાશે.</div>`;
+      else if (!S.settings.autoShift) html = `<div class="fx-h">${ic('info')} આપમેળે ખસેડવાનું બંધ છે — ફક્ત આ કાર્યક્રમ બદલાશે.</div>`;
+      else if (!sh || !list.length) html = `<div class="fx-h">${ic('info')} ${list.length ? 'પછીના કાર્યક્રમોમાં કોઈ ફેરફાર નહીં.' : 'પછી ખસેડવા જેવો કાર્યક્રમ નથી.'}</div>`;
+      else {
+        html = `<div class="fx-h">${ic('clock')} પછીના <b>${g(list.length)}</b> કાર્યક્રમ <b>${durTxt(Math.abs(sh))} ${sh > 0 ? 'મોડા' : 'વહેલા'}</b> થશે</div>
+          ${list.slice(0, 4).map(z => `<div class="fx-r"><s>${clock(z.start)}</s><span>→</span><b>${clock(z.start + sh)}</b><em>${esc(z.text)}</em></div>`).join('')}
+          ${list.length > 4 ? `<div class="fx-more">અને બીજા ${g(list.length - 4)}…</div>` : ''}`;
+      }
+      const endNow = ne != null ? ne : ns, clash = nxt && endNow > (S.settings.autoShift && !nxt.pin && it.start != null ? nxt.start + sh : nxt.start);
+      if (clash) html += `<div class="fx-warn">⚠ પછીનો કાર્યક્રમ “${esc(nxt.text)}” ${clock(nxt.start)} એ છે — સમય અથડાય છે.</div>`;
+      $('#tpFx', m).innerHTML = html;
+    }
+    m.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b || b.closest('.wheel')) return;
+      if (b.dataset.ed) { if (b.dataset.ed === 'e' && !st.hasE) { st.hasE = true; st.e = st.s + 60; } st.ed = b.dataset.ed; draw(); syncWheels(); }
+      else if (b.dataset.ap) { const x = mod(tgt()), pm = x >= 720, want = b.dataset.ap === 'pm'; if (pm !== want) setT(tgt() + (want ? 720 : -720)); syncWheels(); }
+      else if (b.dataset.n) { setT(tgt() + +b.dataset.n); syncWheels(); }
+      else if (b.dataset.prev) { st.ed = 's'; setT(prevEnd); syncWheels(); }
+      else if (b.dataset.dur != null) { const v = +b.dataset.dur; if (v) { st.hasE = true; st.e = st.s + v; } else { st.hasE = false; st.ed = 's'; } draw(); syncWheels(); }
+    });
+    $('#tpOk', m).onclick = () => { closeModal(); applyTime(di, k, Math.max(0, st.s), st.hasE ? st.e : null); };
+    $('#tpClr', m).onclick = () => { closeModal(); commit(() => { it.start = null; it.end = null; }); };
+    draw(); requestAnimationFrame(syncWheels);
+  });
+}
+const durShort = v => { const h = Math.floor(v / 60), mm = v % 60; return h && mm ? `${g(h)} ક. ${g(mm)} મિ.` : h ? `${g(h)} કલાક` : `${g(mm)} મિનિટ`; };
 /* =========================================================
    ITEM / DAY ACTIONS
    ========================================================= */
@@ -816,7 +955,7 @@ function insertItem(di, it, at) { const d = Y().days[di]; commit(() => d.items.s
 function addTravel(di) {
   const d = Y().days[di];
   let from = '';
-  for (let j = d.items.length - 1; j >= 0; j--) { const mm = (d.items[j].text || '').match(/થી\s+(.+?)$/); if (mm) { from = mm[1].replace(/\s*(ફલાઇટ|ફ્લાઇટ|હોટલ)\s*/g, '').trim(); break; } }
+  for (let j = d.items.length - 1; j >= 0; j--) { const mm = (d.items[j].text || '').match(/થી\s+(.+?)$/); if (mm) { from = mm[1].replace(/\(.*?\)/g, '').replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ટ્રેન|હોટલ|હોટેલ|એરપોર્ટ)\s*/g, ' ').trim(); break; } }
   if (!from && di > 0) from = Y().days[di - 1].stay || '';
   const s0 = suggestStart(d, d.items.length);
   modal(`<div class="m-h"><h3>પ્રવાસ ઉમેરો</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
@@ -910,6 +1049,8 @@ function dayMenu(btn, di) {
     { l: 'ઉપર ખસેડો', i: 'up', f: () => di > 0 && commit(() => y.days.splice(di - 1, 0, y.days.splice(di, 1)[0])) },
     { l: 'નીચે ખસેડો', i: 'down', f: () => di < y.days.length - 1 && commit(() => y.days.splice(di + 1, 0, y.days.splice(di, 1)[0])) },
     { l: 'આખા દિવસનો સમય ખસેડો…', i: 'clock', f: () => shiftDay(di) },
+    { l: 'સમય પ્રમાણે ક્રમ ગોઠવો', i: 'list', f: () => sortDay(di) },
+    { l: 'WhatsApp માટે લખાણ', i: 'copy', f: () => shareText(dayText(y, di), `દિવસ ${g(di + 1)}`) },
     '-', { l: 'દિવસ કાઢી નાખો', i: 'trash', d: 1, f: () => { if (confirm(`દિવસ ${g(di + 1)} કાઢી નાખવો છે?`)) { commit(() => y.days.splice(di, 1)); toast('દિવસ કાઢી નાખ્યો', true); } } }
   ]);
 }
@@ -929,6 +1070,7 @@ function shiftDay(di) {
 function yatraMenu(btn) {
   menu(btn, [
     { l: 'આ યાત્રા ડુપ્લિકેટ કરો', i: 'copy', f: () => commit(() => { const c = clone(Y()); c.id = uid(); c.title += ' (નકલ)'; c.days.forEach(d => { d.id = uid(); d.items.forEach(x => x.id = uid()); }); S.yatras.push(c); S.currentId = c.id; }) },
+    { l: 'આખી યાત્રાનું લખાણ (WhatsApp)', i: 'copy', f: () => shareText(Y().days.map((d, i) => dayText(Y(), i, i === 0)).join('\n\n'), 'આખી યાત્રા') },
     { l: 'આ યાત્રા ફાઇલમાં સાચવો (JSON)', i: 'dl', f: () => download(Y().title + '.json', { type: 'yatra', yatra: Y() }) },
     { l: 'બધો ડેટા બેકઅપ (JSON)', i: 'dl', f: () => download('yatra-backup-' + iso(new Date()) + '.json', { type: 'backup', ...S }) },
     { l: 'ફાઇલમાંથી ખોલો (JSON)', i: 'ul', f: () => $('#fileIn').click() },
@@ -952,6 +1094,42 @@ function newYatra() {
         for (let i = 0; i < n; i++) { const d = blankDay(); if (r) EVENING_ROUTINE.forEach(([tx, a, b]) => d.items.push({ id: uid(), start: a, end: b, text: tx, km: '', place: '', pin: false })); y.days.push(d); }
         S.yatras.push(y); S.currentId = y.id;
       });
+    };
+  });
+}
+
+
+/* ---------- sort a day by time (items without time stay after the item before them) ---------- */
+function sortDay(di) {
+  const d = Y().days[di]; let last = -1;
+  const keyed = d.items.map((it, idx) => { if (it.start != null) last = it.start; return { it, key: it.start != null ? it.start : last + 0.001 * (idx + 1), idx }; });
+  keyed.sort((a, b) => a.key - b.key || a.idx - b.idx);
+  commit(() => { d.items = keyed.map(x => x.it); });
+  toast('સમય પ્રમાણે ક્રમ ગોઠવ્યો', true);
+}
+/* ---------- plain text for WhatsApp ---------- */
+function dayText(y, i, withTitle = true) {
+  const d = y.days[i], dt = dayDate(y, i), lines = [];
+  if (withTitle) lines.push(`*${y.title}${y.subtitle ? ' – ' + y.subtitle : ''}*`);
+  lines.push(`*દિવસ ${g(i + 1)} – ${dt ? weekday(dt) + ', ' + fmtLong(dt) : ''}*`);
+  let grp = null;
+  d.items.forEach(it => {
+    if (it.start != null) { const p = GROUP[period(it.start)]; if (p !== grp) { grp = p; lines.push(`_${p}_`); } }
+    lines.push(`${it.start != null ? range(it) + ' – ' : '• '}${it.text}${it.km ? ` (${g(it.km)} કિ.મી.)` : ''}`);
+  });
+  if (d.stay) lines.push(`રાત્રી રોકાણ: ${d.stay}`);
+  if (d.note) lines.push(`નોંધ: ${d.note}`);
+  return lines.join('\n');
+}
+function shareText(txt, label) {
+  modal(`<div class="m-h"><h3>${esc(label)} – લખાણ</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
+  <div class="m-b"><textarea class="in" id="shTxt" style="height:46vh;font-size:14px;line-height:1.5">${esc(txt)}</textarea></div>
+  <div class="m-f"><a class="btn left" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp માં ખોલો</a>
+  <button class="btn pri" id="shCopy">${ic('copy')} કૉપિ કરો</button></div>`, m => {
+    $('#shCopy', m).onclick = async () => {
+      const t = $('#shTxt', m);
+      try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand('copy'); }
+      toast('લખાણ કૉપિ થઈ ગયું ✓');
     };
   });
 }
@@ -1138,8 +1316,7 @@ document.addEventListener('click', e => {
 });
 function refreshDay(di) {
   const y = Y(), d = y.days[di], sec = $('#day-' + di); if (!sec) return;
-  const km = dayKm(d), rt = dayRoute(d);
-  sec.querySelector('.day-sub').innerHTML = `<span>${g(d.items.length)} કાર્યક્રમ</span>${km ? `<span>${g(km)} કિ.મી.</span>` : ''}${d.stay ? `<span>રોકાણ: ${esc(d.stay)}</span>` : ''}${rt ? `<span>${esc(rt)}</span>` : ''}`;
+  sec.querySelector('.day-sub').innerHTML = daySubHTML(d);
   const pills = $$('.summary .pill b'); if (pills[3]) pills[3].textContent = g(yatraKm(y));
 }
 function editPlace(id) {
@@ -1195,7 +1372,7 @@ function boot() {
   $('#undoBtn').onclick = undo;
   $('#printBtn').onclick = printNow;
   render(); updateUndo();
-  if (document.fonts) document.fonts.ready.then(() => renderPrint(Y()));
+  fontsReady().then(() => { renderPrint(Y()); if (tab === 'preview') fitPreviewZoom(); });
 }
 boot();
 
