@@ -3,52 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>યાત્રા આયોજન અને ટાઇમટેબલ</title>
+    <title>યાત્રા ટાઇમટેબલ સ્ટુડિયો</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #7c1d1d;
-            --primary-dark: #581111;
-            --primary-soft: #fdf4f4;
-            --gold: #c27803;
-            --gold-soft: #fef9ec;
-            --bg: #f1f5f9;
-            --surface: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #e2e8f0;
-            --radius: 14px;
-            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.07);
+            --primary-dark: #4c0f0f;
+            --primary-soft: #fdf2f2;
+            --gold: #b45309;
+            --gold-bg: #fffbeb;
+            --bg: #eef2f6;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
         }
 
         * {
             box-sizing: border-box;
-            font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+            font-family: 'Noto Sans Gujarati', sans-serif;
         }
 
         body {
             margin: 0;
             background: var(--bg);
-            color: var(--text-main);
-            font-size: 15.5px;
-            line-height: 1.55;
-            -webkit-font-smoothing: antialiased;
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.5;
         }
 
-        /* નેવિગેશન બાર */
-        .navbar {
+        /* ટોપ નેવિગેશન બાર */
+        .topbar {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             color: #fff;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 14px rgba(88, 17, 17, 0.25);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
 
-        .navbar-inner {
-            max-width: 1140px;
+        .topbar-inner {
+            max-width: 1160px;
             margin: 0 auto;
             padding: 12px 16px;
             display: flex;
@@ -64,31 +61,29 @@
             gap: 10px;
         }
 
-        .brand-icon {
+        .brand-logo {
             width: 38px;
             height: 38px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
             display: grid;
             place-items: center;
-            font-size: 1.25rem;
+            font-size: 1.3rem;
         }
 
-        .brand-title {
-            font-size: 1.15rem;
-            font-weight: 700;
+        .brand h1 {
             margin: 0;
-            letter-spacing: 0.2px;
+            font-size: 1.15rem;
+            font-weight: 800;
         }
 
-        .brand-sub {
+        .brand p {
+            margin: 0;
             font-size: 0.78rem;
             opacity: 0.85;
-            margin: 0;
         }
 
-        .nav-actions {
+        .actions {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
@@ -96,15 +91,15 @@
 
         button {
             border: none;
-            border-radius: 9px;
+            border-radius: 8px;
             padding: 8px 14px;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.18s ease;
+            transition: 0.15s ease;
         }
 
         button:active { transform: scale(0.97); }
@@ -112,7 +107,7 @@
         .btn-pdf {
             background: #10b981;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
         }
         .btn-pdf:hover { background: #059669; }
 
@@ -123,123 +118,118 @@
         .btn-edit.active {
             background: #fef08a;
             color: #713f12;
-            box-shadow: 0 0 0 2px #facc15;
+            box-shadow: 0 0 0 2px #fde047;
         }
 
         .btn-ghost {
-            background: rgba(255, 255, 255, 0.13);
+            background: rgba(255, 255, 255, 0.14);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
-        .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
 
-        .btn-light {
+        .btn-sm {
             background: #f1f5f9;
             color: #1e293b;
             border: 1px solid #cbd5e1;
-            padding: 6px 11px;
-            font-size: 0.85rem;
+            padding: 5px 9px;
+            font-size: 0.82rem;
         }
-        .btn-light:hover { background: #e2e8f0; }
 
-        .btn-danger {
+        .btn-del {
             background: #fee2e2;
             color: #b91c1c;
-            padding: 6px 10px;
-            font-size: 0.85rem;
+            padding: 5px 9px;
+            font-size: 0.82rem;
         }
-        .btn-danger:hover { background: #fecaca; }
 
-        /* મુખ્ય લેઆઉટ */
+        /* મુખ્ય કન્ટેનર */
         .container {
-            max-width: 1140px;
+            max-width: 1160px;
             margin: 20px auto;
             padding: 0 14px 50px;
         }
 
-        /* ટ્રિપ કંટ્રોલ અને હેડર કાર્ડ */
-        .hero-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+        /* ટ્રિપ હેડર કાર્ડ */
+        .trip-banner {
+            background: var(--card);
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
             border: 1px solid var(--border);
             overflow: hidden;
             margin-bottom: 20px;
         }
 
-        .hero-top {
-            background: linear-gradient(to right, var(--primary-soft), var(--gold-soft));
+        .trip-banner-top {
+            background: linear-gradient(120deg, #fff5f5 0%, #fffbeb 100%);
             padding: 20px;
-            border-bottom: 1px solid var(--border);
             text-align: center;
+            border-bottom: 1px solid var(--border);
         }
 
-        .hero-title {
+        .title-input {
             width: 100%;
             text-align: center;
             font-size: 1.65rem;
             font-weight: 800;
             color: var(--primary);
-            border: 1px solid transparent;
             background: transparent;
+            border: 1px solid transparent;
             border-radius: 8px;
-            padding: 4px 8px;
+            padding: 4px;
         }
 
-        .hero-subtitle {
+        .subtitle-input {
             width: 100%;
             text-align: center;
             font-size: 1rem;
             font-weight: 500;
-            color: var(--text-muted);
-            border: 1px solid transparent;
+            color: var(--muted);
             background: transparent;
+            border: 1px solid transparent;
             border-radius: 8px;
-            padding: 4px 8px;
+            padding: 4px;
             margin-top: 4px;
         }
 
-        body.edit-mode .hero-title,
-        body.edit-mode .hero-subtitle {
+        body.edit-mode .title-input,
+        body.edit-mode .subtitle-input {
             background: #fff;
-            border-color: #cbd5e1;
+            border-color: #94a3b8;
         }
 
-        .hero-meta-bar {
+        .trip-controls {
             padding: 14px 20px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            background: #fff;
+            gap: 12px;
         }
 
-        .meta-control {
+        .date-box {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
         }
 
-        .meta-control label {
+        .date-box label {
             font-weight: 700;
-            color: var(--text-main);
             font-size: 0.92rem;
         }
 
-        .date-picker {
+        .date-box input[type="date"] {
             padding: 7px 12px;
-            border: 1.5px solid var(--primary);
             border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary);
+            border: 1.5px solid var(--primary);
             background: var(--primary-soft);
-            cursor: pointer;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
         }
 
-        .stats-pills {
+        .pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
@@ -248,43 +238,45 @@
         .pill {
             background: #f8fafc;
             border: 1px solid var(--border);
-            padding: 6px 12px;
+            padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            color: var(--text-main);
         }
 
         .pill strong { color: var(--primary); }
 
-        /* એડિટ મોડ ટિપ બાર */
-        .edit-banner {
+        .edit-notice {
             background: #fffbeb;
-            border: 1px solid #fde68a;
-            color: #92400e;
+            border: 1px solid #fcd34d;
+            color: #78350f;
             padding: 10px 16px;
             border-radius: 10px;
             margin-bottom: 18px;
-            font-size: 0.9rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            font-size: 0.9rem;
         }
 
-        /* દિવસનું કાર્ડ */
-        .day-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+        /* દિવસનું કાર્ડ / પેજ */
+        .day-page {
+            background: var(--card);
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
             border: 1px solid var(--border);
-            margin-bottom: 22px;
+            margin-bottom: 24px;
             overflow: hidden;
         }
 
+        .pdf-only-header, .pdf-only-footer {
+            display: none;
+        }
+
         .day-header {
-            background: linear-gradient(90deg, var(--primary) 0%, #992626 100%);
+            background: linear-gradient(90deg, var(--primary) 0%, #9b2226 100%);
             color: #fff;
             padding: 12px 18px;
             display: flex;
@@ -294,39 +286,37 @@
             gap: 10px;
         }
 
-        .day-badge-group {
+        .day-title-group {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
         }
 
-        .day-num-badge {
+        .day-badge {
             background: #fff;
             color: var(--primary);
             font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 8px;
+            padding: 3px 12px;
+            border-radius: 7px;
             font-size: 1rem;
         }
 
-        .day-date-text {
+        .day-date {
             font-size: 1.08rem;
             font-weight: 700;
-            letter-spacing: 0.2px;
         }
 
-        .day-km-badge {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 4px 11px;
+        .day-km {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 3px 11px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 600;
         }
 
-        /* ટેબલ */
-        .table-responsive {
+        .table-wrap {
             width: 100%;
             overflow-x: auto;
         }
@@ -338,68 +328,102 @@
 
         th {
             background: #f8fafc;
-            color: #334155;
+            color: #1e293b;
             font-weight: 700;
             font-size: 0.92rem;
             text-align: left;
-            padding: 11px 14px;
+            padding: 10px 14px;
             border-bottom: 2px solid var(--border);
         }
 
         td {
-            padding: 10px 14px;
-            border-bottom: 1px solid #f1f5f9;
+            padding: 9px 14px;
+            border-bottom: 1px solid #e2e8f0;
             vertical-align: middle;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
 
-        tbody tr:hover { background: #fafafa; }
+        tbody tr:nth-child(even) {
+            background: #fcfcfd;
+        }
 
-        .col-time { width: 24%; font-weight: 700; color: var(--primary); white-space: nowrap; }
+        .col-time { width: 25%; font-weight: 700; color: var(--primary); white-space: nowrap; }
         .col-desc { width: 42%; font-weight: 500; }
-        .col-km { width: 10%; text-align: center; font-weight: 600; color: #475569; }
+        .col-km { width: 9%; text-align: center; font-weight: 700; color: #334155; white-space: nowrap; }
         .col-place { width: 24%; }
-        .col-act { width: 110px; text-align: center; white-space: nowrap; }
+        .col-act { width: 105px; text-align: center; white-space: nowrap; }
 
-        .place-tag {
+        .place-pill {
             display: inline-block;
-            background: var(--gold-soft);
+            background: var(--gold-bg);
             color: #92400e;
             border: 1px solid #fde68a;
-            padding: 3px 10px;
+            padding: 2px 10px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
-        /* એડિટ ઇનપુટ્સ */
-        .edit-time-box {
+        /* ૧૨-કલાક એડિટ કંટ્રોલ્સ */
+        .time-editor {
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
-        .edit-time-row {
+        .time-inputs-row {
             display: flex;
             align-items: center;
             gap: 4px;
+            flex-wrap: nowrap;
         }
 
-        input[type="time"], input[type="number"], input[type="text"] {
-            border: 1px solid #cbd5e1;
+        .t-num {
+            width: 46px;
+            padding: 5px 4px;
+            text-align: center;
+            border: 1px solid #94a3b8;
             border-radius: 6px;
-            padding: 6px 8px;
+            font-weight: 700;
             font-size: 0.9rem;
-            color: var(--text-main);
-            background: #fff;
         }
 
-        input[type="time"] { width: 112px; font-weight: 600; }
-        .dur-input { width: 68px; text-align: center; }
-        .km-input { width: 72px; text-align: center; }
-        .full-input { width: 100%; }
+        .t-ampm {
+            padding: 5px 4px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            background: #f8fafc;
+        }
 
-        .preview-time-hint {
+        .t-dur {
+            width: 54px;
+            padding: 5px 4px;
+            text-align: center;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .txt-input {
+            width: 100%;
+            padding: 6px 9px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .km-input {
+            width: 66px;
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .time-preview-lbl {
             font-size: 0.78rem;
             color: var(--primary);
             font-weight: 600;
@@ -410,12 +434,14 @@
             background: #f8fafc;
             border-top: 1px solid var(--border);
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
-        /* મોબાઇલ વ્યૂ (નોન-એડિટ મોડમાં કાર્ડ સ્ટાઇલ) */
-        @media (max-width: 720px) {
+        /* સ્ક્રીન પર નાના મોબાઇલ માટે (ફક્ત વ્યૂ મોડમાં) */
+        @media screen and (max-width: 680px) {
             body:not(.edit-mode) thead { display: none; }
             body:not(.edit-mode) table,
             body:not(.edit-mode) tbody,
@@ -425,56 +451,41 @@
                 width: 100% !important;
             }
             body:not(.edit-mode) tr {
-                padding: 12px 16px;
-                border-bottom: 1px solid var(--border);
+                padding: 11px 15px;
+                border-bottom: 1px solid #e2e8f0;
             }
             body:not(.edit-mode) td {
-                padding: 2px 0;
                 border: none;
+                padding: 2px 0;
                 text-align: left !important;
             }
-            body:not(.edit-mode) .col-time {
-                font-size: 0.92rem;
-                margin-bottom: 2px;
-            }
-            body:not(.edit-mode) .col-desc {
-                font-size: 1.05rem;
-                font-weight: 600;
-                color: #0f172a;
-            }
-            body:not(.edit-mode) .col-km:not(:empty)::before {
-                content: "અંતર: ";
-                font-weight: 400;
-                color: #64748b;
-            }
-            body:not(.edit-mode) .col-km:not(:empty)::after {
-                content: " કિ.મી.";
-            }
-            body:not(.edit-mode) .col-place:not(:empty) {
-                margin-top: 5px;
-            }
+            body:not(.edit-mode) .col-time { font-size: 0.92rem; }
+            body:not(.edit-mode) .col-desc { font-size: 1.04rem; font-weight: 600; }
+            body:not(.edit-mode) .col-km:not(:empty)::before { content: "અંતર: "; color: #64748b; font-weight: 400; }
+            body:not(.edit-mode) .col-km:not(:empty)::after { content: " કિ.મી."; }
+            body:not(.edit-mode) .col-place:not(:empty) { margin-top: 4px; }
         }
 
-        /* =========================================================
-           A4 PDF પ્રિન્ટ સેટિંગ્સ
-           1) @page { margin: 0 } થી બ્રાઉઝરના હેડર/ફુટર (તારીખ, URL) ગાયબ થશે
-           2) દરેક દિવસ અલગ A4 પેજ પર આવશે
-           ========================================================= */
+        /* ==============================================================
+           PDF / PRINT મોડ:
+           - ૧ પેજ = ૧ દિવસ (દરેક દિવસ અલગ પેજ પર)
+           - બ્રાઉઝર હેડર/ફુટર (તારીખ, URL) સંપૂર્ણ બંધ (@page margin: 0)
+           - મોબાઇલ કે કમ્પ્યુટર ગમે ત્યાંથી PDF કરો, ટેબલ એક જ આડી લાઇનમાં રહેશે
+           ============================================================== */
         @media print {
             @page {
-                size: A4 portrait;
-                margin: 0mm;
+                margin: 0 !important;
             }
 
             html, body {
                 background: #ffffff !important;
-                color: #000000 !important;
+                color: #0f172a !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 width: 100% !important;
             }
 
-            .navbar, .no-print, .edit-banner, .day-footer, .col-act, .hero-card {
+            .topbar, .trip-banner, .edit-notice, .day-footer, .col-act, .no-print {
                 display: none !important;
             }
 
@@ -484,456 +495,494 @@
                 padding: 0 !important;
             }
 
-            .day-card {
+            .day-page {
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
                 margin: 0 !important;
-                padding: 11mm 12mm 10mm 12mm !important;
+                padding: 10mm 12mm !important;
+                min-height: 100vh !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
                 page-break-after: always !important;
                 break-after: page !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
 
-            .day-card:last-child {
+            .day-page:last-child {
                 page-break-after: auto !important;
                 break-after: auto !important;
             }
 
-            .print-trip-banner {
+            /* PDF ટોપ બ્રોશર હેડર */
+            .pdf-only-header {
                 display: flex !important;
                 justify-content: space-between;
-                align-items: baseline;
-                border-bottom: 2px solid #000;
-                padding-bottom: 4px;
-                margin-bottom: 8px;
+                align-items: center;
+                border-bottom: 2.5px solid #7c1d1d;
+                padding-bottom: 6px;
+                margin-bottom: 10px;
             }
 
-            .print-trip-banner h2 {
-                margin: 0;
+            .pdf-only-header .pdf-trip-name {
                 font-size: 16pt;
                 font-weight: 800;
-                color: #000;
+                color: #7c1d1d !important;
             }
 
-            .print-trip-banner span {
-                font-size: 11pt;
+            .pdf-only-header .pdf-trip-sub {
+                font-size: 10.5pt;
                 font-weight: 600;
-                color: #222;
+                color: #475569 !important;
             }
 
             .day-header {
-                background: #f1f5f9 !important;
-                color: #000 !important;
-                border: 1.5px solid #000 !important;
-                border-bottom: none !important;
-                padding: 7px 12px !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+                background: #7c1d1d !important;
+                color: #ffffff !important;
+                border-radius: 8px 8px 0 0 !important;
+                padding: 8px 14px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
-            .day-num-badge {
-                background: #000 !important;
-                color: #fff !important;
-                font-size: 13pt !important;
-                padding: 2px 10px !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+            .day-badge {
+                background: #ffffff !important;
+                color: #7c1d1d !important;
+                font-size: 12.5pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
-            .day-date-text {
-                font-size: 14pt !important;
-                color: #000 !important;
+            .day-date {
+                font-size: 13.5pt !important;
+                color: #ffffff !important;
             }
 
-            .day-km-badge {
-                border: 1px solid #000 !important;
-                color: #000 !important;
-                font-size: 11.5pt !important;
+            .day-km {
+                background: rgba(255,255,255,0.2) !important;
+                color: #ffffff !important;
+                font-size: 11pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
-            table, thead, tbody, tr, th, td {
-                display: table-revert !important;
+            /* મોબાઇલ સ્ટેકિંગ ઓવરરાઇડ કરીને ફરજિયાત આડી લાઇન (Table Row) */
+            .table-wrap {
+                overflow: visible !important;
+                flex-grow: 1;
             }
 
             table {
+                display: table !important;
                 width: 100% !important;
-                border: 1.5px solid #000 !important;
+                border-collapse: collapse !important;
+                border: 1.5px solid #94a3b8 !important;
+            }
+
+            thead {
+                display: table-header-group !important;
+            }
+
+            tbody {
+                display: table-row-group !important;
+            }
+
+            tr {
+                display: table-row !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            th, td {
+                display: table-cell !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 6.5px 9px !important;
+                font-size: 11.5pt !important;
+                line-height: 1.3 !important;
+                vertical-align: middle !important;
             }
 
             th {
-                background: #e2e8f0 !important;
-                color: #000 !important;
-                border: 1px solid #000 !important;
-                padding: 6px 8px !important;
-                font-size: 12.5pt !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            td {
-                border: 1px solid #000 !important;
-                padding: 5.5px 8px !important;
+                background: #f1f5f9 !important;
+                color: #0f172a !important;
                 font-size: 12pt !important;
-                color: #000 !important;
-                line-height: 1.3 !important;
+                font-weight: 800 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
-            .col-time { width: 24% !important; color: #000 !important; }
-            .col-desc { width: 43% !important; }
-            .col-km { width: 9% !important; text-align: center !important; }
+            tbody tr:nth-child(even) {
+                background: #f8fafc !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .col-time { width: 25% !important; color: #7c1d1d !important; font-weight: 700 !important; }
+            .col-desc { width: 42% !important; color: #0f172a !important; font-weight: 500 !important; }
+            .col-km { width: 9% !important; text-align: center !important; color: #334155 !important; font-weight: 700 !important; }
             .col-place { width: 24% !important; }
 
-            .place-tag {
-                background: none !important;
-                border: none !important;
-                padding: 0 !important;
-                color: #000 !important;
-                font-size: 12pt !important;
+            .place-pill {
+                background: #fef3c7 !important;
+                color: #78350f !important;
+                border: 1px solid #f59e0b !important;
+                font-size: 10.5pt !important;
+                padding: 1px 7px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
-        }
 
-        .print-trip-banner {
-            display: none;
+            /* PDF બોટમ ફુટર */
+            .pdf-only-footer {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                border-top: 1.5px solid #cbd5e1;
+                padding-top: 6px;
+                margin-top: 10px;
+                font-size: 10.5pt;
+                font-weight: 600;
+                color: #475569 !important;
+            }
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar no-print">
-    <div class="navbar-inner">
+<header class="topbar no-print">
+    <div class="topbar-inner">
         <div class="brand">
-            <div class="brand-icon">🛕</div>
+            <div class="brand-logo">🛕</div>
             <div>
-                <h1 class="brand-title">યાત્રા ટાઇમટેબલ સ્ટુડિયો</h1>
-                <p class="brand-sub">ઓટો-તારીખ • ઓટો-ટાઇમ • A4 PDF</p>
+                <h1>યાત્રા ટાઇમટેબલ સ્ટુડિયો</h1>
+                <p>૧૨-કલાક ઓટો-ટાઇમ • ઓટો-તારીખ • ૧ દિવસ = ૧ પેજ PDF</p>
             </div>
         </div>
-        <div class="nav-actions">
-            <button id="editBtn" class="btn-edit" onclick="toggleEditMode()">✏️ એડિટ કરો</button>
-            <button class="btn-ghost" onclick="addDay()">+ દિવસ ઉમેરો</button>
-            <button class="btn-pdf" onclick="exportPDF()">🖨️ A4 PDF (૧ દિવસ/પેજ)</button>
-            <button class="btn-ghost" onclick="downloadBackup()">⬇️ બેકઅપ</button>
-            <button class="btn-ghost" onclick="document.getElementById('fileInput').click()">⬆️ ખોલો</button>
-            <button class="btn-ghost" onclick="resetData()">🔄 રીસેટ</button>
-            <input type="file" id="fileInput" accept=".json" style="display:none" onchange="uploadBackup(event)">
+        <div class="actions">
+            <button id="editBtn" class="btn-edit" onclick="toggleEdit()">✏️ એડિટ કરો</button>
+            <button class="btn-ghost" onclick="addDay()">+ નવો દિવસ</button>
+            <button class="btn-pdf" onclick="printPDF()">🖨️ PDF બનાવો</button>
+            <button class="btn-ghost" onclick="exportBackup()">⬇️ બેકઅપ</button>
+            <button class="btn-ghost" onclick="document.getElementById('importInput').click()">⬆️ ખોલો</button>
+            <button class="btn-ghost" onclick="resetAll()">🔄 રીસેટ</button>
+            <input type="file" id="importInput" accept=".json" style="display:none" onchange="importBackup(event)">
         </div>
     </div>
-</nav>
+</header>
 
 <main class="container" id="app"></main>
 
 <script>
-const GUJ_DIGITS = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
-const GUJ_WEEKDAYS = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
+const GUJ_NUMS = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+const GUJ_DAYS = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
 
-function toGujNum(val) {
-    return String(val).replace(/\d/g, d => GUJ_DIGITS[d]);
+function toGuj(v) {
+    return String(v).replace(/\d/g, d => GUJ_NUMS[d]);
 }
 
-function fromGujNum(str) {
-    return String(str || '').replace(/[૦-૯]/g, d => GUJ_DIGITS.indexOf(d));
+function fromGuj(s) {
+    return String(s || '').replace(/[૦-૯]/g, d => GUJ_NUMS.indexOf(d));
 }
 
-// તારીખ અને વાર ઓટોમેટિક ગણવા માટે
-function getDayDateInfo(startDateStr, dayIndex) {
-    const parts = (startDateStr || '2027-01-06').split('-').map(Number);
-    const dt = new Date(parts[0], parts[1] - 1, parts[2] + dayIndex);
-    const d = dt.getDate();
-    const m = dt.getMonth() + 1;
-    const y = dt.getFullYear();
-    const dateText = `${toGujNum(d)}-${toGujNum(m)}-${toGujNum(y)}`;
-    const weekday = GUJ_WEEKDAYS[dt.getDay()];
-    return { dateText, weekday };
+// તારીખ અને વાર ઓટોમેટિક
+function getDateDetails(startDateStr, offsetDays) {
+    const [y, m, d] = (startDateStr || '2027-01-06').split('-').map(Number);
+    const dt = new Date(y, m - 1, d + offsetDays);
+    return {
+        dateStr: `${toGuj(dt.getDate())}-${toGuj(dt.getMonth() + 1)}-${toGuj(dt.getFullYear())}`,
+        weekday: GUJ_DAYS[dt.getDay()]
+    };
 }
 
-// સમય ("HH:MM") ને મિનિટમાં ફેરવવા અને પાછું "HH:MM" બનાવવા
-function timeToMins(t) {
-    if (!t || !t.includes(':')) return 360;
-    const [h, m] = t.split(':').map(Number);
-    return (h * 60 + m) % 1440;
+// ૧૨-કલાક <-> મિનિટ કન્વર્ઝન
+// દરેક રોમાં startMins (0 થી 1439, સવારના 12:00 AM થી ગણતરી) અને dur (મિનિટ) સેવ રહેશે
+function minsTo12Parts(totalMins) {
+    const m = ((totalMins % 1440) + 1440) % 1440;
+    const h24 = Math.floor(m / 60);
+    const min = m % 60;
+    const period = h24 < 12 ? 'AM' : 'PM';
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+    return { h12, min, period, h24 };
 }
 
-function minsToTime(mins) {
-    const total = ((mins % 1440) + 1440) % 1440;
-    const h = String(Math.floor(total / 60)).padStart(2, '0');
-    const m = String(total % 60).padStart(2, '0');
-    return `${h}:${m}`;
+function parts12ToMins(h12, min, period) {
+    let h = Math.min(12, Math.max(1, parseInt(h12, 10) || 12));
+    let mn = Math.min(59, Math.max(0, parseInt(min, 10) || 0));
+    if (period === 'AM') {
+        if (h === 12) h = 0;
+    } else {
+        if (h !== 12) h += 12;
+    }
+    return h * 60 + mn;
 }
 
-function getPeriodLabel(mins) {
-    const h = Math.floor(((mins % 1440) + 1440) % 1440 / 60);
-    if (h >= 4 && h < 12) return 'સવારે';
-    if (h >= 12 && h < 16) return 'બપોરે';
-    if (h >= 16 && h < 20) return 'સાંજે';
+function getGujaratiPrahar(h24) {
+    if (h24 >= 4 && h24 < 12) return 'સવારે';
+    if (h24 >= 12 && h24 < 16) return 'બપોરે';
+    if (h24 >= 16 && h24 < 20) return 'સાંજે';
     return 'રાત્રે';
 }
 
-function formatClock12(mins) {
-    const total = ((mins % 1440) + 1440) % 1440;
-    let h = Math.floor(total / 60) % 12;
-    if (h === 0) h = 12;
-    const m = String(total % 60).padStart(2, '0');
-    return `${toGujNum(h)}:${toGujNum(m)}`;
+function format12ClockGuj(totalMins) {
+    const { h12, min } = minsTo12Parts(totalMins);
+    return `${toGuj(h12)}:${toGuj(String(min).padStart(2, '0'))}`;
 }
 
-// ગુજરાતી સમય ફોર્મેટ (જેમ કે: "સવારે ૬:૦૦" અથવા "૭:૩૦ થી ૧૦:૧૫")
-function formatGujaratiTimeRange(startStr, durMins, customText) {
-    if (customText) return customText;
-    if (!startStr) return '';
-    const sMins = timeToMins(startStr);
-    const dur = Number(durMins) || 0;
-    if (dur <= 0) {
-        return `${getPeriodLabel(sMins)} ${formatClock12(sMins)}`;
+function formatDisplayTime(startMins, dur) {
+    const { h24 } = minsTo12Parts(startMins);
+    const d = Number(dur) || 0;
+    if (d <= 0) {
+        return `${getGujaratiPrahar(h24)} ${format12ClockGuj(startMins)}`;
     }
-    const eMins = sMins + dur;
-    return `${formatClock12(sMins)} થી ${formatClock12(eMins)}`;
+    return `${format12ClockGuj(startMins)} થી ${format12ClockGuj(startMins + d)}`;
 }
 
-// મૂળ નિલકંઠ યાત્રાનો સંપૂર્ણ ડેટા (ઓટો-ટાઇમ લોજિક સાથે)
-const INITIAL_DATA = {
+// મૂળ નિલકંઠ યાત્રા ડેટા (startMins = મિનિટમાં)
+const DEFAULT_TRIP = {
     title: "નિલકંઠ યાત્રા (દક્ષિણ ભારત)",
     subtitle: "સત્સંગ, તીર્થદર્શન અને પવિત્ર યાત્રાધામોનો દૈનિક કાર્યક્રમ",
     startDate: "2027-01-06",
-    autoCascadeTime: true,
+    autoShift: true,
     days: [
         {
             rows: [
-                { start: "06:00", dur: 0, desc: "મુન્દ્રા એરપોર્ટ પહોચવું", km: "", place: "" },
-                { start: "08:00", dur: 0, desc: "મુન્દ્રા થી મુંબઇ ફલાઇટ", km: "૮૭૩", place: "" },
-                { start: "09:30", dur: 0, desc: "મુંબઇ પહોચશું", km: "", place: "" },
-                { start: "10:00", dur: 180, desc: "પાર્લા વિશ્રાંતિ ભવન ઠાકોરજીના થાળ", km: "", place: "" },
-                { start: "13:00", dur: 0, desc: "મુંબઇ એરપોર્ટ પહોચશું", km: "", place: "" },
-                { start: "15:00", dur: 0, desc: "મુંબઇ થી ભુવનેશ્વર ફ્લાઇટ", km: "૧૬૨૯", place: "" },
-                { start: "17:00", dur: 0, desc: "ભુવનેશ્વર પહોચશું", km: "", place: "" },
-                { start: "18:00", dur: 0, desc: "હોટલ પહોચશું", km: "", place: "" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન", km: "", place: "" }
+                { startMins: 360, dur: 0, desc: "મુન્દ્રા એરપોર્ટ પહોચવું", km: "", place: "" },
+                { startMins: 480, dur: 0, desc: "મુન્દ્રા થી મુંબઇ ફલાઇટ", km: "૮૭૩", place: "" },
+                { startMins: 570, dur: 0, desc: "મુંબઇ પહોચશું", km: "", place: "" },
+                { startMins: 600, dur: 180, desc: "પાર્લા વિશ્રાંતિ ભવન ઠાકોરજીના થાળ", km: "", place: "" },
+                { startMins: 780, dur: 0, desc: "મુંબઇ એરપોર્ટ પહોચશું", km: "", place: "" },
+                { startMins: 900, dur: 0, desc: "મુંબઇ થી ભુવનેશ્વર ફ્લાઇટ", km: "૧૬૨૯", place: "" },
+                { startMins: 1020, dur: 0, desc: "ભુવનેશ્વર પહોચશું", km: "", place: "" },
+                { startMins: 1080, dur: 0, desc: "હોટલ પહોચશું", km: "", place: "" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:30", dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
-                { start: "07:30", dur: 165, desc: "ભુવનેશ્વર થી કોણાર્ક સૂર્યમંદિર", km: "૭૨", place: "સૂર્યમંદિર" },
-                { start: "10:15", dur: 105, desc: "સૂર્યમંદિર થી સાક્ષીગોપાલ", km: "૪૯", place: "સાક્ષીગોપાલ દર્શન" },
-                { start: "12:00", dur: 45, desc: "સાક્ષીગોપાલ થી જગન્નાથપુરી હોટલ", km: "૪૦", place: "" },
-                { start: "12:45", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "13:30", dur: 60, desc: "વિશ્રાંતિ", km: "", place: "" },
-                { start: "15:00", dur: 0, desc: "ઇન્દ્રદ્યુમ્ન સરોવર સ્નાન", km: "", place: "ઇન્દ્રદ્યુમ્ન સરોવર" },
-                { start: "15:30", dur: 0, desc: "ચક્રતીર્થ દર્શન", km: "", place: "ચક્રતીર્થ દર્શન" },
-                { start: "16:30", dur: 0, desc: "સમુદ્ર સ્નાન", km: "", place: "સમુદ્ર સ્નાન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 60, desc: "સત્સંગ કથાવાર્તા - જગન્નાથપુરી ઇતિહાસ", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "21:30", dur: 0, desc: "જગન્નાથ મંદિર દર્શન", km: "", place: "જગન્નાથ મંદિર" },
-                { start: "22:30", dur: 0, desc: "રાત્રી શયન – જગન્નાથપુરી હોટલ", km: "", place: "" }
+                { startMins: 390, dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
+                { startMins: 450, dur: 165, desc: "ભુવનેશ્વર થી કોણાર્ક સૂર્યમંદિર", km: "૭૨", place: "સૂર્યમંદિર" },
+                { startMins: 615, dur: 105, desc: "સૂર્યમંદિર થી સાક્ષીગોપાલ", km: "૪૯", place: "સાક્ષીગોપાલ દર્શન" },
+                { startMins: 720, dur: 45, desc: "સાક્ષીગોપાલ થી જગન્નાથપુરી હોટલ", km: "૪૦", place: "" },
+                { startMins: 765, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 810, dur: 60, desc: "વિશ્રાંતિ", km: "", place: "" },
+                { startMins: 900, dur: 0, desc: "ઇન્દ્રદ્યુમ્ન સરોવર સ્નાન", km: "", place: "ઇન્દ્રદ્યુમ્ન સરોવર" },
+                { startMins: 930, dur: 0, desc: "ચક્રતીર્થ દર્શન", km: "", place: "ચક્રતીર્થ દર્શન" },
+                { startMins: 990, dur: 0, desc: "સમુદ્ર સ્નાન", km: "", place: "સમુદ્ર સ્નાન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 60, desc: "સત્સંગ કથાવાર્તા - જગન્નાથપુરી ઇતિહાસ", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1290, dur: 0, desc: "જગન્નાથ મંદિર દર્શન", km: "", place: "જગન્નાથ મંદિર" },
+                { startMins: 1350, dur: 0, desc: "રાત્રી શયન – જગન્નાથપુરી હોટલ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 240, desc: "મહાપૂજા", km: "", place: "" },
-                { start: "12:00", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "12:30", dur: 330, desc: "જગન્નાપુરી થી માનસપુર (મંદાસા)", km: "૨૧૬", place: "માનસપુર દર્શન" },
-                { start: "18:00", dur: 0, desc: "વાસુદેવ પેરુમલ ભગવાન દર્શન", km: "", place: "" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા - માનસપુર ઇતિહાસ", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – માનસપુર હોટલ", km: "", place: "" }
+                { startMins: 420, dur: 240, desc: "મહાપૂજા", km: "", place: "" },
+                { startMins: 720, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 750, dur: 330, desc: "જગન્નાપુરી થી માનસપુર (મંદાસા)", km: "૨૧૬", place: "માનસપુર દર્શન" },
+                { startMins: 1080, dur: 0, desc: "વાસુદેવ પેરુમલ ભગવાન દર્શન", km: "", place: "" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા - માનસપુર ઇતિહાસ", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – માનસપુર હોટલ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
-                { start: "08:00", dur: 120, desc: "માનસપુર થી આદિકૂર્મ (શ્રીકાકુલમ)", km: "૯૮", place: "" },
-                { start: "10:30", dur: 0, desc: "આદિકૂર્મ દર્શન", km: "", place: "આદિકૂર્મ દર્શન" },
-                { start: "11:30", dur: 0, desc: "ઠાકોરજીના થાળ - પ્રસાદ", km: "", place: "" },
-                { start: "12:00", dur: 135, desc: "આદિકૂર્મ થી વિશાખાપટ્ટનમ્", km: "૯૮", place: "" },
-                { start: "14:15", dur: 105, desc: "વિશાખાપટ્ટનમ્ - હોટલ", km: "", place: "" },
-                { start: "16:00", dur: 120, desc: "સિંહાચલમ નરસિંહભગવાન દર્શન", km: "૧૫", place: "સિંહાચલમ દર્શન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – વિશાખાપટ્ટનમ હોટલ", km: "", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
+                { startMins: 480, dur: 120, desc: "માનસપુર થી આદિકૂર્મ (શ્રીકાકુલમ)", km: "૯૮", place: "" },
+                { startMins: 630, dur: 0, desc: "આદિકૂર્મ દર્શન", km: "", place: "આદિકૂર્મ દર્શન" },
+                { startMins: 690, dur: 0, desc: "ઠાકોરજીના થાળ - પ્રસાદ", km: "", place: "" },
+                { startMins: 720, dur: 135, desc: "આદિકૂર્મ થી વિશાખાપટ્ટનમ્", km: "૯૮", place: "" },
+                { startMins: 855, dur: 105, desc: "વિશાખાપટ્ટનમ્ - હોટલ", km: "", place: "" },
+                { startMins: 960, dur: 120, desc: "સિંહાચલમ નરસિંહભગવાન દર્શન", km: "૧૫", place: "સિંહાચલમ દર્શન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – વિશાખાપટ્ટનમ હોટલ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
-                { start: "08:00", dur: 120, desc: "સબમરીન મ્યૂઝિયમ્", km: "", place: "" },
-                { start: "10:00", dur: 30, desc: "પ્રસાદ", km: "", place: "" },
-                { start: "11:00", dur: 0, desc: "વિશાખાપટ્ટનમ્ એરપોર્ટ પહોચશું", km: "", place: "" },
-                { start: "12:50", dur: 0, desc: "વિશાખાપટ્ટનમ્ થી હૈદ્રાબાદ ફલાઇટ", km: "૫૯૫", place: "" },
-                { start: "14:05", dur: 0, desc: "હૈદ્રાબાદ પહોચશું", km: "", place: "" },
-                { start: "15:00", dur: 0, desc: "નીલકંઠ ગુરુકુળ – મેવાનો પ્રસાદ", km: "", place: "" },
-                { start: "16:00", dur: 120, desc: "રામાનુજાચાર્ય – સ્ટેચ્યુ ઓફ ઇક્વાલિટી", km: "", place: "રામાનુજ દર્શન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – હૈદ્રાબાદ હોટલ", km: "", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
+                { startMins: 480, dur: 120, desc: "સબમરીન મ્યૂઝિયમ્", km: "", place: "" },
+                { startMins: 600, dur: 30, desc: "પ્રસાદ", km: "", place: "" },
+                { startMins: 660, dur: 0, desc: "વિશાખાપટ્ટનમ્ એરપોર્ટ પહોચશું", km: "", place: "" },
+                { startMins: 770, dur: 0, desc: "વિશાખાપટ્ટનમ્ થી હૈદ્રાબાદ ફલાઇટ", km: "૫૯૫", place: "" },
+                { startMins: 845, dur: 0, desc: "હૈદ્રાબાદ પહોચશું", km: "", place: "" },
+                { startMins: 900, dur: 0, desc: "નીલકંઠ ગુરુકુળ – મેવાનો પ્રસાદ", km: "", place: "" },
+                { startMins: 960, dur: 120, desc: "રામાનુજાચાર્ય – સ્ટેચ્યુ ઓફ ઇક્વાલિટી", km: "", place: "રામાનુજ દર્શન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – હૈદ્રાબાદ હોટલ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
-                { start: "07:30", dur: 210, desc: "યાદવાગીરી ગુટ્ટા – સુવર્ણગીરી", km: "", place: "" },
-                { start: "11:30", dur: 0, desc: "ઠાકોરજીના થાળ – નીલકંઠ ગુરુકુળ", km: "", place: "" },
-                { start: "12:00", dur: 360, desc: "હૈદ્રાબાદ થી શ્રીશૈલમ", km: "૩૦૭", place: "" },
-                { start: "18:00", dur: 45, desc: "મલ્લિકાર્જુન જ્યોતિર્લિંગ દર્શન", km: "", place: "શ્રીશૈલમ દર્શન" },
-                { start: "18:45", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:45", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:15", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – શ્રીશૈલમ રાત્રી રોકાણ", km: "", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
+                { startMins: 450, dur: 210, desc: "યાદવાગીરી ગુટ્ટા – સુવર્ણગીરી", km: "", place: "" },
+                { startMins: 690, dur: 0, desc: "ઠાકોરજીના થાળ – નીલકંઠ ગુરુકુળ", km: "", place: "" },
+                { startMins: 720, dur: 360, desc: "હૈદ્રાબાદ થી શ્રીશૈલમ", km: "૩૦૭", place: "" },
+                { startMins: 1080, dur: 45, desc: "મલ્લિકાર્જુન જ્યોતિર્લિંગ દર્શન", km: "", place: "શ્રીશૈલમ દર્શન" },
+                { startMins: 1125, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1185, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1215, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – શ્રીશૈલમ રાત્રી રોકાણ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:30", dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
-                { start: "07:00", dur: 480, desc: "શ્રીશૈલમ થી તિરૂપતિ", km: "૪૧૦", place: "" },
-                { start: "12:00", dur: 0, desc: "ઠાકોરજીના થાળ - રસ્તામાં", km: "", place: "" },
-                { start: "15:30", dur: 0, desc: "તિરુપતિમાં હોટેલ ચેકઇન", km: "", place: "" },
-                { start: "16:00", dur: 150, desc: "શ્રીકાલાસ્તી મંદિર દર્શન", km: "૪૨", place: "શ્રીકાલાસ્તી દર્શન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – તિરુપતિમાં રાત્રી રોકાણ", km: "", place: "" }
+                { startMins: 390, dur: 0, desc: "બાલભોગ નાસ્તો", km: "", place: "" },
+                { startMins: 420, dur: 480, desc: "શ્રીશૈલમ થી તિરૂપતિ", km: "૪૧૦", place: "" },
+                { startMins: 720, dur: 0, desc: "ઠાકોરજીના થાળ - રસ્તામાં", km: "", place: "" },
+                { startMins: 930, dur: 0, desc: "તિરુપતિમાં હોટેલ ચેકઇન", km: "", place: "" },
+                { startMins: 960, dur: 150, desc: "શ્રીકાલાસ્તી મંદિર દર્શન", km: "૪૨", place: "શ્રીકાલાસ્તી દર્શન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – તિરુપતિમાં રાત્રી રોકાણ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "05:30", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "06:30", dur: 510, desc: "તિરુપતિ ભગવાન દર્શન", km: "૨૨", place: "તિરુપતિ દર્શન" },
-                { start: "15:00", dur: 150, desc: "તિરુપતિ થી વેલુર", km: "૮૧", place: "" },
-                { start: "17:30", dur: 60, desc: "લક્ષ્મીનારાયણી મંદિર દર્શન", km: "", place: "સુવર્ણ મંદિર દર્શન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન – વેલુરમાં રાત્રી રોકાણ", km: "", place: "" }
+                { startMins: 330, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 390, dur: 510, desc: "તિરુપતિ ભગવાન દર્શન", km: "૨૨", place: "તિરુપતિ દર્શન" },
+                { startMins: 900, dur: 150, desc: "તિરુપતિ થી વેલુર", km: "૮૧", place: "" },
+                { startMins: 1050, dur: 60, desc: "લક્ષ્મીનારાયણી મંદિર દર્શન", km: "", place: "સુવર્ણ મંદિર દર્શન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન – વેલુરમાં રાત્રી રોકાણ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "07:30", dur: 90, desc: "કાંચીપુરમ દર્શન", km: "૪૦", place: "કાંચીપુરમ્" },
-                { start: "09:00", dur: 90, desc: "ભૂતપૂરી દર્શન", km: "૩૩", place: "ભૂતપૂરી" },
-                { start: "10:30", dur: 105, desc: "મધુરાન્તકમ્ દર્શન", km: "૬૦", place: "મધુરાન્તકમ્" },
-                { start: "12:30", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "13:30", dur: 150, desc: "મધુરાન્તકમ્ થી ચિદમ્બરમ્", km: "૧૫૦", place: "" },
-                { start: "16:00", dur: 30, desc: "ચિદમ્બરમ્ દર્શન", km: "", place: "ચિદમ્બરમ્" },
-                { start: "16:30", dur: 90, desc: "ચિદમ્બરમ્ થી કુંભકોણમ્", km: "૭૨", place: "" },
-                { start: "18:00", dur: 60, desc: "કુંભકોણમ્ દર્શન", km: "", place: "કુંભકોણમ્" },
-                { start: "19:00", dur: 60, desc: "સંધ્યા આરતી, નિત્ય નિયમ - ચેષ્ટા, સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 60, desc: "સાયં ઠાકોરજીના થાળ – ભોજન અને રાત્રી શયન (કુંભકોણમ્)", km: "", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 450, dur: 90, desc: "કાંચીપુરમ દર્શન", km: "૪૦", place: "કાંચીપુરમ્" },
+                { startMins: 540, dur: 90, desc: "ભૂતપૂરી દર્શન", km: "૩૩", place: "ભૂતપૂરી" },
+                { startMins: 630, dur: 105, desc: "મધુરાન્તકમ્ દર્શન", km: "૬૦", place: "મધુરાન્તકમ્" },
+                { startMins: 750, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 810, dur: 150, desc: "મધુરાન્તકમ્ થી ચિદમ્બરમ્", km: "૧૫૦", place: "" },
+                { startMins: 960, dur: 30, desc: "ચિદમ્બરમ્ દર્શન", km: "", place: "ચિદમ્બરમ્" },
+                { startMins: 990, dur: 90, desc: "ચિદમ્બરમ્ થી કુંભકોણમ્", km: "૭૨", place: "" },
+                { startMins: 1080, dur: 60, desc: "કુંભકોણમ્ દર્શન", km: "", place: "કુંભકોણમ્" },
+                { startMins: 1140, dur: 60, desc: "સંધ્યા આરતી, નિત્ય નિયમ - ચેષ્ટા, સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 60, desc: "સાયં ઠાકોરજીના થાળ – ભોજન અને રાત્રી શયન (કુંભકોણમ્)", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:30", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "07:30", dur: 105, desc: "કુંભકોણમ્ થી શ્રીરંગક્ષેત્ર", km: "૯૯", place: "શ્રીરંગક્ષેત્ર" },
-                { start: "09:15", dur: 105, desc: "શ્રીરંગક્ષેત્ર દર્શન", km: "", place: "શ્રીરંગક્ષેત્ર દર્શન" },
-                { start: "11:00", dur: 30, desc: "કાવેરી સ્નાન", km: "", place: "" },
-                { start: "11:45", dur: 45, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "13:00", dur: 150, desc: "શ્રીરંગક્ષેત્ર થી તિરુકોષ્ટીયુર", km: "૧૧૧", place: "" },
-                { start: "15:30", dur: 30, desc: "તિરુકોષ્ટીયુર દર્શન", km: "", place: "તિરુકોષ્ટીયુર" },
-                { start: "16:00", dur: 60, desc: "તિરુકોષ્ટીયર થી સુંદરરાજ", km: "૪૧", place: "" },
-                { start: "17:00", dur: 30, desc: "સુંદરરાજ દર્શન", km: "", place: "સુંદરરાજ" },
-                { start: "17:30", dur: 30, desc: "સુંદરરાજ થી મદુરાઇ", km: "૨૧", place: "" },
-                { start: "18:00", dur: 60, desc: "મદુરાઇ – મિનાક્ષી મંદિર દર્શન", km: "", place: "મદુરાઇ દર્શન" },
-                { start: "19:30", dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (મદુરાઈ)", km: "", place: "" }
+                { startMins: 390, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 450, dur: 105, desc: "કુંભકોણમ્ થી શ્રીરંગક્ષેત્ર", km: "૯૯", place: "શ્રીરંગક્ષેત્ર" },
+                { startMins: 555, dur: 105, desc: "શ્રીરંગક્ષેત્ર દર્શન", km: "", place: "શ્રીરંગક્ષેત્ર દર્શન" },
+                { startMins: 660, dur: 30, desc: "કાવેરી સ્નાન", km: "", place: "" },
+                { startMins: 705, dur: 45, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 780, dur: 150, desc: "શ્રીરંગક્ષેત્ર થી તિરુકોષ્ટીયુર", km: "૧૧૧", place: "" },
+                { startMins: 930, dur: 30, desc: "તિરુકોષ્ટીયુર દર્શન", km: "", place: "તિરુકોષ્ટીયુર" },
+                { startMins: 960, dur: 60, desc: "તિરુકોષ્ટીયર થી સુંદરરાજ", km: "૪૧", place: "" },
+                { startMins: 1020, dur: 30, desc: "સુંદરરાજ દર્શન", km: "", place: "સુંદરરાજ" },
+                { startMins: 1050, dur: 30, desc: "સુંદરરાજ થી મદુરાઇ", km: "૨૧", place: "" },
+                { startMins: 1080, dur: 60, desc: "મદુરાઇ – મિનાક્ષી મંદિર દર્શન", km: "", place: "મદુરાઇ દર્શન" },
+                { startMins: 1170, dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (મદુરાઈ)", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "07:30", dur: 210, desc: "મદુરાઇ થી રામેશ્વર", km: "૧૭૩", place: "" },
-                { start: "11:00", dur: 0, desc: "રામેશ્વર - સ્વામિનારાયણ મંદિર દર્શન", km: "", place: "" },
-                { start: "11:15", dur: 0, desc: "ઠાકોરજી થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "12:00", dur: 150, desc: "વિશ્રાંતિ", km: "", place: "" },
-                { start: "14:30", dur: 240, desc: "રામેશ્વર દર્શન", km: "", place: "રામેશ્વર દર્શન" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન, રામેશ્વરમાં રાત્રી રોકાણ", km: "", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 450, dur: 210, desc: "મદુરાઇ થી રામેશ્વર", km: "૧૭૩", place: "" },
+                { startMins: 660, dur: 0, desc: "રામેશ્વર - સ્વામિનારાયણ મંદિર દર્શન", km: "", place: "" },
+                { startMins: 675, dur: 0, desc: "ઠાકોરજી થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 720, dur: 150, desc: "વિશ્રાંતિ", km: "", place: "" },
+                { startMins: 870, dur: 240, desc: "રામેશ્વર દર્શન", km: "", place: "રામેશ્વર દર્શન" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન, રામેશ્વરમાં રાત્રી રોકાણ", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:00", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "06:30", dur: 300, desc: "રામેશ્વર થી તોતાદ્રી", km: "૨૫૬", place: "" },
-                { start: "11:30", dur: 30, desc: "તોતાદ્રી દર્શન", km: "", place: "તોતાદ્રી દર્શન" },
-                { start: "12:30", dur: 60, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "15:00", dur: 60, desc: "તોતાદ્રી થી લંબેનારાયણ", km: "૨૪", place: "" },
-                { start: "16:00", dur: 30, desc: "લંબેનારાયણ દર્શન", km: "", place: "લંબેનારાયણ" },
-                { start: "16:30", dur: 45, desc: "લંબેનારાયણ થી કન્યાકુમારી", km: "૨૯", place: "" },
-                { start: "17:15", dur: 60, desc: "કન્યાકુમારી દર્શન", km: "", place: "કન્યાકુમારી" },
-                { start: "18:30", dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (કન્યાકુમારી)", km: "", place: "" }
+                { startMins: 360, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 390, dur: 300, desc: "રામેશ્વર થી તોતાદ્રી", km: "૨૫૬", place: "" },
+                { startMins: 690, dur: 30, desc: "તોતાદ્રી દર્શન", km: "", place: "તોતાદ્રી દર્શન" },
+                { startMins: 750, dur: 60, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 900, dur: 60, desc: "તોતાદ્રી થી લંબેનારાયણ", km: "૨૪", place: "" },
+                { startMins: 960, dur: 30, desc: "લંબેનારાયણ દર્શન", km: "", place: "લંબેનારાયણ" },
+                { startMins: 990, dur: 45, desc: "લંબેનારાયણ થી કન્યાકુમારી", km: "૨૯", place: "" },
+                { startMins: 1035, dur: 60, desc: "કન્યાકુમારી દર્શન", km: "", place: "કન્યાકુમારી" },
+                { startMins: 1110, dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (કન્યાકુમારી)", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:00", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "06:30", dur: 60, desc: "કન્યાકુમારી સનરાઇઝ દર્શન", km: "", place: "" },
-                { start: "07:30", dur: 30, desc: "કન્યાકુમારી થી સુચિન્દ્રમ્", km: "૧૪", place: "" },
-                { start: "08:00", dur: 30, desc: "સુચિન્દ્રમ્ દર્શન", km: "", place: "સુચિન્દ્રમ્ દર્શન" },
-                { start: "08:30", dur: 45, desc: "સુચિન્દ્રમ્ થી તિરુવત્તાર", km: "૩૭", place: "" },
-                { start: "09:15", dur: 30, desc: "આદિકેશવ દર્શન (તિરુવતાર)", km: "", place: "આદિકેશવ" },
-                { start: "09:45", dur: 60, desc: "તિરુવત્તાર થી ત્રિવેન્દ્રમ્", km: "૫૫", place: "" },
-                { start: "12:30", dur: 60, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "13:30", dur: 90, desc: "વિશ્રામ", km: "", place: "" },
-                { start: "15:00", dur: 60, desc: "પદ્મનાભ ભગવાનના દર્શન", km: "", place: "" },
-                { start: "19:30", dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (ત્રિવેન્દ્રમ્)", km: "", place: "" }
+                { startMins: 360, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 390, dur: 60, desc: "કન્યાકુમારી સનરાઇઝ દર્શન", km: "", place: "" },
+                { startMins: 450, dur: 30, desc: "કન્યાકુમારી થી સુચિન્દ્રમ્", km: "૧૪", place: "" },
+                { startMins: 480, dur: 30, desc: "સુચિન્દ્રમ્ દર્શન", km: "", place: "સુચિન્દ્રમ્ દર્શન" },
+                { startMins: 510, dur: 45, desc: "સુચિન્દ્રમ્ થી તિરુવત્તાર", km: "૩૭", place: "" },
+                { startMins: 555, dur: 30, desc: "આદિકેશવ દર્શન (તિરુવતાર)", km: "", place: "આદિકેશવ" },
+                { startMins: 585, dur: 60, desc: "તિરુવત્તાર થી ત્રિવેન્દ્રમ્", km: "૫૫", place: "" },
+                { startMins: 750, dur: 60, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 810, dur: 90, desc: "વિશ્રામ", km: "", place: "" },
+                { startMins: 900, dur: 60, desc: "પદ્મનાભ ભગવાનના દર્શન", km: "", place: "" },
+                { startMins: 1170, dur: 0, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (ત્રિવેન્દ્રમ્)", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "06:30", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "07:00", dur: 60, desc: "ત્રિવેન્દ્રમ્ થી વર્કલા", km: "૪૧", place: "" },
-                { start: "08:00", dur: 30, desc: "વર્કલા દર્શન", km: "", place: "જનાર્દન ભગવાન" },
-                { start: "08:30", dur: 240, desc: "વર્કલા થી કોચી", km: "૧૭૯", place: "" },
-                { start: "12:30", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ (કોચીમાં)", km: "", place: "" },
-                { start: "13:00", dur: 150, desc: "કોચી થી ગુરુવાયુર", km: "૯૩", place: "" },
-                { start: "16:00", dur: 60, desc: "ગુરુવાયુર દર્શન", km: "", place: "શ્રીકૃષ્ણભગવાન" },
-                { start: "17:00", dur: 90, desc: "ગુરુવાયુર થી કલ્પેટ્ટા વાયનાડ", km: "", place: "" },
-                { start: "18:30", dur: 120, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (કલ્પેટા વાયનાડ)", km: "", place: "" }
+                { startMins: 390, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 420, dur: 60, desc: "ત્રિવેન્દ્રમ્ થી વર્કલા", km: "૪૧", place: "" },
+                { startMins: 480, dur: 30, desc: "વર્કલા દર્શન", km: "", place: "જનાર્દન ભગવાન" },
+                { startMins: 510, dur: 240, desc: "વર્કલા થી કોચી", km: "૧૭૯", place: "" },
+                { startMins: 750, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ (કોચીમાં)", km: "", place: "" },
+                { startMins: 780, dur: 150, desc: "કોચી થી ગુરુવાયુર", km: "૯૩", place: "" },
+                { startMins: 960, dur: 60, desc: "ગુરુવાયુર દર્શન", km: "", place: "શ્રીકૃષ્ણભગવાન" },
+                { startMins: 1020, dur: 90, desc: "ગુરુવાયુર થી કલ્પેટ્ટા વાયનાડ", km: "", place: "" },
+                { startMins: 1110, dur: 120, desc: "સંધ્યા આરતી, કથાવાર્તા, ભોજન અને રાત્રી શયન (કલ્પેટા વાયનાડ)", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "05:30", dur: 0, desc: "બાલભોગ", km: "", place: "" },
-                { start: "06:00", dur: 510, desc: "ગુરુવાયુર થી મૈસુર", km: "૨૭૧", place: "" },
-                { start: "12:00", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "14:30", dur: 60, desc: "હોટેલ – વિશ્રાંતિ", km: "", place: "" },
-                { start: "15:30", dur: 180, desc: "મૈસુર પેલેશ, વૃંદાવન ગાર્ડન, શ્રીરંગપટ્ટના", km: "", place: "શ્રીરંગપટ્ટના" },
-                { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-                { start: "19:30", dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
-                { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
-                { start: "20:30", dur: 0, desc: "રાત્રી શયન", km: "", place: "" }
+                { startMins: 330, dur: 0, desc: "બાલભોગ", km: "", place: "" },
+                { startMins: 360, dur: 510, desc: "ગુરુવાયુર થી મૈસુર", km: "૨૭૧", place: "" },
+                { startMins: 720, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 870, dur: 60, desc: "હોટેલ – વિશ્રાંતિ", km: "", place: "" },
+                { startMins: 930, dur: 180, desc: "મૈસુર પેલેશ, વૃંદાવન ગાર્ડન, શ્રીરંગપટ્ટના", km: "", place: "શ્રીરંગપટ્ટના" },
+                { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+                { startMins: 1170, dur: 30, desc: "સત્સંગ કથાવાર્તા", km: "", place: "" },
+                { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન", km: "", place: "" },
+                { startMins: 1230, dur: 0, desc: "રાત્રી શયન", km: "", place: "" }
             ]
         },
         {
             rows: [
-                { start: "07:00", dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
-                { start: "08:00", dur: 90, desc: "મૈસુર થી મેલકોટ", km: "૫૪", place: "" },
-                { start: "09:30", dur: 180, desc: "સંપતકુમાર દર્શન, નરસિંહ મંદિર", km: "", place: "મેલકૂટ દર્શન" },
-                { start: "12:30", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-                { start: "13:00", dur: 210, desc: "મેલકૂટ થી બેંગલોર એરપોર્ટ", km: "૧૬૯", place: "" },
-                { start: "18:55", dur: 135, desc: "બેંગ્લોર થી અમદાવાદ ફલાઇટ", km: "૧૪૮૦", place: "" },
-                { start: "22:00", dur: 510, desc: "અમદાવાદ થી ભુજ (સ્લીપર કોચ વોલ્વો)", km: "૩૪૦", place: "" }
+                { startMins: 420, dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
+                { startMins: 480, dur: 90, desc: "મૈસુર થી મેલકોટ", km: "૫૪", place: "" },
+                { startMins: 570, dur: 180, desc: "સંપતકુમાર દર્શન, નરસિંહ મંદિર", km: "", place: "મેલકૂટ દર્શન" },
+                { startMins: 750, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+                { startMins: 780, dur: 210, desc: "મેલકૂટ થી બેંગલોર એરપોર્ટ", km: "૧૬૯", place: "" },
+                { startMins: 1135, dur: 135, desc: "બેંગ્લોર થી અમદાવાદ ફલાઇટ", km: "૧૪૮૦", place: "" },
+                { startMins: 1320, dur: 510, desc: "અમદાવાદ થી ભુજ (સ્લીપર કોચ વોલ્વો)", km: "૩૪૦", place: "" }
             ]
         }
     ]
 };
 
-let state = JSON.parse(localStorage.getItem('nilkanth_yatra_pro_v2')) || JSON.parse(JSON.stringify(INITIAL_DATA));
+let state = JSON.parse(localStorage.getItem('yatra_12hr_pro_v3')) || JSON.parse(JSON.stringify(DEFAULT_TRIP));
 let editMode = false;
 
 function save() {
-    localStorage.setItem('nilkanth_yatra_pro_v2', JSON.stringify(state));
+    localStorage.setItem('yatra_12hr_pro_v3', JSON.stringify(state));
 }
 
-function toggleEditMode() {
+function toggleEdit() {
     editMode = !editMode;
     document.body.classList.toggle('edit-mode', editMode);
     const btn = document.getElementById('editBtn');
@@ -942,66 +991,57 @@ function toggleEditMode() {
     render();
 }
 
-function exportPDF() {
-    if (editMode) toggleEditMode();
+function printPDF() {
+    if (editMode) toggleEdit();
     setTimeout(() => window.print(), 120);
 }
 
-// શરૂઆતની તારીખ બદલાય એટલે બધા દિવસોની તારીખ-વાર ઓટોમેટિક અપડેટ થાય
-function onStartDateChange(val) {
+function changeStartDate(val) {
     if (!val) return;
     state.startDate = val;
     save();
     render();
 }
 
-function toggleAutoTime(checked) {
-    state.autoCascadeTime = checked;
-    save();
-}
+// આ ફંક્શન ફક્ત onchange (લખાઈ ગયા પછી / Enter દબાવ્યા પછી) ચાલશે, તેથી 11 લખતી વખતે 1 પર અટકશે નહીં!
+function commitTimeChange(dIdx, rIdx) {
+    const hEl = document.getElementById(`h_${dIdx}_${rIdx}`);
+    const mEl = document.getElementById(`m_${dIdx}_${rIdx}`);
+    const pEl = document.getElementById(`p_${dIdx}_${rIdx}`);
+    const dEl = document.getElementById(`d_${dIdx}_${rIdx}`);
+    if (!hEl || !mEl || !pEl || !dEl) return;
 
-// સમય બદલાય ત્યારે પછીના બધા કાર્યક્રમોનો સમય ઓટોમેટિક શિફ્ટ થાય
-function onTimeChange(dIdx, rIdx, newStart) {
-    if (!newStart) return;
     const rows = state.days[dIdx].rows;
-    const oldStartMins = timeToMins(rows[rIdx].start);
-    const newStartMins = timeToMins(newStart);
-    const diff = newStartMins - oldStartMins;
-
-    rows[rIdx].start = newStart;
-
-    if (state.autoCascadeTime && diff !== 0) {
-        for (let i = rIdx + 1; i < rows.length; i++) {
-            if (rows[i].start) {
-                rows[i].start = minsToTime(timeToMins(rows[i].start) + diff);
-            }
-        }
-    }
-    save();
-    render();
-}
-
-// સમયગાળો (મિનિટ) બદલાય ત્યારે પણ પછીના કાર્યક્રમોનો સમય ઓટોમેટિક આગળ-પાછળ થાય
-function onDurationChange(dIdx, rIdx, newDurVal) {
-    const rows = state.days[dIdx].rows;
+    const oldStart = rows[rIdx].startMins;
     const oldDur = Number(rows[rIdx].dur) || 0;
-    const newDur = Math.max(0, Number(newDurVal) || 0);
-    const diff = newDur - oldDur;
 
+    const newStart = parts12ToMins(hEl.value, mEl.value, pEl.value);
+    const newDur = Math.max(0, parseInt(dEl.value, 10) || 0);
+
+    const startDiff = newStart - oldStart;
+    const durDiff = newDur - oldDur;
+    const totalShift = startDiff + durDiff;
+
+    rows[rIdx].startMins = newStart;
     rows[rIdx].dur = newDur;
 
-    if (state.autoCascadeTime && diff !== 0) {
+    if (state.autoShift && totalShift !== 0) {
         for (let i = rIdx + 1; i < rows.length; i++) {
-            if (rows[i].start) {
-                rows[i].start = minsToTime(timeToMins(rows[i].start) + diff);
-            }
+            rows[i].startMins = ((rows[i].startMins + totalShift) % 1440 + 1440) % 1440;
         }
     }
+
     save();
     render();
 }
 
-function updateRow(dIdx, rIdx, field, val) {
+function handleTimeKey(e, dIdx, rIdx) {
+    if (e.key === 'Enter') {
+        e.target.blur();
+    }
+}
+
+function updateTextField(dIdx, rIdx, field, val) {
     state.days[dIdx].rows[rIdx][field] = val;
     save();
     if (field === 'km') render();
@@ -1009,12 +1049,12 @@ function updateRow(dIdx, rIdx, field, val) {
 
 function addRow(dIdx) {
     const rows = state.days[dIdx].rows;
-    let nextStart = "08:00";
+    let nextMins = 480;
     if (rows.length > 0) {
         const last = rows[rows.length - 1];
-        nextStart = minsToTime(timeToMins(last.start) + (Number(last.dur) || 30));
+        nextMins = (last.startMins + (Number(last.dur) || 30)) % 1440;
     }
-    rows.push({ start: nextStart, dur: 0, desc: "", km: "", place: "" });
+    rows.push({ startMins: nextMins, dur: 0, desc: "", km: "", place: "" });
     save();
     render();
 }
@@ -1037,34 +1077,34 @@ function moveRow(dIdx, rIdx, dir) {
 function addDay() {
     state.days.push({
         rows: [
-            { start: "06:30", dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
-            { start: "12:30", dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
-            { start: "18:30", dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
-            { start: "20:00", dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન અને રાત્રી શયન", km: "", place: "" }
+            { startMins: 390, dur: 0, desc: "બાલભોગ – નાસ્તો", km: "", place: "" },
+            { startMins: 750, dur: 0, desc: "ઠાકોરજીના થાળ – પ્રસાદ", km: "", place: "" },
+            { startMins: 1110, dur: 60, desc: "સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા", km: "", place: "" },
+            { startMins: 1200, dur: 0, desc: "સાયં ઠાકોરજીના થાળ – ભોજન અને રાત્રી શયન", km: "", place: "" }
         ]
     });
     save();
-    if (!editMode) toggleEditMode();
+    if (!editMode) toggleEdit();
     else render();
     setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 100);
 }
 
 function deleteDay(dIdx) {
-    if (confirm(`Day - ${toGujNum(dIdx + 1)} કાઢી નાખવું છે? પછીના દિવસોની તારીખ આપમેળે ગોઠવાઈ જશે.`)) {
+    if (confirm(`Day - ${toGuj(dIdx + 1)} કાઢી નાખવું છે?`)) {
         state.days.splice(dIdx, 1);
         save();
         render();
     }
 }
 
-function calcDayKm(day) {
+function dayKmTotal(day) {
     return day.rows.reduce((sum, r) => {
-        const num = parseFloat(fromGujNum(r.km).replace(/[^\d.]/g, ''));
-        return sum + (isNaN(num) ? 0 : num);
+        const n = parseFloat(fromGuj(r.km).replace(/[^\d.]/g, ''));
+        return sum + (isNaN(n) ? 0 : n);
     }, 0);
 }
 
-function downloadBackup() {
+function exportBackup() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -1072,7 +1112,7 @@ function downloadBackup() {
     a.click();
 }
 
-function uploadBackup(e) {
+function importBackup(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -1083,7 +1123,7 @@ function uploadBackup(e) {
                 state = parsed;
                 save();
                 render();
-                alert('ટાઇમટેબલ લોડ થઈ ગયું!');
+                alert('ફાઇલ સફળતાપૂર્વક લોડ થઈ ગઈ!');
             }
         } catch {
             alert('અમાન્ય ફાઇલ!');
@@ -1093,9 +1133,9 @@ function uploadBackup(e) {
     e.target.value = '';
 }
 
-function resetData() {
+function resetAll() {
     if (confirm('મૂળ નિલકંઠ યાત્રા ડેટા પાછો લાવવો છે?')) {
-        state = JSON.parse(JSON.stringify(INITIAL_DATA));
+        state = JSON.parse(JSON.stringify(DEFAULT_TRIP));
         save();
         render();
     }
@@ -1107,28 +1147,27 @@ function esc(s) {
 
 function render() {
     const totalDays = state.days.length;
-    const totalKm = state.days.reduce((acc, d) => acc + calcDayKm(d), 0);
-    const startInfo = getDayDateInfo(state.startDate, 0);
-    const endInfo = getDayDateInfo(state.startDate, Math.max(0, totalDays - 1));
+    const totalKm = state.days.reduce((sum, d) => sum + dayKmTotal(d), 0);
+    const dStart = getDateDetails(state.startDate, 0);
+    const dEnd = getDateDetails(state.startDate, Math.max(0, totalDays - 1));
 
     let html = `
-        <section class="hero-card no-print">
-            <div class="hero-top">
-                <input class="hero-title" value="${esc(state.title)}" ${editMode ? '' : 'readonly'}
+        <section class="trip-banner no-print">
+            <div class="trip-banner-top">
+                <input class="title-input" value="${esc(state.title)}" ${editMode ? '' : 'readonly'}
                     onchange="state.title=this.value; save();" placeholder="યાત્રાનું નામ">
-                <input class="hero-subtitle" value="${esc(state.subtitle)}" ${editMode ? '' : 'readonly'}
-                    onchange="state.subtitle=this.value; save();" placeholder="યાત્રાની ટૂંકી વિગત">
+                <input class="subtitle-input" value="${esc(state.subtitle)}" ${editMode ? '' : 'readonly'}
+                    onchange="state.subtitle=this.value; save();" placeholder="યાત્રાની વિગત">
             </div>
-            <div class="hero-meta-bar">
-                <div class="meta-control">
-                    <label for="startDateInput">📅 યાત્રા શરૂ તારીખ:</label>
-                    <input id="startDateInput" type="date" class="date-picker" value="${esc(state.startDate)}" onchange="onStartDateChange(this.value)">
-                    <span style="font-size:0.85rem; color:#64748b;">(તારીખ બદલતા બધા દિવસો અને વાર આપમેળે બદલાશે)</span>
+            <div class="trip-controls">
+                <div class="date-box">
+                    <label for="sDate">📅 યાત્રા શરૂ તારીખ:</label>
+                    <input id="sDate" type="date" value="${esc(state.startDate)}" onchange="changeStartDate(this.value)">
                 </div>
-                <div class="stats-pills">
-                    <div class="pill">કુલ દિવસો: <strong>${toGujNum(totalDays)}</strong></div>
-                    <div class="pill">સમયગાળો: <strong>${startInfo.dateText}</strong> થી <strong>${endInfo.dateText}</strong></div>
-                    <div class="pill">કુલ અંતર: <strong>${toGujNum(totalKm)} કિ.મી.</strong></div>
+                <div class="pills">
+                    <div class="pill">દિવસો: <strong>${toGuj(totalDays)}</strong></div>
+                    <div class="pill">તારીખ: <strong>${dStart.dateStr}</strong> થી <strong>${dEnd.dateStr}</strong></div>
+                    <div class="pill">કુલ અંતર: <strong>${toGuj(totalKm)} કિ.મી.</strong></div>
                 </div>
             </div>
         </section>
@@ -1136,106 +1175,125 @@ function render() {
 
     if (editMode) {
         html += `
-            <div class="edit-banner no-print">
-                <div>💡 <strong>સ્માર્ટ ટાઇમ શિફ્ટ:</strong> કોઈ પણ કાર્યક્રમનો સમય કે મિનિટ બદલશો એટલે નીચેના બધા કાર્યક્રમો આપમેળે શિફ્ટ થશે.</div>
+            <div class="edit-notice no-print">
+                <div>💡 <strong>૧૨-કલાક સમય એડિટ:</strong> કલાક (૧-૧૨), મિનિટ અને AM/PM લખીને <strong>Enter</strong> દબાવો અથવા બહાર ક્લિક કરો એટલે નીચેનો સમય આપમેળે ગોઠવાઈ જશે.</div>
                 <label style="display:flex; align-items:center; gap:6px; font-weight:700; cursor:pointer;">
-                    <input type="checkbox" ${state.autoCascadeTime ? 'checked' : ''} onchange="toggleAutoTime(this.checked)">
-                    પછીના સમય ઓટો-શિફ્ટ ચાલુ રાખો
+                    <input type="checkbox" ${state.autoShift ? 'checked' : ''} onchange="state.autoShift=this.checked; save();">
+                    પછીના સમય ઓટો-શિફ્ટ રાખો
                 </label>
             </div>
         `;
     }
 
     state.days.forEach((day, dIdx) => {
-        const { dateText, weekday } = getDayDateInfo(state.startDate, dIdx);
-        const dayKm = calcDayKm(day);
+        const { dateStr, weekday } = getDateDetails(state.startDate, dIdx);
+        const dKm = dayKmTotal(day);
 
         html += `
-            <article class="day-card">
-                <div class="print-trip-banner">
-                    <h2>${esc(state.title)}</h2>
-                    <span>${esc(state.subtitle)}</span>
-                </div>
-
-                <div class="day-header">
-                    <div class="day-badge-group">
-                        <span class="day-num-badge">Day - ${toGujNum(dIdx + 1)}</span>
-                        <span class="day-date-text">${dateText} &nbsp;•&nbsp; ${weekday}</span>
+            <article class="day-page">
+                <div>
+                    <!-- ફક્ત PDF માં દેખાતું બ્રોશર હેડર -->
+                    <div class="pdf-only-header">
+                        <div class="pdf-trip-name">🛕 ${esc(state.title)}</div>
+                        <div class="pdf-trip-sub">${esc(state.subtitle)}</div>
                     </div>
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        ${dayKm > 0 ? `<span class="day-km-badge">અંતર: ${toGujNum(dayKm)} કિ.મી.</span>` : ''}
-                        ${editMode ? `<button class="btn-danger no-print" onclick="deleteDay(${dIdx})">🗑️ દિવસ કાઢો</button>` : ''}
-                    </div>
-                </div>
 
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="col-time">સમય</th>
-                                <th class="col-desc">કાર્યક્રમ / વિગત</th>
-                                <th class="col-km">કિ.મી.</th>
-                                <th class="col-place">દર્શનીય સ્થળ</th>
-                                ${editMode ? '<th class="col-act no-print">ગોઠવણી</th>' : ''}
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <div class="day-header">
+                        <div class="day-title-group">
+                            <span class="day-badge">Day - ${toGuj(dIdx + 1)}</span>
+                            <span class="day-date">${dateStr} &nbsp;•&nbsp; ${weekday}</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            ${dKm > 0 ? `<span class="day-km">કુલ મુસાફરી: ${toGuj(dKm)} કિ.મી.</span>` : ''}
+                            ${editMode ? `<button class="btn-del no-print" onclick="deleteDay(${dIdx})">🗑️ દિવસ કાઢો</button>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="col-time">સમય</th>
+                                    <th class="col-desc">કાર્યક્રમ / વિગત</th>
+                                    <th class="col-km">કિ.મી.</th>
+                                    <th class="col-place">દર્શનીય સ્થળ</th>
+                                    ${editMode ? '<th class="col-act no-print">ક્રિયા</th>' : ''}
+                                </tr>
+                            </thead>
+                            <tbody>
         `;
 
         day.rows.forEach((row, rIdx) => {
-            const displayTime = formatGujaratiTimeRange(row.start, row.dur, row.customTime);
+            const dispTime = formatDisplayTime(row.startMins, row.dur);
             if (editMode) {
+                const { h12, min, period } = minsTo12Parts(row.startMins);
                 html += `
                     <tr>
                         <td class="col-time">
-                            <div class="edit-time-box">
-                                <div class="edit-time-row">
-                                    <input type="time" value="${esc(row.start)}" onchange="onTimeChange(${dIdx}, ${rIdx}, this.value)" title="શરૂ થવાનો સમય">
-                                    <input type="number" class="dur-input" min="0" step="15" value="${Number(row.dur) || 0}" onchange="onDurationChange(${dIdx}, ${rIdx}, this.value)" title="સમયગાળો (મિનિટમાં)">
+                            <div class="time-editor">
+                                <div class="time-inputs-row">
+                                    <input id="h_${dIdx}_${rIdx}" class="t-num" type="number" min="1" max="12" value="${h12}"
+                                        onchange="commitTimeChange(${dIdx}, ${rIdx})" onkeydown="handleTimeKey(event, ${dIdx}, ${rIdx})" title="કલાક (1-12)">
+                                    <span>:</span>
+                                    <input id="m_${dIdx}_${rIdx}" class="t-num" type="number" min="0" max="59" value="${String(min).padStart(2, '0')}"
+                                        onchange="commitTimeChange(${dIdx}, ${rIdx})" onkeydown="handleTimeKey(event, ${dIdx}, ${rIdx})" title="મિનિટ (00-59)">
+                                    <select id="p_${dIdx}_${rIdx}" class="t-ampm" onchange="commitTimeChange(${dIdx}, ${rIdx})">
+                                        <option value="AM" ${period === 'AM' ? 'selected' : ''}>AM</option>
+                                        <option value="PM" ${period === 'PM' ? 'selected' : ''}>PM</option>
+                                    </select>
+                                    <input id="d_${dIdx}_${rIdx}" class="t-dur" type="number" min="0" step="15" value="${Number(row.dur) || 0}"
+                                        onchange="commitTimeChange(${dIdx}, ${rIdx})" onkeydown="handleTimeKey(event, ${dIdx}, ${rIdx})" title="સમયગાળો (મિનિટ)">
                                     <span style="font-size:0.75rem; color:#64748b;">મિ.</span>
                                 </div>
-                                <span class="preview-time-hint">${displayTime}</span>
+                                <span class="time-preview-lbl">${dispTime}</span>
                             </div>
                         </td>
                         <td class="col-desc">
-                            <input type="text" class="full-input" value="${esc(row.desc)}" onchange="updateRow(${dIdx}, ${rIdx}, 'desc', this.value)" placeholder="વિગત લખો">
+                            <input class="txt-input" type="text" value="${esc(row.desc)}" onchange="updateTextField(${dIdx}, ${rIdx}, 'desc', this.value)" placeholder="વિગત">
                         </td>
                         <td class="col-km">
-                            <input type="text" class="km-input" value="${esc(row.km)}" onchange="updateRow(${dIdx}, ${rIdx}, 'km', this.value)" placeholder="કિ.મી.">
+                            <input class="km-input" type="text" value="${esc(row.km)}" onchange="updateTextField(${dIdx}, ${rIdx}, 'km', this.value)" placeholder="કિ.મી.">
                         </td>
                         <td class="col-place">
-                            <input type="text" class="full-input" value="${esc(row.place)}" onchange="updateRow(${dIdx}, ${rIdx}, 'place', this.value)" placeholder="દર્શનીય સ્થળ">
+                            <input class="txt-input" type="text" value="${esc(row.place)}" onchange="updateTextField(${dIdx}, ${rIdx}, 'place', this.value)" placeholder="દર્શનીય સ્થળ">
                         </td>
                         <td class="col-act no-print">
-                            <button class="btn-light" onclick="moveRow(${dIdx}, ${rIdx}, -1)" title="ઉપર">↑</button>
-                            <button class="btn-light" onclick="moveRow(${dIdx}, ${rIdx}, 1)" title="નીચે">↓</button>
-                            <button class="btn-danger" onclick="deleteRow(${dIdx}, ${rIdx})" title="કાઢો">✕</button>
+                            <button class="btn-sm" onclick="moveRow(${dIdx}, ${rIdx}, -1)" title="ઉપર">↑</button>
+                            <button class="btn-sm" onclick="moveRow(${dIdx}, ${rIdx}, 1)" title="નીચે">↓</button>
+                            <button class="btn-del" onclick="deleteRow(${dIdx}, ${rIdx})" title="કાઢો">✕</button>
                         </td>
                     </tr>
                 `;
             } else {
                 html += `
                     <tr>
-                        <td class="col-time">${displayTime}</td>
+                        <td class="col-time">${dispTime}</td>
                         <td class="col-desc">${esc(row.desc)}</td>
                         <td class="col-km">${esc(row.km)}</td>
-                        <td class="col-place">${row.place ? `<span class="place-tag">${esc(row.place)}</span>` : ''}</td>
+                        <td class="col-place">${row.place ? `<span class="place-pill">${esc(row.place)}</span>` : ''}</td>
                     </tr>
                 `;
             }
         });
 
         html += `
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 ${editMode ? `
                     <div class="day-footer no-print">
-                        <button class="btn-light" onclick="addRow(${dIdx})">+ નવો કાર્યક્રમ ઉમેરો</button>
-                        <span style="font-size:0.82rem; color:#64748b;">સમયગાળો '0' રાખશો તો ફક્ત શરૂઆતનો સમય દેખાશે (દા.ત. સવારે ૬:૦૦)</span>
+                        <button class="btn-sm" onclick="addRow(${dIdx})">+ નવો કાર્યક્રમ ઉમેરો</button>
+                        <span style="font-size:0.8rem; color:#64748b;">સમયગાળો 0 રાખશો તો ફક્ત શરૂઆતનો સમય દેખાશે (દા.ત. સવારે ૬:૦૦)</span>
                     </div>
                 ` : ''}
+
+                <!-- ફક્ત PDF માં નીચે દેખાતું ફુટર -->
+                <div class="pdf-only-footer">
+                    <span>${esc(state.title)}</span>
+                    <span>પેજ ${toGuj(dIdx + 1)} / ${toGuj(totalDays)} &nbsp;(${dateStr} • ${weekday})</span>
+                </div>
             </article>
         `;
     });
