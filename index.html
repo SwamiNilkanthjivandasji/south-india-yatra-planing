@@ -83,15 +83,19 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
 .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:15px;font-weight:600;color:var(--muted)}
 .pill b{color:var(--ink)}
-.daynav{position:sticky;top:104px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 6px;background:var(--bg);scrollbar-width:none}
+.daynav{position:sticky;top:var(--abH,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 6px;background:var(--bg);scrollbar-width:none}
 .daynav::-webkit-scrollbar{display:none}
 .daynav button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--maroon)}
 .daynav button:hover{border-color:var(--saffron)}
 .toolbar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}
 
 /* ---------- Day card ---------- */
-.day{margin-bottom:16px;overflow:hidden;scroll-margin-top:150px}
-.day-h{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;background:linear-gradient(90deg,var(--saffron-l),#fff);border-bottom:1px solid var(--line2);cursor:pointer}
+.day{margin-bottom:16px;scroll-margin-top:calc(var(--abH,0px) + var(--navH,0px) + 6px)}
+.day-h{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;background:linear-gradient(90deg,var(--saffron-l),#fff 70%);border-bottom:1px solid var(--line2);cursor:pointer;position:sticky;top:calc(var(--abH,0px) + var(--navH,0px));z-index:12;border-radius:var(--r) var(--r) 0 0;transition:box-shadow .2s}
+.day.closed .day-h{border-radius:var(--r);border-bottom:0}
+.day.cur .day-h{box-shadow:0 6px 14px -8px rgba(60,30,20,.35);background:linear-gradient(90deg,#FBE3C6,#FFF7EE 70%)}
+.day.cur .day-badge{background:var(--saffron)}
+.daynav button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .day-badge{width:52px;height:52px;border-radius:14px;background:var(--maroon);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
 .day-badge small{font-size:11px;opacity:.85}
 .day-badge b{font-size:21px;font-family:var(--serif)}
@@ -259,7 +263,6 @@ body.pv main{padding-bottom:0}
   .addform .in:first-child{grid-column:span 2}
   .rrow{grid-template-columns:1fr 1fr 70px 36px}
   .rrow .arr{display:none}
-  .daynav{top:100px}
 }
 @media (max-width:560px){
   .brand small{display:none}
@@ -337,6 +340,78 @@ table.tt.cv td small{display:block;color:#6f5e55;font-size:.88em}
 
 .arw{width:.95em;height:.6em;margin:0 .25em;vertical-align:middle;color:#C46A0B}
 
+/* ---------- yatra header (collapsible settings) ---------- */
+.yhead{padding:12px 14px;margin-bottom:12px}
+.yhead .yatra-pick .in{font-weight:700}
+.ysum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:15.5px;color:var(--muted)}
+.ysum svg{width:16px;height:16px;vertical-align:-2px}
+.ysum b{color:var(--ink)}
+.ysum .btn{margin-left:auto}
+.yhead .settings{padding:14px 0 2px;margin:12px 0 0;border-top:1px dashed var(--line);box-shadow:none}
+.switches.sep{border-top:1px dashed var(--line);padding-top:10px}
+.sw-h{font-size:14.5px;font-weight:700;color:var(--muted)}
+
+/* ---------- simple time form ---------- */
+.tf{display:flex;flex-direction:column;gap:10px}
+.tf-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.tf-l{width:64px;flex:none;font-weight:700;font-size:16px;line-height:1.15}
+.tf-l small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tf{max-width:100%}
+select.in.tf-sel{width:68px;flex:none;padding:9px 6px;text-align:center;font-size:19px;font-weight:700}
+.tf-c{font-size:20px;color:var(--maroon)}
+.tf-ap{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-left:4px}
+.tf-ap button{border:0;background:#fff;padding:9px 11px;font-weight:700;font-size:15px;color:var(--muted)}
+.tf-ap button.on{background:var(--maroon);color:#fff}
+.tf-x{margin-left:auto}
+.tf-add{border:1.5px dashed #D9B48A;background:#FFFBF5;color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:700;font-size:15.5px;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.tf-add.sm{padding:7px 12px;font-size:14.5px}
+.tf-add svg{width:18px;height:18px}
+.tf-dur{font-size:14px;color:var(--muted);font-weight:700;display:flex;gap:6px;align-items:center;padding-left:70px}
+.tf-dur svg{width:15px;height:15px}
+.tf-link{align-self:flex-start;border:0;background:none;color:var(--danger);font-weight:700;font-size:14px;padding:2px 0;text-decoration:underline}
+.tf-info{margin-top:10px;font-size:14.5px;background:#F2F8EE;border:1px solid #D6E8CB;color:#2f5a1e;border-radius:10px;padding:8px 11px}
+.tf-info.warn{background:#FFF8EE;border-color:#F3D9B5;color:var(--warn)}
+
+/* ---------- mobile program rows ---------- */
+.mrow{display:grid;grid-template-columns:74px 1fr 34px;gap:10px;align-items:center;padding:11px 2px 11px 12px;border-bottom:1px solid var(--line2);position:relative;cursor:pointer}
+.mrow:last-of-type{border-bottom:0}
+.mrow::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--cat)}
+.mrow:active{background:#FBF6F0}
+.mr-t{line-height:1.15}
+.mr-t small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.mr-t b{display:block;font-size:19px;font-weight:700}
+.mr-t b.none{font-size:14.5px;color:var(--warn);border:1.5px dashed #E5B98A;border-radius:8px;padding:5px 6px;text-align:center}
+.mrow.warn .mr-t b{color:var(--danger)}
+.mr-text{font-size:17px;line-height:1.35;font-weight:500}
+.mr-text i{color:#b0a49c}
+.mr-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.mr-meta span{font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;display:inline-flex;align-items:center;gap:3px}
+.mr-meta svg{width:12px;height:12px}
+.mk{background:#E8F0FA;color:var(--blue)}
+.mp{background:var(--saffron-l);color:#A85A06}
+.mpin{background:#EEF2F7;color:#4b5b70}
+.mw{background:#FDECEC;color:var(--danger)}
+.mstay{display:flex;width:100%;align-items:center;gap:8px;border:1px dashed var(--line);background:#FCFAF7;border-radius:10px;padding:8px 10px;margin:2px 0 6px;font-size:15px;color:var(--muted);text-align:left}
+.mstay b{color:var(--ink)}
+.mstay span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mstay svg{width:17px;height:17px;flex:none}
+
+@media (max-width:820px){
+  .appbar{position:relative}
+  .hide-s{display:none}
+  .ysum .btn{margin-left:0}
+  .day-h{gap:10px;padding:8px 8px 8px 10px}
+  .day-badge{width:42px;height:42px;border-radius:11px}
+  .day-badge b{font-size:18px}
+  .day-sub{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-size:13.5px}
+  .day-sub span{flex:none}
+  .day-b{padding:6px 8px 10px}
+  .add-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .add-row::-webkit-scrollbar{display:none}
+  .add-row .chip{flex:none}
+  .toolbar-row{margin-top:0}
+}
+
 </style>
 </head>
 <body>
@@ -353,7 +428,7 @@ table.tt.cv td small{display:block;color:#6f5e55;font-size:.88em}
   <nav class="tabs">
     <button class="tab on" id="tabPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>આયોજન</button>
     <button class="tab" id="tabPlaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>સ્થળ યાદી</button>
-    <button class="tab" id="tabPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>પીડીએફ પૂર્વાવલોકન</button>
+    
   </nav>
 </header>
 <main id="main"></main>
@@ -547,21 +622,17 @@ const dayPlaces = d => [...new Set(d.items.map(it => (it.place || '').trim()).fi
 /* =========================================================
    RENDER — shell
    ========================================================= */
+const MQ = matchMedia('(max-width: 820px)');
+const mobile = () => MQ.matches;
 function render() {
   const y = Y();
   $('#tabPlan').classList.toggle('on', tab === 'plan');
   $('#tabPlaces').classList.toggle('on', tab === 'places');
-  $('#tabPreview').classList.toggle('on', tab === 'preview');
   renderDatalists();
-  const m = $('#main');
-  if (tab === 'plan') m.innerHTML = planHTML(y);
-  else if (tab === 'places') m.innerHTML = placesHTML();
-  else m.innerHTML = previewBarHTML();
-  $('#previewWrap').classList.toggle('off', tab !== 'preview');
-  document.body.classList.toggle('pv', tab === 'preview');
+  $('#main').innerHTML = tab === 'plan' ? planHTML(y) : placesHTML();
   renderPrint(y);
-  if (tab === 'preview') fitPreviewZoom();
-  $$('textarea.det').forEach(grow);
+  $$('#main textarea.det').forEach(grow);
+  setSticky(); spy(true);
 }
 function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 
@@ -579,38 +650,40 @@ function renderDatalists() {
 /* ---------- PLAN TAB ---------- */
 function planHTML(y) {
   const first = dayDate(y, 0), last = dayDate(y, y.days.length - 1);
+  const open = !!S.settings.setupOpen;
   return `
-  <section class="card settings">
-    <div class="fld c12"><label>યાત્રા પસંદ કરો</label>
-      <div class="yatra-pick">
-        <select class="in" id="yatraSel">${S.yatras.map(o => `<option value="${o.id}" ${o.id === y.id ? 'selected' : ''}>${esc(o.title)}${o.subtitle ? ' – ' + esc(o.subtitle) : ''}</option>`).join('')}</select>
-        <button class="btn" data-act="newYatra">${ic('plus')}<span>નવી યાત્રા</span></button>
-        <button class="icon-btn" data-act="yatraMenu" title="વધુ">${ic('more')}</button>
-      </div></div>
+  <section class="card yhead">
+    <div class="yatra-pick">
+      <select class="in" id="yatraSel" title="યાત્રા પસંદ કરો">${S.yatras.map(o => `<option value="${o.id}" ${o.id === y.id ? 'selected' : ''}>${esc(o.title)}${o.subtitle ? ' – ' + esc(o.subtitle) : ''}</option>`).join('')}</select>
+      <button class="btn" data-act="newYatra" title="નવી યાત્રા">${ic('plus')}<span class="hide-s">નવી યાત્રા</span></button>
+      <button class="icon-btn" data-act="yatraMenu" title="વધુ">${ic('more')}</button>
+    </div>
+    <div class="ysum">
+      <span>${ic('cal')} <b>${fmtShort(first)}</b> થી <b>${fmtShort(last)}</b></span>
+      <span><b>${g(y.days.length)}</b> દિવસ</span>
+      <span><b id="ySumKm">${g(yatraKm(y))}</b> કિ.મી.</span>
+      <button class="btn sm ${open ? 'pri' : ''}" data-act="toggleSetup">${ic(open ? 'up' : 'edit')} ${open ? 'બંધ કરો' : 'યાત્રાની વિગત અને સેટિંગ'}</button>
+    </div>
+    ${open ? `<div class="settings">
     <div class="fld c6"><label>યાત્રાનું નામ</label><input class="in" data-y="title" value="${esc(y.title)}" placeholder="દા.ત. નિલકંઠ યાત્રા"></div>
     <div class="fld c6"><label>પેટા શીર્ષક</label><input class="in" data-y="subtitle" value="${esc(y.subtitle)}" placeholder="દા.ત. દક્ષિણ ભારત – ૪"></div>
-    <div class="fld c12"><label>સારાંશ પાનાં પર ઉપર મંગલ વાક્ય (વૈકલ્પિક)</label><input class="in" data-y="blessing" value="${esc(y.blessing || '')}" placeholder="દા.ત. ॥ શ્રી સ્વામિનારાયણો વિજયતેતરામ્ ॥"></div>
     <div class="fld c4"><label>પ્રથમ દિવસની તારીખ</label><input class="in" type="date" data-y="startDate" value="${esc(y.startDate)}"><div class="datehelp">${first ? weekday(first) + ', ' + fmtLong(first) : ''}</div></div>
-    <div class="fld c8"><label>પીડીએફ ફૂટરમાં લખાણ (વૈકલ્પિક)</label><input class="in" data-y="footer" value="${esc(y.footer)}" placeholder="દા.ત. સંસ્થાનું નામ / સંપર્ક નંબર"></div>
+    <div class="fld c8"><label>સારાંશ પાનાં પર ઉપર મંગલ વાક્ય (વૈકલ્પિક)</label><input class="in" data-y="blessing" value="${esc(y.blessing || '')}" placeholder="દા.ત. ॥ શ્રી સ્વામિનારાયણો વિજયતેતરામ્ ॥"></div>
+    <div class="fld c12"><label>પીડીએફ ફૂટરમાં લખાણ (વૈકલ્પિક)</label><input class="in" data-y="footer" value="${esc(y.footer)}" placeholder="દા.ત. સંસ્થાનું નામ / સંપર્ક નંબર"></div>
     <div class="c12 switches">
       <label class="sw"><input type="checkbox" data-set="autoShift" ${S.settings.autoShift ? 'checked' : ''}>સમય બદલતા પછીના કાર્યક્રમો આપમેળે ખસેડો</label>
-      <label class="sw"><input type="checkbox" data-y="cover" ${y.cover ? 'checked' : ''}>પીડીએફમાં સારાંશ પાનું</label>
       <label class="sw"><input type="checkbox" data-set="gujDigits" ${S.settings.gujDigits ? 'checked' : ''}>ગુજરાતી અંક (૧૨૩)</label>
     </div>
-    <div class="c12 switches" style="border-top:1px dashed var(--line);padding-top:10px">
-      <span style="font-size:13px;font-weight:700;color:var(--muted)">પીડીએફ:</span>
+    <div class="c12 switches sep">
+      <span class="sw-h">પીડીએફ:</span>
+      <label class="sw"><input type="checkbox" data-y="cover" ${y.cover ? 'checked' : ''}>સારાંશ પાનું</label>
       <label class="sw" style="gap:6px">અક્ષરનું કદ <select class="in" data-y="pdfSize" style="width:auto;padding:5px 8px">
         ${[['m', 'મધ્યમ'], ['l', 'મોટું'], ['xl', 'ખૂબ મોટું']].map(([v, l]) => `<option value="${v}" ${(y.pdfSize || 'l') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="sw"><input type="checkbox" data-y="showKm" ${y.showKm !== false ? 'checked' : ''}>કિ.મી. કૉલમ</label>
       <label class="sw"><input type="checkbox" data-y="showPlace" ${y.showPlace !== false ? 'checked' : ''}>દર્શનીય સ્થળ કૉલમ</label>
-    </div>
+    </div></div>` : ''}
   </section>
-  <div class="summary">
-    <span class="pill">${ic('cal')} <b>${fmtShort(first)}</b> થી <b>${fmtShort(last)}</b></span>
-    <span class="pill">કુલ દિવસ <b>${g(y.days.length)}</b></span>
-    <span class="pill">કુલ અંતર <b>${g(yatraKm(y))}</b> કિ.મી.</span>
-  </div>
-  <nav class="daynav">${y.days.map((d, i) => `<button data-act="jump" data-d="${i}">દિ. ${g(i + 1)}</button>`).join('')}</nav>
+  <nav class="daynav" id="daynav">${y.days.map((d, i) => `<button data-act="jump" data-d="${i}">દિ. ${g(i + 1)}</button>`).join('')}</nav>
   <div class="toolbar-row">
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="btn sm" data-act="toggleAll">${ic('expand')} બધા ખોલો / બંધ કરો</button>
@@ -644,11 +717,11 @@ function dayHTML(y, d, i) {
       <span class="icon-btn chev">${ic('down')}</span>
     </div>
     <div class="day-b">
-      <div class="stayrow">
+      ${mobile() ? `<button class="mstay" data-act="dayInfo" data-d="${i}">${ic('moon')}<span>${d.stay ? `રાત્રી રોકાણ: <b>${esc(d.stay)}</b>` : 'રાત્રી રોકાણ ઉમેરો'}${d.note ? ` · નોંધ: ${esc(d.note)}` : ''}</span>${ic('edit')}</button>` : `<div class="stayrow">
         <label>રાત્રી રોકાણ</label><input class="in" list="dlCities" data-day="stay" data-d="${i}" value="${esc(d.stay)}" placeholder="શહેર પસંદ કરો">
         <label>નોંધ</label><input class="in" data-day="note" data-d="${i}" value="${esc(d.note)}" placeholder="દા.ત. ગરમ કપડાં સાથે રાખવા" style="max-width:none;flex:1;min-width:180px">
-      </div>
-      ${d.items.length ? `<div class="ihead"><span>સમય</span><span>વિગત</span><span style="text-align:center">કિ.મી.</span><span>દર્શનીય સ્થળ</span><span></span></div>` : `<div class="empty-day">આ દિવસમાં હજુ કોઈ કાર્યક્રમ નથી.</div>`}
+      </div>`}
+      ${d.items.length ? (mobile() ? '' : `<div class="ihead"><span>સમય</span><span>વિગત</span><span style="text-align:center">કિ.મી.</span><span>દર્શનીય સ્થળ</span><span></span></div>`) : `<div class="empty-day">આ દિવસમાં હજુ કોઈ કાર્યક્રમ નથી.</div>`}
       ${d.items.map((it, k) => itemHTML(it, i, k, iss[k])).join('')}
       <div class="add-row">
         <button class="chip main" data-act="addItem" data-d="${i}">${ic('plus')} કાર્યક્રમ</button>
@@ -663,6 +736,14 @@ function dayHTML(y, d, i) {
 
 function itemHTML(it, i, k, issue) {
   const c = cat(it.text), wl = { order: 'ક્રમ ઉલટો', overlap: 'સમય અથડાય છે' }[issue];
+  if (mobile()) {
+    const meta = [it.km ? `<span class="mk">${g(it.km)} કિ.મી.</span>` : '', it.place ? `<span class="mp">${esc(it.place)}</span>` : '', it.pin ? `<span class="mpin">${ic('pin')} સ્થિર</span>` : '', wl ? `<span class="mw">⚠ ${wl}</span>` : ''].join('');
+    return `<div class="mrow ${wl ? 'warn' : ''}" style="--cat:${c.c}" data-act="editItem" data-d="${i}" data-k="${k}">
+      <div class="mr-t">${it.start != null ? `<small>${period(it.start)}</small><b>${clock(it.start)}</b>${it.end != null ? `<small>${clock(it.end)} સુધી${nextDay(it) ? '*' : ''}</small>` : ''}` : '<b class="none">+ સમય</b>'}</div>
+      <div class="mr-x"><div class="mr-text">${it.text ? esc(it.text) : '<i>વિગત લખો</i>'}</div>${meta ? `<div class="mr-meta">${meta}</div>` : ''}</div>
+      <button class="icon-btn" data-act="itemMenu" data-d="${i}" data-k="${k}" title="વિકલ્પો">${ic('more')}</button>
+    </div>`;
+  }
   const tb = it.start == null
     ? `<button class="tbtn empty" data-act="time" data-d="${i}" data-k="${k}"><small>સમય</small><span>+ ઉમેરો</span></button>`
     : `<button class="tbtn ${wl ? 'warn' : ''}" data-act="time" data-d="${i}" data-k="${k}" ${wl ? `title="${wl}"` : ''}><small>${period(it.start)} ${it.pin ? ic('pin', 'pin') : ''}</small><span>${range(it)}</span>${nextDay(it) ? '<small>(બીજે દિવસે)</small>' : ''}${wl ? `<span class="wtag">⚠ ${wl}</span>` : ''}</button>`;
@@ -709,12 +790,6 @@ function placesHTML() {
     <div class="rlist">${S.activities.map(a => `<div class="rrow" style="grid-template-columns:1fr 100px 36px"><input class="in" data-acttext="${a.id}" value="${esc(a.text)}">
       <input class="in km-in" data-actdur="${a.id}" value="${esc(g(a.dur))}" inputmode="numeric"><button class="icon-btn" data-act="delAct" data-id="${a.id}">${ic('trash')}</button></div>`).join('')}</div></section>`;
   return tabs + search + body;
-}
-
-/* ---------- PREVIEW TAB ---------- */
-function previewBarHTML() {
-  return `<div class="prev-bar"><span class="note">${ic('info')} એક પાનામાં એક દિવસ. લાંબો દિવસ હોય તો અક્ષર થોડા નાના થઈ એક જ પાનામાં સમાઈ જશે.</span>
-    <button class="btn sf" data-act="print">${ic('print')} પીડીએફ બનાવો / છાપો</button></div>`;
 }
 
 /* =========================================================
@@ -776,22 +851,15 @@ function fitPages() {
     pg.dataset.fs = fs;
   });
 }
-function fitPreviewZoom() {
-  const w = $('#previewWrap'), pg = $('#printRoot .pg'); if (!pg) return;
-  w.style.zoom = 1;
-  const avail = Math.min(window.innerWidth, 1100) - 28, pw = pg.offsetWidth;
-  w.style.zoom = avail < pw + 40 ? (avail - 16) / pw : 1;
-}
 const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load('700 20px "Bhujmandir Hari"', 'ક'), document.fonts.load('400 20px "Bhujmandir Hari"', 'ક')]).then(() => document.fonts.ready).catch(() => { }) : Promise.resolve());
 
 function printNow() {
   const go = async () => {
     await fontsReady();
-    const w = $('#previewWrap'), z = w.style.zoom; w.style.zoom = 1;
     renderPrint(Y());
     const y = Y(), old = document.title;
     document.title = (y.title + (y.subtitle ? ' - ' + y.subtitle : '')).replace(/[\\/:*?"<>|]/g, ' ');
-    setTimeout(() => { window.print(); document.title = old; w.style.zoom = z; }, 80);
+    setTimeout(() => { window.print(); document.title = old; }, 80);
   };
   if (S.settings.tipSeen) return go();
   modal(`<div class="m-h"><h3>પીડીએફ સાચવવા માટે</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
@@ -824,14 +892,9 @@ function affected(d, k) {
   return out;
 }
 function applyTime(di, k, ns, ne) {
-  const d = Y().days[di], it = d.items[k];
-  const shift = shiftOf(it, ns, ne);
-  let moved = 0;
-  commit(() => {
-    it.start = ns; it.end = ns == null ? null : ne;
-    if (S.settings.autoShift && shift) affected(d, k).forEach(x => { x.start += shift; if (x.end != null) x.end += shift; moved++; });
-  });
-  if (moved) toast(`પછીના ${g(moved)} કાર્યક્રમોનો સમય ${durTxt(Math.abs(shift))} ${shift > 0 ? 'આગળ' : 'પાછળ'} ખસેડ્યો`, true);
+  const d = Y().days[di]; let r;
+  commit(() => { r = setTimeIn(d, k, { none: ns == null, s: ns, e: ne, hasE: ne != null }); });
+  movedToast(r);
 }
 function suggestStart(d, k) {
   for (let j = k - 1; j >= 0; j--) { const x = d.items[j]; if (x.start != null) return x.end != null ? x.end : x.start + 30; }
@@ -851,97 +914,125 @@ function timeIssues(d) {
   return res;
 }
 
-/* ---------- time picker: scroll wheels + duration chips + live effect preview ---------- */
-const DUR_CHIPS = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480];
-function wheel(values, labels, onPick) {
-  const H = 44, el = document.createElement('div');
-  el.className = 'wheel';
-  el.innerHTML = `<div class="wheel-pad"></div>${labels.map((l, i) => `<div class="wheel-it" data-i="${i}">${l}</div>`).join('')}<div class="wheel-pad"></div>`;
-  const w = { el, cur: 0 };
-  const mark = () => $$('.wheel-it', el).forEach((x, i) => x.classList.toggle('on', i === w.cur));
-  w.set = i => { w.cur = i; el.scrollTop = i * H; mark(); };
-  let t;
-  el.addEventListener('scroll', () => {
-    clearTimeout(t);
-    t = setTimeout(() => { const i = Math.max(0, Math.min(values.length - 1, Math.round(el.scrollTop / H))); if (i !== w.cur) { w.cur = i; mark(); onPick(values[i]); } }, 90);
-  }, { passive: true });
-  el.addEventListener('click', e => { const it = e.target.closest('.wheel-it'); if (it) el.scrollTo({ top: +it.dataset.i * H, behavior: 'smooth' }); });
-  return w;
+/* ---------- simple time form: start + optional end, each = hour / minute / AM-PM ---------- */
+const MINS5 = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+function tfInit(d, k, it) {
+  const s = it && it.start != null ? it.start : suggestStart(d, k == null ? d.items.length : k);
+  return { none: !!(it && it.start == null && it.text), s, e: it && it.end != null ? it.end : null, hasE: !!(it && it.end != null) };
 }
-function openTime(di, k) {
-  const d = Y().days[di], it = d.items[k];
-  const prevEnd = suggestStart(d, k);
-  const st = { s: it.start != null ? it.start : prevEnd, e: it.end, hasE: it.end != null, ed: 's' };
-  const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], MINS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
-  modal(`<div class="m-h"><div><h3>સમય ગોઠવો</h3><div class="tp-what">${esc(it.text || 'નવો કાર્યક્રમ')}</div></div><button class="icon-btn" data-close>${ic('x')}</button></div>
-   <div class="m-b">
-     <div class="tp-cards">
-       <button class="tp-card" data-ed="s"><small>શરૂઆત</small><b id="tpS"></b></button>
-       <div class="tp-dur" id="tpDur"></div>
-       <button class="tp-card" data-ed="e"><small>સુધી</small><b id="tpE"></b></button>
-     </div>
-     <div class="tp-dial">
-       <div class="wheel-box" id="wbH"><span class="wheel-cap">કલાક</span></div><div class="tp-colon">:</div>
-       <div class="wheel-box" id="wbM"><span class="wheel-cap">મિનિટ</span></div>
-       <div class="tp-ap"><button data-ap="am"><b>AM</b><small>સવાર</small></button><button data-ap="pm"><b>PM</b><small>બપોર-રાત</small></button></div>
-     </div>
-     <div class="tp-quick">
-       <button data-n="-15">−${g(15)} મિ.</button><button data-n="-5">−${g(5)}</button><button data-n="5">+${g(5)}</button><button data-n="15">+${g(15)} મિ.</button>
-       ${k > 0 ? `<button data-prev="1" class="wide">${ic('clock')} પાછલા કાર્યક્રમ પછી (${clock(prevEnd)})</button>` : ''}
-     </div>
-     <div class="glabel">કેટલો સમય ચાલશે?</div>
-     <div class="tp-chips" id="tpChips"><button data-dur="0">ફક્ત શરૂઆત</button>${DUR_CHIPS.map(v => `<button data-dur="${v}">${durShort(v)}</button>`).join('')}</div>
-     <div class="tp-effect" id="tpFx"></div>
-   </div>
-   <div class="m-f"><button class="btn danger left" id="tpClr">સમય કાઢો</button><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="tpOk">સાચવો</button></div>`, m => {
-    const tgt = () => (st.ed === 's' ? st.s : st.e);
-    const setT = v => {
-      if (st.ed === 's') { const dl = v - st.s; st.s = v; if (st.hasE) st.e += dl; }
-      else { while (v <= st.s) v += 1440; while (v - st.s > 1440) v -= 1440; st.e = v; st.hasE = true; }
-      draw();
-    };
-    const wH = wheel(HOURS, HOURS.map(h => g(h)), h => { const x = mod(tgt()), pm = x >= 720; setT(tgt() - x + (h % 12 + (pm ? 12 : 0)) * 60 + x % 60); });
-    const wM = wheel(MINS, MINS.map(v => g(String(v).padStart(2, '0'))), mm => { const x = mod(tgt()); setT(tgt() - x + Math.floor(x / 60) * 60 + mm); });
-    $('#wbH', m).appendChild(wH.el); $('#wbM', m).appendChild(wM.el);
-    const syncWheels = () => { const x = mod(tgt()); wH.set(Math.floor(x / 60) % 12); wM.set(Math.round((x % 60) / 5) % 12); };
-    function draw() {
-      const x = mod(tgt()), pm = x >= 720;
-      $('#tpS', m).innerHTML = `<i>${period(st.s)}</i> ${clock(st.s)}`;
-      $('#tpE', m).innerHTML = st.hasE ? `<i>${period(st.e)}</i> ${clock(st.e)}${Math.floor(st.e / 1440) > Math.floor(st.s / 1440) ? '<em>બીજે દિવસે</em>' : ''}` : '<i>—</i> ઉમેરો';
-      $$('.tp-card', m).forEach(c => c.classList.toggle('on', c.dataset.ed === st.ed));
-      $('[data-ed="e"]', m).classList.toggle('dis', !st.hasE);
-      $('#tpDur', m).innerHTML = st.hasE ? `<span>${durShort(st.e - st.s)}</span>` : '<span class="no">—</span>';
-      $$('[data-ap]', m).forEach(b => b.classList.toggle('on', (b.dataset.ap === 'pm') === pm));
-      $$('#tpChips button', m).forEach(b => b.classList.toggle('on', +b.dataset.dur === (st.hasE ? st.e - st.s : 0)));
-      // live preview of what happens to the rest of the day
-      const ns = st.s, ne = st.hasE ? st.e : null, sh = shiftOf(it, ns, ne), list = affected(d, k);
-      const nxt = d.items.slice(k + 1).find(z => z.start != null);
-      let html = '';
-      if (it.start == null) html = `<div class="fx-h">${ic('info')} આ કાર્યક્રમનો નવો સમય ઉમેરાશે.</div>`;
-      else if (!S.settings.autoShift) html = `<div class="fx-h">${ic('info')} આપમેળે ખસેડવાનું બંધ છે — ફક્ત આ કાર્યક્રમ બદલાશે.</div>`;
-      else if (!sh || !list.length) html = `<div class="fx-h">${ic('info')} ${list.length ? 'પછીના કાર્યક્રમોમાં કોઈ ફેરફાર નહીં.' : 'પછી ખસેડવા જેવો કાર્યક્રમ નથી.'}</div>`;
-      else {
-        html = `<div class="fx-h">${ic('clock')} પછીના <b>${g(list.length)}</b> કાર્યક્રમ <b>${durTxt(Math.abs(sh))} ${sh > 0 ? 'મોડા' : 'વહેલા'}</b> થશે</div>
-          ${list.slice(0, 4).map(z => `<div class="fx-r"><s>${clock(z.start)}</s><span>→</span><b>${clock(z.start + sh)}</b><em>${esc(z.text)}</em></div>`).join('')}
-          ${list.length > 4 ? `<div class="fx-more">અને બીજા ${g(list.length - 4)}…</div>` : ''}`;
-      }
-      const endNow = ne != null ? ne : ns, clash = nxt && endNow > (S.settings.autoShift && !nxt.pin && it.start != null ? nxt.start + sh : nxt.start);
-      if (clash) html += `<div class="fx-warn">⚠ પછીનો કાર્યક્રમ “${esc(nxt.text)}” ${clock(nxt.start)} એ છે — સમય અથડાય છે.</div>`;
-      $('#tpFx', m).innerHTML = html;
-    }
-    m.addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (!b || b.closest('.wheel')) return;
-      if (b.dataset.ed) { if (b.dataset.ed === 'e' && !st.hasE) { st.hasE = true; st.e = st.s + 60; } st.ed = b.dataset.ed; draw(); syncWheels(); }
-      else if (b.dataset.ap) { const x = mod(tgt()), pm = x >= 720, want = b.dataset.ap === 'pm'; if (pm !== want) setT(tgt() + (want ? 720 : -720)); syncWheels(); }
-      else if (b.dataset.n) { setT(tgt() + +b.dataset.n); syncWheels(); }
-      else if (b.dataset.prev) { st.ed = 's'; setT(prevEnd); syncWheels(); }
-      else if (b.dataset.dur != null) { const v = +b.dataset.dur; if (v) { st.hasE = true; st.e = st.s + v; } else { st.hasE = false; st.ed = 's'; } draw(); syncWheels(); }
-    });
-    $('#tpOk', m).onclick = () => { closeModal(); applyTime(di, k, Math.max(0, st.s), st.hasE ? st.e : null); };
-    $('#tpClr', m).onclick = () => { closeModal(); commit(() => { it.start = null; it.end = null; }); };
-    draw(); requestAnimationFrame(syncWheels);
+function tfHTML(st) {
+  if (st.none) return `<div class="tf"><button class="tf-add" data-tf="on">${ic('clock')} સમય ઉમેરો</button></div>`;
+  const sel = w => {
+    const v = st[w], x = mod(v), h12 = Math.floor(x / 60) % 12 || 12, mm = x % 60, pm = x >= 720;
+    const mins = MINS5.includes(mm) ? MINS5 : [...MINS5, mm].sort((a, b) => a - b);
+    return `<select class="in tf-sel" data-tf="h" data-w="${w}">${[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(h => `<option value="${h}" ${h === h12 ? 'selected' : ''}>${g(h)}</option>`).join('')}</select>
+      <b class="tf-c">:</b>
+      <select class="in tf-sel" data-tf="m" data-w="${w}">${mins.map(m => `<option value="${m}" ${m === mm ? 'selected' : ''}>${g(String(m).padStart(2, '0'))}</option>`).join('')}</select>
+      <span class="tf-ap"><button data-tf="ap" data-w="${w}" data-v="am" class="${pm ? '' : 'on'}">AM</button><button data-tf="ap" data-w="${w}" data-v="pm" class="${pm ? 'on' : ''}">PM</button></span>`;
+  };
+  const nd = st.hasE && Math.floor(st.e / 1440) > Math.floor(st.s / 1440);
+  return `<div class="tf">
+    <div class="tf-row"><span class="tf-l">શરૂઆત<small>${period(st.s)}</small></span>${sel('s')}</div>
+    <div class="tf-row">${st.hasE
+      ? `<span class="tf-l">સુધી<small>${nd ? 'બીજે દિવસે' : period(st.e)}</small></span>${sel('e')}<button class="icon-btn tf-x" data-tf="noend" title="સુધીનો સમય કાઢો">${ic('x')}</button>`
+      : `<span class="tf-l">સુધી</span><button class="tf-add sm" data-tf="end">+ સુધીનો સમય ઉમેરો</button>`}</div>
+    ${st.hasE ? `<div class="tf-dur">${ic('clock')} ${durTxt(st.e - st.s)}</div>` : ''}
+    <button class="tf-link" data-tf="off">સમય કાઢો</button>
+  </div>`;
+}
+/* one line telling what will happen to the rest of the day */
+function tfInfo(d, k, it, st) {
+  if (!it || st.none || it.start == null) return '';
+  const ns = st.s, ne = st.hasE ? st.e : null, sh = shiftOf(it, ns, ne), list = affected(d, k);
+  if (!sh) return '';
+  if (!S.settings.autoShift) return `<div class="tf-info warn">આપમેળે ખસેડવાનું બંધ છે — ફક્ત આ કાર્યક્રમ બદલાશે.</div>`;
+  if (!list.length) return '';
+  return `<div class="tf-info">પછીના <b>${g(list.length)}</b> કાર્યક્રમ <b>${durTxt(Math.abs(sh))} ${sh > 0 ? 'મોડા' : 'વહેલા'}</b> થશે.</div>`;
+}
+function tfBind(box, st, redraw) {
+  box.addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.tf) return;
+    const w = t.dataset.w, v = st[w], x = mod(v), day0 = v - x, pm = x >= 720;
+    let nv = t.dataset.tf === 'h' ? day0 + (+t.value % 12 + (pm ? 12 : 0)) * 60 + x % 60 : day0 + Math.floor(x / 60) * 60 + +t.value;
+    tfSet(st, w, nv); redraw();
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-tf]'); if (!b || b.tagName === 'SELECT') return;
+    const a = b.dataset.tf;
+    if (a === 'ap') { const w = b.dataset.w, x = mod(st[w]), pm = x >= 720, want = b.dataset.v === 'pm'; if (pm !== want) tfSet(st, w, st[w] + (want ? 720 : -720)); }
+    else if (a === 'end') { st.hasE = true; st.e = st.s + 60; }
+    else if (a === 'noend') { st.hasE = false; st.e = null; }
+    else if (a === 'off') { st.none = true; }
+    else if (a === 'on') { st.none = false; }
+    else return;
+    redraw();
   });
 }
+function tfSet(st, w, v) {
+  if (w === 's') { if (v < 0) v += 1440; const dl = v - st.s; st.s = v; if (st.hasE) st.e += dl; }
+  else { while (v <= st.s) v += 1440; while (v - st.s > 1440) v -= 1440; st.e = v; }
+}
+/* apply a time change inside a commit; returns how many later items moved */
+function setTimeIn(d, k, st) {
+  const it = d.items[k], ns = st.none ? null : st.s, ne = st.none || !st.hasE ? null : st.e;
+  const sh = shiftOf(it, ns, ne); let moved = 0;
+  it.start = ns; it.end = ns == null ? null : ne;
+  if (S.settings.autoShift && sh) affected(d, k).forEach(x => { x.start += sh; if (x.end != null) x.end += sh; moved++; });
+  return { moved, sh };
+}
+const movedToast = r => r && r.moved && toast(`પછીના ${g(r.moved)} કાર્યક્રમ ${durTxt(Math.abs(r.sh))} ${r.sh > 0 ? 'મોડા' : 'વહેલા'} કર્યા`, true);
+
+/* desktop: time only */
+function openTime(di, k) {
+  const d = Y().days[di], it = d.items[k], st = tfInit(d, k, it); st.none = false;
+  modal(`<div class="m-h"><div><h3>સમય</h3><div class="tp-what">${esc(it.text || 'કાર્યક્રમ')}</div></div><button class="icon-btn" data-close>${ic('x')}</button></div>
+   <div class="m-b"><div id="tfBox"></div><div id="tfInfo"></div></div>
+   <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="tfOk">સાચવો</button></div>`, m => {
+    const box = $('#tfBox', m), draw = () => { box.innerHTML = tfHTML(st); $('#tfInfo', m).innerHTML = tfInfo(d, k, it, st); };
+    tfBind(box, st, draw); draw();
+    $('#tfOk', m).onclick = () => { closeModal(); let r; commit(() => { r = setTimeIn(d, k, st); }); movedToast(r); };
+  });
+}
+
+/* mobile: one sheet to edit everything about a program (k == null → new program at the end) */
+function openItem(di, k) {
+  const d = Y().days[di], isNew = k == null, it = isNew ? null : d.items[k], st = tfInit(d, k, it);
+  modal(`<div class="m-h"><h3>${isNew ? 'નવો કાર્યક્રમ' : 'કાર્યક્રમ સુધારો'}</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
+   <div class="m-b">
+     <div class="fld"><label>સમય</label><div id="tfBox"></div><div id="tfInfo"></div></div>
+     <div class="fld"><label>વિગત</label><textarea class="in det" id="ieT" rows="2" placeholder="દા.ત. બાલભોગ – નાસ્તો">${esc(it ? it.text : '')}</textarea></div>
+     <div class="row2"><div class="fld"><label>કિ.મી.</label><input class="in" id="ieK" inputmode="decimal" value="${esc(it ? g(it.km) : '')}"></div>
+       <div class="fld"><label>દર્શનીય સ્થળ</label><input class="in" id="ieP" list="dlPlaces" value="${esc(it ? it.place : '')}"></div></div>
+   </div>
+   <div class="m-f">${isNew ? '' : `<button class="btn danger left" id="ieDel">${ic('trash')} કાઢો</button>`}<button class="btn" data-close>રદ કરો</button><button class="btn pri" id="ieOk">સાચવો</button></div>`, m => {
+    const box = $('#tfBox', m), draw = () => { box.innerHTML = tfHTML(st); $('#tfInfo', m).innerHTML = tfInfo(d, k, it, st); };
+    tfBind(box, st, draw); draw();
+    const ta = $('#ieT', m); grow(ta);
+    ta.addEventListener('input', () => { grow(ta); suggest(ta); });
+    if (isNew) setTimeout(() => ta.focus(), 80);  // new program: start typing right away
+    $('#ieOk', m).onclick = () => {
+      const text = ta.value.trim(), km = toAscii($('#ieK', m).value).replace(/[^\d.]/g, ''), place = $('#ieP', m).value.trim();
+      closeModal(); closeSuggest(); let r;
+      commit(() => {
+        if (isNew) { d.items.push({ id: uid(), start: st.none ? null : st.s, end: st.none || !st.hasE ? null : st.e, text, km, place, pin: false }); }
+        else { it.text = text; it.km = km; it.place = place; r = setTimeIn(d, k, st); }
+      });
+      movedToast(r);
+    };
+    if (!isNew) $('#ieDel', m).onclick = () => { closeModal(); commit(() => d.items.splice(k, 1)); toast('કાર્યક્રમ કાઢી નાખ્યો', true); };
+  });
+}
+/* mobile: night stay + note */
+function openDayInfo(di) {
+  const d = Y().days[di];
+  modal(`<div class="m-h"><h3>દિવસ ${g(di + 1)} – વિગત</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
+   <div class="m-b"><div class="fld"><label>રાત્રી રોકાણ</label><input class="in" id="diS" list="dlCities" value="${esc(d.stay)}" placeholder="શહેર પસંદ કરો"></div>
+   <div class="fld"><label>નોંધ (પીડીએફમાં નીચે આવશે)</label><textarea class="in" id="diN" rows="3" placeholder="દા.ત. ગરમ કપડાં સાથે રાખવા">${esc(d.note)}</textarea></div></div>
+   <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="diOk">સાચવો</button></div>`, m => {
+    $('#diOk', m).onclick = () => { const s = $('#diS', m).value.trim(), n = $('#diN', m).value.trim(); closeModal(); commit(() => { d.stay = s; d.note = n; }); };
+  });
+}
+
 const durShort = v => { const h = Math.floor(v / 60), mm = v % 60; return h && mm ? `${g(h)} ક. ${g(mm)} મિ.` : h ? `${g(h)} કલાક` : `${g(mm)} મિનિટ`; };
 /* =========================================================
    ITEM / DAY ACTIONS
@@ -1207,7 +1298,7 @@ function modal(html, init) {
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModal(); });
   document.body.appendChild(o);
   const m = o.firstElementChild; init && init(m);
-  const f = m.querySelector('input:not([type=checkbox]):not([readonly])'); f && setTimeout(() => f.focus(), 50);
+  const f = !MQ.matches && m.querySelector('input:not([type=checkbox]):not([readonly])'); f && setTimeout(() => f.focus(), 50);
 }
 const closeModal = () => { const o = $('#ovl'); o && o.remove(); };
 function menu(anchor, items) {
@@ -1229,7 +1320,7 @@ function toast(msg, withUndo) {
   t.innerHTML = `<span>${esc(msg)}</span>${withUndo ? '<button>પૂર્વવત્</button>' : ''}`;
   document.body.appendChild(t);
   if (withUndo) t.querySelector('button').onclick = () => { t.remove(); undo(); };
-  toastT = setTimeout(() => t.remove(), withUndo ? 6000 : 3000);
+  toastT = setTimeout(() => t.remove(), withUndo ? 3000 : 2500);
 }
 
 /* =========================================================
@@ -1289,14 +1380,17 @@ document.addEventListener('click', e => {
   if (['dayMenu', 'itemMenu', 'yatraMenu'].includes(a)) e.stopPropagation();
   switch (a) {
     case 'time': openTime(di, k); break;
+    case 'editItem': openItem(di, k); break;
+    case 'dayInfo': openDayInfo(di); break;
+    case 'toggleSetup': S.settings.setupOpen = !S.settings.setupOpen; save(); render(); break;
     case 'itemMenu': itemMenu(b, di, k); break;
     case 'dayMenu': dayMenu(b, di); break;
     case 'yatraMenu': yatraMenu(b); break;
     case 'toggleDay': if (e.target.closest('.date-edit')) return; { const id = y.days[di].id; closedDays.has(id) ? closedDays.delete(id) : closedDays.add(id); $('#day-' + di).classList.toggle('closed'); } break;
     case 'toggleAll': if (closedDays.size) closedDays.clear(); else y.days.forEach(d => closedDays.add(d.id)); render(); break;
-    case 'jump': { const id = y.days[di].id; closedDays.delete(id); $('#day-' + di).classList.remove('closed'); $('#day-' + di).scrollIntoView({ behavior: 'smooth', block: 'start' }); } break;
+    case 'jump': { const id = y.days[di].id; closedDays.delete(id); $('#day-' + di).classList.remove('closed'); $('#day-' + di).scrollIntoView({ behavior: 'smooth', block: 'start' }); spyLock = di; spyMark(di); setTimeout(() => { spyLock = null; }, 900); } break;
     case 'addDay': commit(() => y.days.splice(di + 1, 0, blankDay())); setTimeout(() => $('#day-' + (di + 1))?.scrollIntoView({ behavior: 'smooth' }), 50); break;
-    case 'addItem': { const d = y.days[di]; insertItem(di, newItem(d, d.items.length - 1, '')); setTimeout(() => { const ins = $$(`#day-${di} [data-it="text"]`); ins[ins.length - 1]?.focus(); }, 30); } break;
+    case 'addItem': if (mobile()) { openItem(di, null); break; } { const d = y.days[di]; insertItem(di, newItem(d, d.items.length - 1, '')); setTimeout(() => { const ins = $$(`#day-${di} [data-it="text"]`); ins[ins.length - 1]?.focus(); }, 30); } break;
     case 'addTravel': addTravel(di); break;
     case 'addDarshan': addDarshan(di); break;
     case 'addActivity': addActivity(di); break;
@@ -1317,7 +1411,7 @@ document.addEventListener('click', e => {
 function refreshDay(di) {
   const y = Y(), d = y.days[di], sec = $('#day-' + di); if (!sec) return;
   sec.querySelector('.day-sub').innerHTML = daySubHTML(d);
-  const pills = $$('.summary .pill b'); if (pills[3]) pills[3].textContent = g(yatraKm(y));
+  const k = $('#ySumKm'); if (k) k.textContent = g(yatraKm(y));
 }
 function editPlace(id) {
   const p = S.places.find(x => x.id === id);
@@ -1359,20 +1453,43 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); printNow(); }
   if (e.key === 'Escape') { closeModal(); closeMenu(); closeSuggest(); }
 });
-window.addEventListener('resize', () => tab === 'preview' && fitPreviewZoom());
-window.addEventListener('beforeprint', () => { renderPrint(Y()); $('#previewWrap').style.zoom = 1; });
-window.addEventListener('afterprint', () => tab === 'preview' && fitPreviewZoom());
+window.addEventListener('beforeprint', () => renderPrint(Y()));
+MQ.addEventListener('change', () => render());
+
+/* ---------- sticky day header + highlight of the current day while scrolling ---------- */
+let spyCur = -1, spyLock = null, spyRaf = 0;
+function setSticky() {
+  const ab = $('.appbar'), nav = $('#daynav'), r = document.documentElement.style;
+  r.setProperty('--abH', (getComputedStyle(ab).position === 'sticky' ? ab.offsetHeight : 0) + 'px');
+  r.setProperty('--navH', (nav ? nav.offsetHeight : 0) + 'px');
+}
+function spyMark(i) {
+  if (i === spyCur) return; spyCur = i;
+  $$('#daynav button').forEach((b, j) => b.classList.toggle('on', j === i));
+  $$('.day').forEach((s, j) => s.classList.toggle('cur', j === i));
+  const nav = $('#daynav'), b = nav && nav.children[i];
+  if (b) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+}
+function spy(force) {
+  if (tab !== 'plan') return;
+  if (force) spyCur = -1;
+  if (spyLock != null) return spyMark(spyLock);
+  const line = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--abH')) + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navH')) + 30;
+  let cur = 0; $$('.day').forEach((s, j) => { if (s.getBoundingClientRect().top <= line) cur = j; });
+  spyMark(cur);
+}
+window.addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf = requestAnimationFrame(() => spy()); }, { passive: true });
+window.addEventListener('resize', () => { setSticky(); spy(); });
 
 function setTab(t) { tab = t; render(); window.scrollTo(0, 0); }
 function boot() {
   load();
   $('#tabPlan').onclick = () => setTab('plan');
   $('#tabPlaces').onclick = () => setTab('places');
-  $('#tabPreview').onclick = () => setTab('preview');
   $('#undoBtn').onclick = undo;
   $('#printBtn').onclick = printNow;
   render(); updateUndo();
-  fontsReady().then(() => { renderPrint(Y()); if (tab === 'preview') fitPreviewZoom(); });
+  fontsReady().then(() => { renderPrint(Y()); setSticky(); });
 }
 boot();
 
