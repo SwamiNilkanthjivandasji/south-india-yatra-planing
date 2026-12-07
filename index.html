@@ -295,12 +295,13 @@ table.tt{width:100%;border-collapse:collapse;table-layout:fixed}
 table.tt th{background:#7A1F2B;color:#fff;font-weight:700;font-size:.78em;text-align:left;padding:1.8mm 2.4mm;border:0.3mm solid #7A1F2B}
 table.tt td{padding:1.7mm 2.4mm;vertical-align:middle;border:0.3mm solid #DCCBB9}
 table.tt tbody tr:nth-child(even):not(.grp) td{background:#FBF7F2}
-table.tt col.c-s,table.tt col.c-e{width:22mm}
+table.tt col.c-t{width:46mm}
 table.tt col.c-k{width:16mm}
 table.tt col.c-p{width:40mm}
-table.tt td.s,table.tt td.e{white-space:nowrap;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-table.tt td.e{color:#5a4a43;font-weight:600}
-table.tt td.e small{display:block;font-size:.55em;font-weight:600;color:#8a766c;line-height:1.1}
+table.tt td.t{font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
+table.tt td.t span{white-space:nowrap}
+table.tt td.t i{font-style:normal;font-weight:600;color:#8a766c;font-size:.85em}
+table.tt td.t small{display:block;font-size:.55em;font-weight:600;color:#8a766c;line-height:1.1}
 table.tt td.k{text-align:center;font-weight:700;color:#1F5C99}
 table.tt td.p{font-size:.86em;color:#8A4A0E;font-weight:700;line-height:1.25}
 table.tt th.c{text-align:center}
@@ -799,7 +800,7 @@ const GROUP = { 'સવારે': 'સવાર', 'બપોરે': 'બપો
 const PDF_SIZES = { m: 15, l: 17, xl: 19 };
 function renderPrint(y) {
   const pages = [], total = y.days.length + (y.cover ? 1 : 0);
-  const showK = y.showKm !== false, showP = y.showPlace !== false, cols = 3 + (showK ? 1 : 0) + (showP ? 1 : 0);
+  const showK = y.showKm !== false, showP = y.showPlace !== false, cols = 2 + (showK ? 1 : 0) + (showP ? 1 : 0);
   let n = 0;
   const foot = () => `<div class="pg-foot"><span>${esc(y.footer || '')}</span><span>${esc(y.title)} &nbsp;|&nbsp; પાનું <b>${g(++n)}</b> / ${g(total)}</span></div>`;
   if (y.cover) {
@@ -822,8 +823,7 @@ function renderPrint(y) {
     const rows = d.items.map(it => {
       let head = '';
       if (it.start != null) { const p = GROUP[period(it.start)]; if (p !== grp) { grp = p; head = `<tr class="grp"><td colspan="${cols}">${p}</td></tr>`; } }
-      return head + `<tr><td class="s">${it.start != null ? clock(it.start) : ''}</td>
-        <td class="e">${it.end != null ? clock(it.end) + (nextDay(it) ? '<small>બીજે દિવસે</small>' : '') : ''}</td>
+      return head + `<tr><td class="t">${it.start != null ? `<span>${clock(it.start)}</span>` + (it.end != null ? ` <i>થી</i> <span>${clock(it.end)}</span>` + (nextDay(it) ? '<small>(બીજે દિવસે)</small>' : '') : '') : ''}</td>
         <td class="d">${esc(it.text)}</td>${showK ? `<td class="k">${it.km ? g(it.km) : ''}</td>` : ''}${showP ? `<td class="p">${esc(it.place)}</td>` : ''}</tr>`;
     }).join('');
     const info = [rt ? ['માર્ગ', routeHTML(rt)] : null, km ? ['અંતર', g(km) + ' કિ.મી.'] : null, d.stay ? ['રાત્રી રોકાણ', esc(d.stay)] : null].filter(Boolean);
@@ -831,8 +831,8 @@ function renderPrint(y) {
       <div class="pg-head"><div class="pg-num"><small>દિવસ</small><b>${g(i + 1)}</b></div>
         <div class="pg-title"><div class="dt">${dt ? weekday(dt) + ', ' + fmtLong(dt) : 'તારીખ નક્કી કરો'}</div><div class="yt">${esc(y.title)}${y.subtitle ? ' — ' + esc(y.subtitle) : ''}</div></div></div>
       ${info.length ? `<div class="pg-info">${info.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>` : ''}
-      <table class="tt"><colgroup><col class="c-s"><col class="c-e"><col>${showK ? '<col class="c-k">' : ''}${showP ? '<col class="c-p">' : ''}</colgroup>
-      <thead><tr><th class="c">શરૂઆત</th><th class="c">સુધી</th><th>કાર્યક્રમ</th>${showK ? '<th class="c">કિ.મી.</th>' : ''}${showP ? '<th>દર્શનીય સ્થળ</th>' : ''}</tr></thead>
+      <table class="tt"><colgroup><col class="c-t"><col>${showK ? '<col class="c-k">' : ''}${showP ? '<col class="c-p">' : ''}</colgroup>
+      <thead><tr><th class="c">સમય</th><th>કાર્યક્રમ</th>${showK ? '<th class="c">કિ.મી.</th>' : ''}${showP ? '<th>દર્શનીય સ્થળ</th>' : ''}</tr></thead>
       <tbody>${rows || `<tr class="empty"><td colspan="${cols}">કાર્યક્રમ નક્કી થયો નથી</td></tr>`}</tbody></table>
       ${d.note ? `<div class="pg-note"><b>નોંધ:</b> ${esc(d.note)}</div>` : ''}
     </div>${foot()}</div>`);
