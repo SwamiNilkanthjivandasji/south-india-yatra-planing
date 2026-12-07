@@ -329,6 +329,8 @@ table.tt.cv col.c-st{width:34mm}
 table.tt.cv td{padding:1.4mm 2.2mm;font-size:.9em;line-height:1.3}
 table.tt.cv td.n{text-align:center;font-weight:700;color:#7A1F2B}
 table.tt.cv td small{display:block;color:#6f5e55;font-size:.88em}
+table.tt.cv a.dl{display:block;color:inherit;text-decoration:none}
+table.tt.cv td.n a.dl{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:.12em}
 
 @page{size:A4 portrait;margin:0}
 @media print{
@@ -813,21 +815,19 @@ function renderPrint(y) {
       <div class="cv-stat"><small>કુલ દિવસ</small><b>${g(y.days.length)}</b></div><div class="cv-stat"><small>કુલ અંતર</small><b>${g(yatraKm(y))} કિ.મી.</b></div></div>
       <table class="tt cv"><colgroup><col class="c-n"><col class="c-d"><col class="c-w"><col><col class="c-st"></colgroup>
       <thead><tr><th class="c">દિવસ</th><th>તારીખ</th><th>વાર</th><th>માર્ગ અને દર્શનીય સ્થળો</th><th>રાત્રી રોકાણ</th></tr></thead><tbody>
-      ${y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); return `<tr><td class="n">${g(i + 1)}</td><td>${fmtShort(dt)}</td><td>${weekday(dt)}</td>
-        <td>${rt ? `<b>${routeHTML(rt)}</b>` : ''}${pl.length ? `<small>${esc(pl.join(', '))}</small>` : ''}</td><td>${esc(d.stay || '')}</td></tr>`; }).join('')}
+      ${y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); const L = c => `<a class="dl" href="#pg-day-${i + 1}">${c || '&nbsp;'}</a>`;
+        return `<tr><td class="n">${L(g(i + 1))}</td><td>${L(fmtShort(dt))}</td><td>${L(weekday(dt))}</td>
+        <td>${L((rt ? `<b>${routeHTML(rt)}</b>` : '') + (pl.length ? `<small>${esc(pl.join(', '))}</small>` : ''))}</td><td>${L(esc(d.stay || ''))}</td></tr>`; }).join('')}
       </tbody></table></div>${foot()}</div>`);
   }
   y.days.forEach((d, i) => {
     const dt = dayDate(y, i), km = dayKm(d), rt = dayRoute(d);
-    let grp = null;
     const rows = d.items.map(it => {
-      let head = '';
-      if (it.start != null) { const p = GROUP[period(it.start)]; if (p !== grp) { grp = p; head = `<tr class="grp"><td colspan="${cols}">${p}</td></tr>`; } }
-      return head + `<tr><td class="t">${it.start != null ? `<span>${clock(it.start)}</span>` + (it.end != null ? ` <i>થી</i> <span>${clock(it.end)}</span>` + (nextDay(it) ? '<small>(બીજે દિવસે)</small>' : '') : '') : ''}</td>
+      return `<tr><td class="t">${it.start != null ? `<span>${clock(it.start)}</span>` + (it.end != null ? ` <i>થી</i> <span>${clock(it.end)}</span>` + (nextDay(it) ? '<small>(બીજે દિવસે)</small>' : '') : '') : ''}</td>
         <td class="d">${esc(it.text)}</td>${showK ? `<td class="k">${it.km ? g(it.km) : ''}</td>` : ''}${showP ? `<td class="p">${esc(it.place)}</td>` : ''}</tr>`;
     }).join('');
     const info = [rt ? ['માર્ગ', routeHTML(rt)] : null, km ? ['અંતર', g(km) + ' કિ.મી.'] : null, d.stay ? ['રાત્રી રોકાણ', esc(d.stay)] : null].filter(Boolean);
-    pages.push(`<div class="pg" data-base="${PDF_SIZES[y.pdfSize] || 17}"><div class="pg-body">
+    pages.push(`<div class="pg" id="pg-day-${i + 1}" data-base="${PDF_SIZES[y.pdfSize] || 17}"><div class="pg-body">
       <div class="pg-head"><div class="pg-num"><small>દિવસ</small><b>${g(i + 1)}</b></div>
         <div class="pg-title"><div class="dt">${dt ? weekday(dt) + ', ' + fmtLong(dt) : 'તારીખ નક્કી કરો'}</div><div class="yt">${esc(y.title)}${y.subtitle ? ' — ' + esc(y.subtitle) : ''}</div></div></div>
       ${info.length ? `<div class="pg-info">${info.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>` : ''}
