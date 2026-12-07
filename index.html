@@ -322,6 +322,8 @@ table.tt tr.empty td{text-align:center;color:#999;padding:8mm}
 .cv-stat{border:0.35mm solid #E5D7C8;border-radius:3mm;padding:2.2mm;text-align:center;background:#FBF6F0}
 .cv-stat small{display:block;font-size:10.5pt;color:#8a766c;font-weight:700}
 .cv-stat b{font-size:14pt;color:#5C1520}
+.cv-cont{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;color:#7A1F2B;font-size:15pt;padding:1mm 0 2mm;margin-bottom:3.5mm;border-bottom:0.5mm solid #E8891C}
+.cv-cont span{font-size:11pt;color:#8a766c;font-weight:700;white-space:nowrap}
 table.tt.cv col.c-n{width:12mm}
 table.tt.cv col.c-d{width:24mm}
 table.tt.cv col.c-w{width:22mm}
@@ -801,24 +803,30 @@ function placesHTML() {
 const GROUP = { 'સવારે': 'સવાર', 'બપોરે': 'બપોર', 'સાંજે': 'સાંજ', 'રાત્રે': 'રાત્રી' };
 const PDF_SIZES = { m: 15, l: 17, xl: 19 };
 function renderPrint(y) {
-  const pages = [], total = y.days.length + (y.cover ? 1 : 0);
+  const pages = [];
   const showK = y.showKm !== false, showP = y.showPlace !== false, cols = 2 + (showK ? 1 : 0) + (showP ? 1 : 0);
-  let n = 0;
+  let n = 0, total = y.days.length;
   const foot = () => `<div class="pg-foot"><span>${esc(y.footer || '')}</span><span>${esc(y.title)} &nbsp;|&nbsp; પાનું <b>${g(++n)}</b> / ${g(total)}</span></div>`;
   if (y.cover) {
     const f = dayDate(y, 0), l = dayDate(y, y.days.length - 1);
-    pages.push(`<div class="pg cover" data-base="14"><div class="pg-body">
-      <div class="cv-top">${y.blessing ? `<div class="cv-om">${esc(y.blessing)}</div>` : ''}
+    const rows = y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); const L = c => `<a class="dl" href="#pg-day-${i + 1}">${c || '&nbsp;'}</a>`;
+        return `<tr><td class="n">${L(g(i + 1))}</td><td>${L(fmtShort(dt))}</td><td>${L(weekday(dt))}</td>
+        <td>${L((rt ? `<b>${routeHTML(rt)}</b>` : '') + (pl.length ? `<small>${esc(pl.join(', '))}</small>` : ''))}</td><td>${L(esc(d.stay || ''))}</td></tr>`; });
+    const head = `<div class="cv-top">${y.blessing ? `<div class="cv-om">${esc(y.blessing)}</div>` : ''}
       <div class="cv-title">${esc(y.title)}</div>${y.subtitle ? `<div class="cv-sub">${esc(y.subtitle)}</div>` : ''}
       <div class="orn"><i></i><span></span><i></i></div></div>
       <div class="cv-stats"><div class="cv-stat"><small>તારીખ</small><b>${fmtShort(f)} થી ${fmtShort(l)}</b></div>
-      <div class="cv-stat"><small>કુલ દિવસ</small><b>${g(y.days.length)}</b></div><div class="cv-stat"><small>કુલ અંતર</small><b>${g(yatraKm(y))} કિ.મી.</b></div></div>
+      <div class="cv-stat"><small>કુલ દિવસ</small><b>${g(y.days.length)}</b></div><div class="cv-stat"><small>કુલ અંતર</small><b>${g(yatraKm(y))} કિ.મી.</b></div></div>`;
+    /* બીજા સારાંશ પાને નાનું શીર્ષક */
+    const cont = `<div class="cv-cont"><b>${esc(y.title)}${y.subtitle ? ' — ' + esc(y.subtitle) : ''}</b><span>સારાંશ (ચાલુ)</span></div>`;
+    const mk = (rs, first, ft) => `<div class="pg cover" data-base="14"><div class="pg-body">${first ? head : cont}
       <table class="tt cv"><colgroup><col class="c-n"><col class="c-d"><col class="c-w"><col><col class="c-st"></colgroup>
       <thead><tr><th class="c">દિવસ</th><th>તારીખ</th><th>વાર</th><th>માર્ગ અને દર્શનીય સ્થળો</th><th>રાત્રી રોકાણ</th></tr></thead><tbody>
-      ${y.days.map((d, i) => { const dt = dayDate(y, i), pl = dayPlaces(d), rt = dayRoute(d); const L = c => `<a class="dl" href="#pg-day-${i + 1}">${c || '&nbsp;'}</a>`;
-        return `<tr><td class="n">${L(g(i + 1))}</td><td>${L(fmtShort(dt))}</td><td>${L(weekday(dt))}</td>
-        <td>${L((rt ? `<b>${routeHTML(rt)}</b>` : '') + (pl.length ? `<small>${esc(pl.join(', '))}</small>` : ''))}</td><td>${L(esc(d.stay || ''))}</td></tr>`; }).join('')}
-      </tbody></table></div>${foot()}</div>`);
+      ${rs.join('')}
+      </tbody></table></div>${ft}</div>`;
+    const chunks = splitCover(rows, mk);
+    total += chunks.length;
+    chunks.forEach((rs, j) => pages.push(mk(rs, j === 0, foot())));
   }
   y.days.forEach((d, i) => {
     const dt = dayDate(y, i), km = dayKm(d), rt = dayRoute(d);
@@ -839,6 +847,23 @@ function renderPrint(y) {
   });
   $('#printRoot').innerHTML = pages.join('');
   fitPages();
+}
+/* સારાંશ: અક્ષર નાના કરવાને બદલે જરૂર પડે તો દિવસો બીજા પાને લઈ જાઓ (મૂળ કદ 14 જ રહે) */
+function splitCover(rows, mk) {
+  if (!rows.length) return [[]];
+  const root = $('#printRoot'), ph = '<div class="pg-foot"><span>&nbsp;</span><span>&nbsp;</span></div>', out = [];
+  const capacity = (rs, first) => {
+    root.innerHTML = mk(rs, first, ph);
+    const pg = root.firstElementChild; pg.style.setProperty('--fs', 14);
+    const body = pg.querySelector('.pg-body'), lim = body.getBoundingClientRect().top + body.clientHeight - 6;
+    const k = [...body.querySelectorAll('tbody tr')].findIndex(tr => tr.getBoundingClientRect().bottom > lim);
+    return k === -1 ? rs.length : Math.max(1, k);
+  };
+  let rest = rows;
+  while (rest.length) { const c = capacity(rest, !out.length); out.push(rest.slice(0, c)); rest = rest.slice(c); }
+  /* બે પાના થાય ત્યારે બંને પાને લગભગ સરખા દિવસ — પહેલું પાનું ભરચક અને બીજું ખાલી ન લાગે */
+  if (out.length === 2) { const p1 = Math.min(out[0].length, Math.ceil(rows.length / 2)); return [rows.slice(0, p1), rows.slice(p1)]; }
+  return out;
 }
 /* each page must fit on one A4 sheet: header stays fixed, only the table text shrinks if needed */
 function fitPages() {
