@@ -37,6 +37,16 @@ button{cursor:pointer}
 .brand h1{font-family:var(--serif);font-size:21px;margin:0;line-height:1.15;white-space:nowrap}
 .brand small{display:block;font-size:13.5px;opacity:.8;font-family:var(--font)}
 .spacer{flex:1}
+/* A language switcher that stays visible on desktop and mobile. */
+.lang-switch{display:inline-flex;align-items:center;gap:4px;flex:none;padding:6px 7px;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(255,255,255,.11);color:#fff;font-size:14px;white-space:nowrap}
+.lang-switch select{appearance:auto;width:96px;min-width:0;border:0;outline:0;background:transparent;color:#fff;cursor:pointer;font:700 14px/1.4 system-ui,Arial,sans-serif}
+.lang-switch select option{color:#1c1717;background:#fff}
+html.english{--font:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--serif:Georgia,'Times New Roman',serif}
+html.english .brand h1{font-size:20px}
+html.english .pg{letter-spacing:0}
+@media(max-width:560px){.lang-switch{gap:2px;padding:6px 4px}.lang-switch select{width:83px;font-size:12px}.brand h1{font-size:18px}.brand{gap:6px}.appbar-in{gap:5px;padding:8px}}
+@media(max-width:370px){.lang-switch select{width:76px}.brand-mark{display:none}.appbar-in{gap:4px}}
+
 .ab-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15.5px;white-space:nowrap}
 .ab-btn:hover{background:rgba(255,255,255,.2)}
 .ab-btn.primary{background:var(--saffron);color:#fff}
@@ -428,6 +438,10 @@ select.in.tf-sel{width:68px;flex:none;padding:9px 6px;text-align:center;font-siz
       <div><h1>યાત્રા આયોજક</h1><small>યાત્રા ટાઇમટેબલ બનાવો • પીડીએફ કાઢો</small></div>
     </div>
     <div class="spacer"></div>
+    <div class="lang-switch" title="ભાષા / Language">
+      <span aria-hidden="true">🌐</span>
+      <select id="langSelect" aria-label="ભાષા પસંદ કરો"><option value="gu">ગુજરાતી</option><option value="en">English</option></select>
+    </div>
     <button class="ab-btn" id="undoBtn" title="પૂર્વવત્ (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="lbl">પૂર્વવત્</span></button>
     <button class="ab-btn primary" id="printBtn" title="પીડીએફ / છાપો (Ctrl+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">પીડીએફ</span></button>
   </div>
@@ -536,7 +550,7 @@ const ic = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none"
 /* ---------- Gujarati helpers ---------- */
 const GD = '૦૧૨૩૪૫૬૭૮૯';
 const toAscii = s => String(s ?? '').replace(/[૦-૯]/g, d => GD.indexOf(d));
-const g = s => (S.settings.gujDigits ? String(s ?? '').replace(/[0-9]/g, d => GD[d]) : String(s ?? ''));
+const g = s => (S.settings.lang !== 'en' && S.settings.gujDigits ? String(s ?? '').replace(/[0-9]/g, d => GD[d]) : String(s ?? '').replace(/[૦-૯]/g, d => GD.indexOf(d)));
 const WEEK = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
 const MON = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટેમ્બર', 'ઓક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
 const parseISO = s => { const [y, m, d] = (s || '').split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
@@ -557,13 +571,13 @@ const nextDay = it => it.end != null && Math.floor(it.end / 1440) > Math.floor(i
 /* ---------- category (colour + icon) from text ---------- */
 function cat(text) {
   const t = text || '';
-  if (/ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ફ્લાઈટ|એરપોર્ટ/.test(t)) return { c: '#5B4BB7', i: 'plane', n: 'ફલાઇટ' };
-  if (/\sથી\s/.test(t)) return { c: '#2F6FB0', i: 'bus', n: 'પ્રવાસ' };
-  if (/આરતી|પૂજા/.test(t)) return { c: '#C9A227', i: 'diya', n: 'આરતી' };
-  if (/કથા|સત્સંગ/.test(t)) return { c: '#7A1F2B', i: 'book', n: 'કથા' };
-  if (/થાળ|ભોજન|પ્રસાદ|નાસ્તો|બાલભોગ/.test(t)) return { c: '#2E7D32', i: 'food', n: 'ભોજન' };
-  if (/શયન|વિશ્રાંતિ|વિશ્રામ|હોટલ|હોટેલ|રોકાણ/.test(t)) return { c: '#8B8178', i: 'moon', n: 'આરામ' };
-  if (/દર્શન|મંદિર|સ્નાન|તીર્થ|સરોવર/.test(t)) return { c: '#E8891C', i: 'temple', n: 'દર્શન' };
+  if (/ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ફ્લાઈટ|એરપોર્ટ|flight|airport/i.test(t)) return { c: '#5B4BB7', i: 'plane', n: 'ફલાઇટ' };
+  if (/\s(?:થી|to)\s/i.test(t)) return { c: '#2F6FB0', i: 'bus', n: 'પ્રવાસ' };
+  if (/આરતી|પૂજા|aarti|puja/i.test(t)) return { c: '#C9A227', i: 'diya', n: 'આરતી' };
+  if (/કથા|સત્સંગ|satsang|discourse/i.test(t)) return { c: '#7A1F2B', i: 'book', n: 'કથા' };
+  if (/થાળ|ભોજન|પ્રસાદ|નાસ્તો|બાલભોગ|thal|meal|prasad|breakfast|balbhog/i.test(t)) return { c: '#2E7D32', i: 'food', n: 'ભોજન' };
+  if (/શયન|વિશ્રાંતિ|વિશ્રામ|હોટલ|હોટેલ|રોકાણ|rest|hotel|stay/i.test(t)) return { c: '#8B8178', i: 'moon', n: 'આરામ' };
+  if (/દર્શન|મંદિર|સ્નાન|તીર્થ|સરોવર|darshan|temple|bath|lake/i.test(t)) return { c: '#E8891C', i: 'temple', n: 'દર્શન' };
   return { c: '#CBBDB0', i: 'clock', n: '' };
 }
 
@@ -579,11 +593,11 @@ function defaults() {
     places: DEFAULT_PLACES.map(([name, type, area]) => ({ id: uid(), name, type, area })),
     routes: DEFAULT_ROUTES.map(([a, b, km]) => ({ id: uid(), a, b, km })),
     activities: DEFAULT_ACTIVITIES.map(([text, dur]) => ({ id: uid(), text, dur })),
-    settings: { autoShift: true, gujDigits: true, tipSeen: false }
+    settings: { autoShift: true, gujDigits: true, tipSeen: false, lang: 'gu' }
   };
 }
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.yatras && s.yatras.length) { S = s; S.settings = Object.assign({ autoShift: true, gujDigits: true }, S.settings); return; } } catch (e) { }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.yatras && s.yatras.length) { S = s; S.settings = Object.assign({ autoShift: true, gujDigits: true, lang: 'gu' }, S.settings); return; } } catch (e) { }
   S = defaults();
 }
 let saveT;
@@ -609,15 +623,15 @@ function undo() {
 const updateUndo = () => { const b = $('#undoBtn'); if (b) b.disabled = !undoStack.length; };
 
 /* ---------- lookups ---------- */
-const norm = s => String(s || '').replace(/[\s\-–(),.]/g, '').replace(/્$/, '').replace(/ૂ/g, 'ુ').replace(/ી/g, 'િ');
+const norm = s => englishText(s || '').toLowerCase().normalize('NFKD').replace(/[\s\-–(),.]/g, '').replace(/[^a-z0-9]/g,'');
 const findPlace = n => S.places.find(p => norm(p.name) === norm(n));
 const findRoute = (a, b) => S.routes.find(r => (norm(r.a) === norm(a) && norm(r.b) === norm(b)) || (norm(r.a) === norm(b) && norm(r.b) === norm(a)));
 const dayKm = d => d.items.reduce((s, it) => s + (parseFloat(toAscii(it.km)) || 0), 0);
 const yatraKm = y => y.days.reduce((s, d) => s + dayKm(d), 0);
 function dayRoute(d) {
-  const tr = d.items.map(it => (it.text || '').match(/^(.+?)\s+થી\s+(.+?)$/)).filter(Boolean);
+  const tr = d.items.map(it => (it.text || '').match(/^(.+?)\s+(?:થી|to)\s+(.+?)$/i)).filter(Boolean);
   if (!tr.length) return '';
-  const cleanP = s => s.replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|હોટલ|હોટેલ|એરપોર્ટ)\s*/g, ' ').replace(/\(.*?\)/g, '').trim();
+  const cleanP = s => s.replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|હોટલ|હોટેલ|એરપોર્ટ|flight|hotel|airport)\s*/gi, ' ').replace(/\(.*?\)/g, '').trim();
   const pts = [cleanP(tr[0][1])]; tr.forEach(m => { const t = cleanP(m[2]); if (t && t !== pts[pts.length - 1]) pts.push(t); });
   return pts.join(' → ');
 }
@@ -635,8 +649,10 @@ function render() {
   $('#tabPlan').classList.toggle('on', tab === 'plan');
   $('#tabPlaces').classList.toggle('on', tab === 'places');
   renderDatalists();
+  if (isEnglish()) { localizeTree($('#dlActs')); localizeTree($('#dlPlaces')); localizeTree($('#dlCities')); }
   $('#main').innerHTML = tab === 'plan' ? planHTML(y) : placesHTML();
   renderPrint(y);
+  if (isEnglish()) localizeTree($('#main'));
   $$('#main textarea.det').forEach(grow);
   setSticky(); spy(true);
 }
@@ -666,7 +682,7 @@ function planHTML(y) {
     </div>
     <div class="ysum">
       <span>${ic('cal')} <b>${fmtShort(first)}</b> થી <b>${fmtShort(last)}</b></span>
-      <span><b>${g(y.days.length)}</b> દિવસ</span>
+      <span><b>${g(y.days.length)}</b> ${S.settings.lang === "en" ? (y.days.length === 1 ? "Day" : "Days") : "દિવસ"}</span>
       <span><b id="ySumKm">${g(yatraKm(y))}</b> કિ.મી.</span>
       <button class="btn sm ${open ? 'pri' : ''}" data-act="toggleSetup">${ic(open ? 'up' : 'edit')} ${open ? 'બંધ કરો' : 'યાત્રાની વિગત અને સેટિંગ'}</button>
     </div>
@@ -678,7 +694,7 @@ function planHTML(y) {
     <div class="fld c12"><label>પીડીએફ ફૂટરમાં લખાણ (વૈકલ્પિક)</label><input class="in" data-y="footer" value="${esc(y.footer)}" placeholder="દા.ત. સંસ્થાનું નામ / સંપર્ક નંબર"></div>
     <div class="c12 switches">
       <label class="sw"><input type="checkbox" data-set="autoShift" ${S.settings.autoShift ? 'checked' : ''}>સમય બદલતા પછીના કાર્યક્રમો આપમેળે ખસેડો</label>
-      <label class="sw"><input type="checkbox" data-set="gujDigits" ${S.settings.gujDigits ? 'checked' : ''}>ગુજરાતી અંક (૧૨૩)</label>
+      ${S.settings.lang === 'en' ? '' : `<label class="sw"><input type="checkbox" data-set="gujDigits" ${S.settings.gujDigits ? 'checked' : ''}>ગુજરાતી અંક (૧૨૩)</label>`}
     </div>
     <div class="c12 switches sep">
       <span class="sw-h">પીડીએફ:</span>
@@ -848,6 +864,7 @@ function renderPrint(y) {
     </div>${foot()}</div>`);
   });
   $('#printRoot').innerHTML = pages.join('');
+  if (isEnglish()) localizeTree($('#printRoot'));
   fitPages();
 }
 /* સારાંશ: અક્ષર નાના કરવાને બદલે જરૂર પડે તો દિવસો બીજા પાને લઈ જાઓ (પસંદ કરેલું અક્ષરનું કદ જ રહે) */
@@ -856,6 +873,7 @@ function splitCover(rows, mk, fs) {
   const root = $('#printRoot'), ph = '<div class="pg-foot"><span>&nbsp;</span><span>&nbsp;</span></div>', out = [];
   const capacity = (rs, first) => {
     root.innerHTML = mk(rs, first, ph);
+    if (isEnglish()) localizeTree(root);
     const pg = root.firstElementChild; pg.style.setProperty('--fs', fs);
     const body = pg.querySelector('.pg-body'), lim = body.getBoundingClientRect().top + body.clientHeight - 6;
     const k = [...body.querySelectorAll('tbody tr')].findIndex(tr => tr.getBoundingClientRect().bottom > lim);
@@ -885,7 +903,7 @@ function printNow() {
     await fontsReady();
     renderPrint(Y());
     const y = Y(), old = document.title;
-    document.title = (y.title + (y.subtitle ? ' - ' + y.subtitle : '')).replace(/[\\/:*?"<>|]/g, ' ');
+    document.title = shownText(y.title + (y.subtitle ? ' - ' + y.subtitle : '')).replace(/[\\/:*?"<>|]/g, ' ');
     setTimeout(() => { window.print(); document.title = old; }, 80);
   };
   if (S.settings.tipSeen) return go();
@@ -1038,7 +1056,7 @@ function openItem(di, k) {
     ta.addEventListener('input', () => { grow(ta); suggest(ta); });
     if (isNew) setTimeout(() => ta.focus(), 80);  // new program: start typing right away
     $('#ieOk', m).onclick = () => {
-      const text = ta.value.trim(), km = toAscii($('#ieK', m).value).replace(/[^\d.]/g, ''), place = $('#ieP', m).value.trim();
+      const text = inputSource(ta).trim(), km = toAscii($('#ieK', m).value).replace(/[^\d.]/g, ''), place = inputSource($('#ieP', m)).trim();
       closeModal(); closeSuggest(); let r;
       commit(() => {
         if (isNew) { d.items.push({ id: uid(), start: st.none ? null : st.s, end: st.none || !st.hasE ? null : st.e, text, km, place, pin: false }); }
@@ -1056,7 +1074,7 @@ function openDayInfo(di) {
    <div class="m-b"><div class="fld"><label>રાત્રી રોકાણ</label><input class="in" id="diS" list="dlCities" value="${esc(d.stay)}" placeholder="શહેર પસંદ કરો"></div>
    <div class="fld"><label>નોંધ (પીડીએફમાં નીચે આવશે)</label><textarea class="in" id="diN" rows="3" placeholder="દા.ત. ગરમ કપડાં સાથે રાખવા">${esc(d.note)}</textarea></div></div>
    <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="diOk">સાચવો</button></div>`, m => {
-    $('#diOk', m).onclick = () => { const s = $('#diS', m).value.trim(), n = $('#diN', m).value.trim(); closeModal(); commit(() => { d.stay = s; d.note = n; }); };
+    $('#diOk', m).onclick = () => { const s = inputSource($('#diS', m)).trim(), n = inputSource($('#diN', m)).trim(); closeModal(); commit(() => { d.stay = s; d.note = n; }); };
   });
 }
 
@@ -1073,7 +1091,7 @@ function insertItem(di, it, at) { const d = Y().days[di]; commit(() => d.items.s
 function addTravel(di) {
   const d = Y().days[di];
   let from = '';
-  for (let j = d.items.length - 1; j >= 0; j--) { const mm = (d.items[j].text || '').match(/થી\s+(.+?)$/); if (mm) { from = mm[1].replace(/\(.*?\)/g, '').replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ટ્રેન|હોટલ|હોટેલ|એરપોર્ટ)\s*/g, ' ').trim(); break; } }
+  for (let j = d.items.length - 1; j >= 0; j--) { const mm = (d.items[j].text || '').match(/(?:થી|to)\s+(.+?)$/i); if (mm) { from = mm[1].replace(/\(.*?\)/g, '').replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ટ્રેન|હોટલ|હોટેલ|એરપોર્ટ)\s*/g, ' ').trim(); break; } }
   if (!from && di > 0) from = Y().days[di - 1].stay || '';
   const s0 = suggestStart(d, d.items.length);
   modal(`<div class="m-h"><h3>પ્રવાસ ઉમેરો</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
@@ -1089,7 +1107,7 @@ function addTravel(di) {
     const look = () => { const r = findRoute($('#tvA', m).value, $('#tvB', m).value); if (r) { $('#tvKm', m).value = g(r.km); $('#tvAuto', m).textContent = '✓ આપમેળે'; } else $('#tvAuto', m).textContent = ''; };
     $('#tvA', m).oninput = look; $('#tvB', m).oninput = look;
     $('#tvOk', m).onclick = () => {
-      const a = $('#tvA', m).value.trim(), b = $('#tvB', m).value.trim(); if (!a || !b) { toast('બંને સ્થળ પસંદ કરો'); return; }
+      const a = inputSource($('#tvA', m)).trim(), b = inputSource($('#tvB', m)).trim(); if (!a || !b) { toast('બંને સ્થળ પસંદ કરો'); return; }
       const km = toAscii($('#tvKm', m).value).trim(), dur = +$('#tvDur', m).value;
       closeModal();
       commit(() => {
@@ -1109,7 +1127,7 @@ function addDarshan(di) {
    <div class="fld"><label>સમયગાળો</label><select class="in" id="dsDur">${[15, 30, 45, 60, 90, 120, 150, 180, 240].map(v => `<option value="${v}" ${v === 60 ? 'selected' : ''}>${durTxt(v)}</option>`).join('')}</select></div></div>
    <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="dsOk">ઉમેરો</button></div>`, m => {
     $('#dsOk', m).onclick = () => {
-      const p = $('#dsP', m).value.trim(); if (!p) return; closeModal();
+      const p = inputSource($('#dsP', m)).trim(); if (!p) return; closeModal();
       commit(() => { d.items.push(newItem(d, d.items.length - 1, `${p} દર્શન`, +$('#dsDur', m).value, { place: p })); if (!findPlace(p)) S.places.push({ id: uid(), name: p, type: 'darshan', area: d.stay || '' }); });
     };
   });
@@ -1205,10 +1223,10 @@ function newYatra() {
   <label class="sw"><input type="checkbox" id="nyR" checked>દરેક દિવસમાં સાંજનો નિત્યક્રમ મૂકો</label></div>
   <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="nyOk">બનાવો</button></div>`, m => {
     $('#nyOk', m).onclick = () => {
-      const t = $('#nyT', m).value.trim() || 'નવી યાત્રા', n = Math.min(60, Math.max(1, parseInt(toAscii($('#nyN', m).value)) || 1)), r = $('#nyR', m).checked;
+      const t = inputSource($('#nyT', m)).trim() || 'નવી યાત્રા', n = Math.min(60, Math.max(1, parseInt(toAscii($('#nyN', m).value)) || 1)), r = $('#nyR', m).checked;
       closeModal();
       commit(() => {
-        const y = { id: uid(), blessing: Y()?.blessing || '', title: t, subtitle: $('#nyS', m).value.trim(), startDate: $('#nyD', m).value, footer: '', cover: true, updated: Date.now(), days: [] };
+        const y = { id: uid(), blessing: Y()?.blessing || '', title: t, subtitle: inputSource($('#nyS', m)).trim(), startDate: $('#nyD', m).value, footer: '', cover: true, updated: Date.now(), days: [] };
         for (let i = 0; i < n; i++) { const d = blankDay(); if (r) EVENING_ROUTINE.forEach(([tx, a, b]) => d.items.push({ id: uid(), start: a, end: b, text: tx, km: '', place: '', pin: false })); y.days.push(d); }
         S.yatras.push(y); S.currentId = y.id;
       });
@@ -1240,6 +1258,7 @@ function dayText(y, i, withTitle = true) {
   return lines.join('\n');
 }
 function shareText(txt, label) {
+  txt = shownText(txt); label = shownText(label);
   modal(`<div class="m-h"><h3>${esc(label)} – લખાણ</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
   <div class="m-b"><textarea class="in" id="shTxt" style="height:46vh;font-size:14px;line-height:1.5">${esc(txt)}</textarea></div>
   <div class="m-f"><a class="btn left" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp માં ખોલો</a>
@@ -1255,17 +1274,17 @@ function shareText(txt, label) {
 /* ---------- scan yatra for new places/routes ---------- */
 function scan() {
   const y = Y(), found = new Map(), routes = new Map();
-  const cleanP = s => s.replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ટ્રેન|હોટલ|હોટેલ|એરપોર્ટ|પહોચશું|પહોંચશું)\s*/g, ' ').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
+  const cleanP = s => s.replace(/\s*(ફલાઇટ|ફ્લાઇટ|ફલાઈટ|ટ્રેન|હોટલ|હોટેલ|એરપોર્ટ|પહોચશું|પહોંચશું|flight|train|hotel|airport|arrive)\s*/gi, ' ').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
   y.days.forEach(d => {
     d.items.forEach(it => {
-      const m = (it.text || '').match(/^(.+?)\s+થી\s+(.+?)$/);
+      const m = (it.text || '').match(/^(.+?)\s+(?:થી|to)\s+(.+?)$/i);
       if (m) {
         const a = cleanP(m[1]), b = cleanP(m[2]);
         [a, b].forEach(n => n && !findPlace(n) && found.set(norm(n), { name: n, type: 'city' }));
         const km = parseFloat(toAscii(it.km));
         if (a && b && km && !findRoute(a, b)) routes.set(norm(a) + '|' + norm(b), { a, b, km });
       }
-      const p = (it.place || '').replace(/\s*દર્શન\s*$/, '').trim();
+      const p = (it.place || '').replace(/\s*(?:દર્શન|Darshan)\s*$/i, '').trim();
       if (p && !findPlace(p) && !found.has(norm(p))) found.set(norm(p), { name: p, type: 'darshan' });
     });
     if (d.stay && !findPlace(d.stay)) found.set(norm(d.stay), { name: d.stay, type: 'city' });
@@ -1324,6 +1343,7 @@ function modal(html, init) {
   o.innerHTML = `<div class="modal ${html.includes('chk-list') ? 'wide' : ''}" role="dialog">${html}</div>`;
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModal(); });
   document.body.appendChild(o);
+  if (isEnglish()) localizeTree(o);
   const m = o.firstElementChild; init && init(m);
   const f = !MQ.matches && m.querySelector('input:not([type=checkbox]):not([readonly])'); f && setTimeout(() => f.focus(), 50);
 }
@@ -1333,6 +1353,7 @@ function menu(anchor, items) {
   const m = document.createElement('div'); m.className = 'menu'; m.id = 'pop';
   m.innerHTML = items.map((x, i) => x === '-' ? '<hr>' : `<button data-i="${i}" class="${x.d ? 'danger' : ''}">${ic(x.i)}${esc(x.l)}</button>`).join('');
   document.body.appendChild(m);
+  if (isEnglish()) localizeTree(m);
   const r = anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(r.right - mw, innerWidth - mw - 8)) + 'px';
   m.style.top = (r.bottom + mh + 8 > innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + 'px';
@@ -1346,6 +1367,7 @@ function toast(msg, withUndo) {
   const t = document.createElement('div'); t.className = 'toast'; t.id = 'toast';
   t.innerHTML = `<span>${esc(msg)}</span>${withUndo ? '<button>પૂર્વવત્</button>' : ''}`;
   document.body.appendChild(t);
+  if (isEnglish()) localizeTree(t);
   if (withUndo) t.querySelector('button').onclick = () => { t.remove(); undo(); };
   toastT = setTimeout(() => t.remove(), withUndo ? 3000 : 2500);
 }
@@ -1363,20 +1385,20 @@ function typingCommit(fn) {
 document.addEventListener('input', e => {
   const t = e.target, y = Y();
   if (t.dataset.y && t.type !== 'checkbox') {
-    typingCommit(() => { y[t.dataset.y] = t.value; });
+    typingCommit(() => { y[t.dataset.y] = inputSource(t); });
     if (t.dataset.y === 'startDate') render(); else renderPrint(y);
-    if (t.dataset.y === 'title' || t.dataset.y === 'subtitle') { const o = $(`#yatraSel option[value="${y.id}"]`); if (o) o.textContent = y.title + (y.subtitle ? ' – ' + y.subtitle : ''); }
+    if (t.dataset.y === 'title' || t.dataset.y === 'subtitle') { const o = $(`#yatraSel option[value="${y.id}"]`); if (o) o.textContent = shownText(y.title + (y.subtitle ? ' – ' + y.subtitle : '')); }
     return;
   }
   if (t.dataset.it) {
     const it = y.days[+t.dataset.d].items[+t.dataset.k], f = t.dataset.it;
-    typingCommit(() => { it[f] = f === 'km' ? toAscii(t.value).replace(/[^\d.]/g, '') : t.value; });
+    typingCommit(() => { it[f] = f === 'km' ? toAscii(t.value).replace(/[^\d.]/g, '') : inputSource(t); });
     if (f === 'text') { t.closest('.item').style.setProperty('--cat', cat(t.value).c); grow(t); suggest(t); }
     return;
   }
-  if (t.dataset.day) { typingCommit(() => { y.days[+t.dataset.d][t.dataset.day] = t.value; }); return; }
+  if (t.dataset.day) { typingCommit(() => { y.days[+t.dataset.d][t.dataset.day] = inputSource(t); }); return; }
   if (t.dataset.route) { const r = S.routes.find(x => x.id === t.dataset.route); typingCommit(() => { r.km = parseFloat(toAscii(t.value)) || 0; }); return; }
-  if (t.dataset.acttext) { const a = S.activities.find(x => x.id === t.dataset.acttext); typingCommit(() => { a.text = t.value; }); return; }
+  if (t.dataset.acttext) { const a = S.activities.find(x => x.id === t.dataset.acttext); typingCommit(() => { a.text = inputSource(t); }); return; }
   if (t.dataset.actdur) { const a = S.activities.find(x => x.id === t.dataset.actdur); typingCommit(() => { a.dur = parseInt(toAscii(t.value)) || 0; }); return; }
   if (t.id === 'placeSearch') { placeQ = t.value; const pos = t.selectionStart; render(); const n = $('#placeSearch'); n.focus(); n.setSelectionRange(pos, pos); }
 });
@@ -1399,6 +1421,7 @@ document.addEventListener('change', e => {
   }
   if (t.dataset.route) { const r = S.routes.find(x => x.id === t.dataset.route); t.value = g(r.km); }
   if (t.dataset.y) renderPrint(y);
+  if (isEnglish()) localizeInput(t);
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -1426,18 +1449,19 @@ document.addEventListener('click', e => {
     case 'print': printNow(); break;
     case 'pview': placeView = b.dataset.v; placeQ = ''; render(); break;
     case 'scan': scan(); break;
-    case 'addPlace': { const n = $('#npName').value.trim(); if (!n) return; if (findPlace(n)) { toast('આ સ્થળ પહેલેથી યાદીમાં છે'); return; } commit(() => S.places.push({ id: uid(), name: n, type: $('#npType').value, area: $('#npArea').value.trim() })); } break;
+    case 'addPlace': { const n = inputSource($('#npName')).trim(); if (!n) return; if (findPlace(n)) { toast('આ સ્થળ પહેલેથી યાદીમાં છે'); return; } commit(() => S.places.push({ id: uid(), name: n, type: $('#npType').value, area: inputSource($('#npArea')).trim() })); } break;
     case 'editPlace': editPlace(b.dataset.id); break;
     case 'delPlace': { const p = S.places.find(x => x.id === b.dataset.id); if (confirm(`“${p.name}” યાદીમાંથી કાઢવું છે?`)) commit(() => { S.places = S.places.filter(x => x !== p); }); } break;
-    case 'addRoute': { const A = $('#nrA').value.trim(), B = $('#nrB').value.trim(), km = parseFloat(toAscii($('#nrKm').value)); if (!A || !B || !km) { toast('બંને સ્થળ અને કિ.મી. લખો'); return; } const r = findRoute(A, B); commit(() => { if (r) r.km = km; else S.routes.push({ id: uid(), a: A, b: B, km }); }); } break;
+    case 'addRoute': { const A = inputSource($('#nrA')).trim(), B = inputSource($('#nrB')).trim(), km = parseFloat(toAscii($('#nrKm').value)); if (!A || !B || !km) { toast('બંને સ્થળ અને કિ.મી. લખો'); return; } const r = findRoute(A, B); commit(() => { if (r) r.km = km; else S.routes.push({ id: uid(), a: A, b: B, km }); }); } break;
     case 'delRoute': commit(() => { S.routes = S.routes.filter(x => x.id !== b.dataset.id); }); break;
-    case 'addAct': { const t = $('#naText').value.trim(); if (!t) return; commit(() => S.activities.push({ id: uid(), text: t, dur: parseInt(toAscii($('#naDur').value)) || 0 })); } break;
+    case 'addAct': { const t = inputSource($('#naText')).trim(); if (!t) return; commit(() => S.activities.push({ id: uid(), text: t, dur: parseInt(toAscii($('#naDur').value)) || 0 })); } break;
     case 'delAct': commit(() => { S.activities = S.activities.filter(x => x.id !== b.dataset.id); }); break;
   }
 });
 function refreshDay(di) {
   const y = Y(), d = y.days[di], sec = $('#day-' + di); if (!sec) return;
   sec.querySelector('.day-sub').innerHTML = daySubHTML(d);
+  if (isEnglish()) localizeTree(sec.querySelector('.day-sub'));
   const k = $('#ySumKm'); if (k) k.textContent = g(yatraKm(y));
 }
 function editPlace(id) {
@@ -1449,8 +1473,8 @@ function editPlace(id) {
   <label class="sw"><input type="checkbox" id="epR" checked>અંતર યાદીમાં પણ નામ બદલો</label></div>
   <div class="m-f"><button class="btn" data-close>રદ કરો</button><button class="btn pri" id="epOk">સાચવો</button></div>`, m => {
     $('#epOk', m).onclick = () => {
-      const n = $('#epN', m).value.trim(); if (!n) return; const old = p.name; closeModal();
-      commit(() => { p.name = n; p.type = $('#epT', m).value; p.area = $('#epA', m).value.trim(); if ($('#epR', m).checked) S.routes.forEach(r => { if (r.a === old) r.a = n; if (r.b === old) r.b = n; }); });
+      const n = inputSource($('#epN', m)).trim(); if (!n) return; const old = p.name; closeModal();
+      commit(() => { p.name = n; p.type = $('#epT', m).value; p.area = inputSource($('#epA', m)).trim(); if ($('#epR', m).checked) S.routes.forEach(r => { if (r.a === old) r.a = n; if (r.b === old) r.b = n; }); });
     };
   });
 }
@@ -1465,6 +1489,7 @@ function suggest(t) {
   const m = document.createElement('div'); m.className = 'menu sugg'; m.id = 'sugg';
   m.innerHTML = hits.map((v, i) => `<button data-i="${i}">${esc(v)}</button>`).join('');
   document.body.appendChild(m);
+  if (isEnglish()) localizeTree(m);
   const r = t.getBoundingClientRect();
   m.style.left = r.left + 'px'; m.style.width = Math.max(r.width, 240) + 'px';
   m.style.top = (r.bottom + m.offsetHeight + 8 > innerHeight ? r.top - m.offsetHeight - 4 : r.bottom + 4) + 'px';
@@ -1509,12 +1534,543 @@ window.addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf =
 window.addEventListener('resize', () => { setSticky(); spy(); });
 
 function setTab(t) { tab = t; render(); window.scrollTo(0, 0); }
+/* =========================================================
+   Gujarati / English language layer
+   - Keeps the saved itinerary in its original script.
+   - English mode translates the app labels and transliterates
+     proper names / custom Gujarati text without an online API.
+   ========================================================= */
+const EN_WORDS = {
+  // Full UI sentences (longest phrases are replaced first)
+  'અહીં ઉમેરેલા સ્થળો આયોજનમાં ડ્રોપડાઉન/સૂચન તરીકે આવશે. “શહેર / મુકામ” પ્રવાસ અને રાત્રી રોકાણ માટે, “દર્શનીય સ્થળ” દર્શન માટે.':
+    'Places added here will appear as suggestions in the itinerary. Use “City / Stop” for travel and overnight stays, and “Sightseeing Place” for visits.',
+  '“પ્રવાસ” ઉમેરતી વખતે બંને સ્થળ પસંદ કરશો એટલે કિ.મી. આપમેળે ભરાઈ જશે. નવું અંતર લખશો તો તે અહીં સચવાઈ જશે.':
+    'Choose both locations when adding travel to fill the distance automatically. New distances entered are saved here.',
+  'વારંવાર આવતા કાર્યક્રમો અને તેનો સામાન્ય સમયગાળો (મિનિટમાં). ૦ એટલે ફક્ત શરૂઆતનો સમય.':
+    'Frequently used activities and their typical duration (in minutes). 0 means start time only.',
+  'યાત્રાના લખાણમાંથી આ નામો મળ્યા જે યાદીમાં નથી. જોઈતા હોય તે ટીક રાખો — પ્રકાર બદલી શકો છો.':
+    'These names were found in the itinerary but are not yet listed. Keep the ones you want checked; you can change their type.',
+  'પસંદ કરેલા કાર્યક્રમો ક્રમમાં, એક પછી એક સમય સાથે ઉમેરાશે.':
+    'Selected activities will be added in order, one after another.',
+  'ક્રોમમાં માર્જિન શૂન્ય રાખેલ છે, તેથી સામાન્ય રીતે હેડર-ફૂટર આપમેળે નથી આવતા.':
+    'Margins are set to zero in Chrome, so headers and footers normally do not appear.',
+  'આપમેળે ખસેડવાનું બંધ છે — ફક્ત આ કાર્યક્રમ બદલાશે.':
+    'Automatic shifting is off — only this activity will change.',
+  'હજુ કોઈ દિવસ નથી. ઉપર “નવો દિવસ ઉમેરો” દબાવો.':
+    'No days yet. Click “Add New Day” above.',
+  'આ દિવસમાં હજુ કોઈ કાર્યક્રમ નથી.': 'There are no activities for this day yet.',
+  'આ યાત્રાના બધા સ્થળો અને અંતર યાદીમાં છે ✓': 'All locations and distances for this trip are already listed ✓',
+  'સારાંશ પાનાં પર ઉપર મંગલ વાક્ય (વૈકલ્પિક)': 'Opening blessing on summary page (optional)',
+  'સમય બદલતા પછીના કાર્યક્રમો આપમેળે ખસેડો': 'Automatically shift later activities when times change',
+  'પહોંચીને “દર્શન” કાર્યક્રમ પણ ઉમેરો': 'Also add a Darshan activity on arrival',
+  'બધા દિવસોની તારીખ અને વાર બદલાઈ ગયા': 'Dates and weekdays updated for every day',
+  'યાત્રા ટાઇમટેબલ બનાવો • પીડીએફ કાઢો': 'Create itineraries • Export PDF',
+  'દરેક દિવસમાં સાંજનો નિત્યક્રમ મૂકો': 'Add the evening routine to every day',
+  '📌 સ્થિર કરેલા કાર્યક્રમો પણ ખસેડો': 'Also move pinned activities 📌',
+  'સાચવવામાં તકલીફ: બ્રાઉઝરની જગ્યા ભરાઈ ગઈ છે': 'Cannot save: browser storage is full',
+  'આ યાત્રા ફાઇલમાં સાચવો (JSON)': 'Export this trip (JSON)',
+  'આખી યાત્રાનું લખાણ (WhatsApp)': 'Full trip text (WhatsApp)',
+  'પીડીએફ ફૂટરમાં લખાણ (વૈકલ્પિક)': 'PDF footer text (optional)',
+  'સમય સ્થિર કરો (📌 ફલાઇટ વગેરે)': 'Pin time (📌 flights, etc.)',
+  'આખા દિવસનો સમય ખસેડો…': 'Shift all times for this day…',
+  'આખા દિવસનો સમય ખસેડો': 'Shift all times for this day',
+  'નોંધ (પીડીએફમાં નીચે આવશે)': 'Note (shown at the bottom of the PDF)',
+  'યાત્રામાંથી નવા સ્થળો શોધો': 'Find new places from the trip',
+  'આ સ્થળ પહેલેથી યાદીમાં છે': 'This place is already in the list',
+  'અંતર યાદીમાં પણ નામ બદલો': 'Rename in distance list too',
+  'બંને સ્થળ અને કિ.મી. લખો': 'Enter both locations and the distance',
+  'યાત્રાની વિગત અને સેટિંગ': 'Trip Details & Settings',
+  'સમય પ્રમાણે ક્રમ ગોઠવ્યો': 'Activities sorted by time',
+  'આ ફાઇલ વાંચી શકાઈ નહીં': 'Could not read this file',
+  'આ યાત્રા ડુપ્લિકેટ કરો': 'Duplicate this trip',
+  'નમૂના યાત્રા ફરી ઉમેરો': 'Add the sample trip again',
+  'સમય પ્રમાણે ક્રમ ગોઠવો': 'Sort activities by time',
+  'આ યાત્રા કાઢી નાખો': 'Delete this trip',
+  'આ દિવસ ડુપ્લિકેટ કરો': 'Duplicate this day',
+  'આખી યાત્રા': 'Entire Trip',
+  'પહેલાં નવો દિવસ ઉમેરો': 'Insert day before',
+  'પછી નવો દિવસ ઉમેરો': 'Insert day after',
+  'નીચે નવો કાર્યક્રમ': 'Insert activity below',
+  'ઉપર નવો કાર્યક્રમ': 'Insert activity above',
+  'આખી યાત્રાનું લખાણ': 'Full Trip Text',
+  'યાત્રાની વિગત': 'Trip Details',
+  'આયોજન': 'Itinerary',
+  'સ્થળ યાદી': 'Places',
+  'યાત્રા આયોજક': 'Yatra Planner',
+  'યાત્રા આયોજક – ટાઇમટેબલ': 'Yatra Planner – Timetable',
+  'યાત્રાનું નામ': 'Trip Name',
+  'નવી યાત્રા': 'New Trip',
+  'આ યાત્રા': 'This Trip',
+  'પેટા શીર્ષક': 'Subtitle',
+  'પ્રથમ દિવસની તારીખ': 'First Day Date',
+  'સારાંશ (ચાલુ)': 'Summary (continued)',
+  'સારાંશ પાનું': 'Summary Page',
+  'માર્ગ અને દર્શનીય સ્થળો': 'Route & Sightseeing',
+  'બે સ્થળ વચ્ચેનું અંતર': 'Distance Between Locations',
+  'દર્શનીય સ્થળ કૉલમ': 'Sightseeing Column',
+  'કિ.મી. કૉલમ': 'Distance Column',
+  'યાત્રા ટાઇમટેબલ': 'Trip Timetable',
+  'દિવસના વિકલ્પો': 'Day Options',
+  'દિવસ': 'Day',
+  'કુલ દિવસ': 'Total Days',
+  'કુલ અંતર': 'Total Distance',
+  'રાત્રી રોકાણ ઉમેરો': 'Add Overnight Stay',
+  'રાત્રી રોકાણ': 'Overnight Stay',
+  'રોકાણ': 'Stay',
+  'પહોચવું': 'Reach',
+  'પહોંચવું': 'Reach',
+  'પહોંચ્યા': 'Arrived',
+  'દક્ષિણ ભારત – ૪': 'South India – 4',
+  'ગરમ કપડાં સાથે રાખવા': 'Carry warm clothes',
+  'સ્લીપર કોચ વોલ્વો': 'Sleeper Coach Volvo',
+  'રાત્રી શયન': 'Night Rest',
+  'શયન': 'Rest',
+  'રોજિંદા કાર્યક્રમ': 'Daily Activities',
+  'રોજિંદો કાર્યક્રમ': 'Daily Activity',
+  'કાર્યક્રમ સુધારો': 'Edit Activity',
+  'નવો કાર્યક્રમ': 'New Activity',
+  'કાર્યક્રમ નક્કી થયો નથી': 'No activities scheduled',
+  'કાર્યક્રમ કાઢી નાખ્યો': 'Activity deleted',
+  'કાર્યક્રમ': 'Activity',
+  'પ્રવાસ ઉમેરો': 'Add Travel',
+  'પ્રવાસ સમય': 'Travel Duration',
+  'પ્રવાસ': 'Travel',
+  'દર્શનીય સ્થળ': 'Sightseeing Place',
+  'દર્શન ઉમેરો': 'Add Darshan',
+  'દર્શન': 'Darshan',
+  'ક્યાંથી': 'From',
+  'ક્યાં સુધી': 'To',
+  'શહેર / મુકામ': 'City / Stop',
+  'શહેર / રાજ્ય': 'City / State',
+  'શહેર': 'City',
+  'મુકામ': 'Stop',
+  'સ્થળ સુધારો': 'Edit Place',
+  'સ્થળ પસંદ કરો અથવા લખો': 'Select or enter a place',
+  'સ્થળ પસંદ કરો': 'Select a place',
+  'સ્થળ': 'Place',
+  'બધા ખોલો / બંધ કરો': 'Expand / Collapse All',
+  'બધા': 'All',
+  'બધી': 'All',
+  'બંધ કરો': 'Close',
+  'ખોલો': 'Open',
+  'નવો દિવસ ઉમેરો': 'Add New Day',
+  'દિવસ કાઢી નાખ્યો': 'Day deleted',
+  'દિવસ કાઢી નાખો': 'Delete Day',
+  'ઉપર ખસેડો': 'Move Up',
+  'નીચે ખસેડો': 'Move Down',
+  'બીજા દિવસમાં ખસેડો…': 'Move to Another Day…',
+  'કયા દિવસમાં ખસેડવું?': 'Move to Which Day?',
+  'ખસેડો': 'Move',
+  'ખસેડ્યા': 'shifted',
+  'ખસેડવાનું': 'shifting',
+  'આગળ (મોડું)': 'Forward (later)',
+  'પાછળ (વહેલું)': 'Backward (earlier)',
+  'મોડા': 'later',
+  'વહેલા': 'earlier',
+  'દિશા': 'Direction',
+  'કેટલું': 'Amount',
+  'સમય પ્રમાણે': 'By Time',
+  'સમય અથડાય છે': 'Times overlap',
+  'ક્રમ ઉલટો': 'Out of order',
+  'સમય તપાસો': 'Check times',
+  'સમય બાકી': 'Time missing',
+  'સમય બદલતા': 'When time changes',
+  'સમય ઉમેરો': 'Add Time',
+  'સમય કાઢો': 'Remove Time',
+  'શરૂઆતનો સમય': 'Start Time',
+  'શરૂઆત': 'Start',
+  'સુધીનો સમય કાઢો': 'Remove End Time',
+  'સુધીનો સમય ઉમેરો': 'Add End Time',
+  'સમયગાળો': 'Duration',
+  'સમય': 'Time',
+  'સુધી': 'until',
+  'બીજે દિવસે': 'next day',
+  'કૉલમ': 'Column',
+  'તારીખ નક્કી કરો': 'Set Date',
+  'આ દિવસની તારીખ બદલો — બાકીના દિવસો આપમેળે બદલાશે': 'Change this date — subsequent dates will update automatically',
+  'તારીખ': 'Date',
+  'વાર': 'Weekday',
+  'માર્ગ': 'Route',
+  'અંતર': 'Distance',
+  'પાનું': 'Page',
+  'પીડીએફ સાચવવા માટે': 'Save as PDF',
+  'પીડીએફ': 'PDF',
+  'પૂર્વવત્ (Ctrl+Z)': 'Undo (Ctrl+Z)',
+  'પૂર્વવત્': 'Undo',
+  'પાછલો ફેરફાર રદ કર્યો': 'Last change undone',
+  'રદ કરો': 'Cancel',
+  'સાચવો': 'Save',
+  'બનાવો': 'Create',
+  'ઉમેરો': 'Add',
+  'યાદીમાં ઉમેરો': 'Add to List',
+  'વધુ': 'More',
+  'વિકલ્પો': 'Options',
+  'વિગત લખો': 'Enter details',
+  'વિગત': 'Details',
+  'વિશેષ': 'Special',
+  'નોંધ': 'Note',
+  'શોધો': 'Search',
+  'કોઈ સ્થળ મળ્યું નથી.': 'No places found.',
+  'કોઈ અંતર સચવાયેલું નથી.': 'No saved distances.',
+  'વાહન': 'Transport',
+  'બસ / ગાડી': 'Bus / Car',
+  'બસ': 'Bus',
+  'ગાડી': 'Car',
+  'ફલાઇટ': 'Flight',
+  'ફ્લાઇટ': 'Flight',
+  'ફલાઈટ': 'Flight',
+  'ફ્લાઈટ': 'Flight',
+  'ટ્રેન': 'Train',
+  'એરપોર્ટ': 'Airport',
+  'હોટલ ચેકઇન': 'Hotel Check-in',
+  'હોટેલ': 'Hotel',
+  'હોટલ': 'Hotel',
+  'પહોંચશું': 'Arrive',
+  'પહોચશું': 'Arrive',
+  'થી': 'to',
+  'માં': 'in',
+  'માટે': 'for',
+  'બન્ને': 'both',
+  'બંને': 'both',
+  'દૈનિક': 'Daily',
+  'સાંજનો નિત્યક્રમ': 'Evening Routine',
+  'સંધ્યા આરતી નિત્ય નિયમ - ચેષ્ટા': 'Evening Aarti, Nitya Niyam & Cheshta',
+  'સંધ્યા આરતી': 'Evening Aarti',
+  'આરતી': 'Aarti',
+  'નિત્ય નિયમ': 'Daily Niyam',
+  'ચેષ્ટા': 'Cheshta',
+  'સત્સંગ કથાવાર્તા': 'Satsang Discourse',
+  'સત્સંગ': 'Satsang',
+  'કથાવાર્તા': 'Discourse',
+  'કથા': 'Discourse',
+  'ઠાકોરજીના થાળ – પ્રસાદ': "Thakorji's Thal – Prasad",
+  'સાયં ઠાકોરજીના થાળ – ભોજન': "Evening Thakorji's Thal – Meal",
+  'ઠાકોરજીના થાળ': "Thakorji's Thal",
+  'ઠાકોરજી થાળ': "Thakorji's Thal",
+  'બાલભોગ – નાસ્તો': 'Balbhog – Breakfast',
+  'બાલભોગ': 'Balbhog',
+  'નાસ્તો': 'Breakfast',
+  'પ્રસાદ': 'Prasad',
+  'ભોજન': 'Meal',
+  'વિશ્રાંતિ': 'Rest',
+  'વિશ્રામ': 'Rest',
+  'મહાપૂજા': 'Maha Puja',
+  'પૂજા': 'Puja',
+  'સમુદ્ર સ્નાન': 'Sea Bath',
+  'કાવેરી સ્નાન': 'Kaveri Bath',
+  'સ્નાન': 'Bath',
+  'સરોવર': 'Lake',
+  'મંદિર': 'Temple',
+  'ભગવાન': 'Bhagwan',
+  'દક્ષિણ ભારત': 'South India',
+  'ઉત્તર ભારત': 'North India',
+  'સુવર્ણ': 'Golden',
+  'પેલેસ': 'Palace',
+  'ગાર્ડન': 'Garden',
+  'મ્યુઝિયમ': 'Museum',
+  'સબમરીન': 'Submarine',
+  'મ્યૂઝૂયમ્': 'Museum',
+  'સનરાઇઝ': 'Sunrise',
+  'ફૂટરમાં': 'in footer',
+  'મિનિટમાં': 'in minutes',
+  'મિનિટ': 'minutes',
+  'મિ.': 'min.',
+  'કલાક': 'hours',
+  'ક.': 'hr.',
+  'કિ.મી.': 'km',
+  'કિ.મી': 'km',
+  'કિલોમીટર': 'kilometres',
+  'ગુજરાતી અંક (૧૨૩)': 'Gujarati Numerals (123)',
+  'ગુજરાતી અંક': 'Gujarati Numerals',
+  'ફરી ન બતાવો': 'Do not show again',
+  'આગળ વધો': 'Continue',
+  'કૉપિ કરો': 'Copy',
+  'લખાણ કૉપિ થઈ ગયું ✓': 'Text copied ✓',
+  'લખાણ': 'Text',
+  'નવું': 'New',
+  'નવા': 'New',
+  'નામ': 'Name',
+  'પ્રકાર': 'Type',
+  'મધ્યમ': 'Medium',
+  'મોટું': 'Large',
+  'ખૂબ મોટું': 'Extra Large',
+  'અક્ષરનું કદ': 'Font Size',
+  'સ્થિર': 'Pinned',
+  'સ્થિર કરો': 'Pin',
+  'સ્થિર કરવાનું બંધ': 'Unpin',
+  'ડુપ્લિકેટ': 'Duplicate',
+  'કાઢી નાખો': 'Delete',
+  'યાદી': 'List',
+  'અન્ય': 'Other',
+  'આપમેળે': 'Automatically',
+  'સવાર': 'Morning',
+  'સવારે': 'Morning',
+  'બપોર': 'Afternoon',
+  'બપોરે': 'Afternoon',
+  'સાંજ': 'Evening',
+  'સાંજે': 'Evening',
+  'રાત્રી': 'Night',
+  'રાત્રે': 'Night',
+  'પછીના': 'Later',
+  'નવા સ્થળો મળ્યા': 'New Places Found',
+  'રોજિંદા': 'Daily',
+  'પહેલા': 'Before',
+  'પછી': 'After',
+  'નક્કી કરો': 'Set',
+  'છે': 'is',
+  'કરો': 'Do',
+  'થશે': 'will change',
+  'વૈકલ્પિક': 'optional',
+  'દા.ત.': 'e.g.',
+  'જય શ્રી સ્વામિનારાયણ': 'Jai Shri Swaminarayan',
+  'શ્રી સ્વામિનારાયણો વિજયતેતરામ્': 'Shri Swaminarayano Vijaytetaram',
+  'સ્વામિનારાયણ': 'Swaminarayan',
+  'શ્રી': 'Shri',
+  'ભગત': 'Bhagat',
+  'નીલકંઠ': 'Nilkanth',
+  'નિલકંઠ': 'Nilkanth',
+  'યાત્રા': 'Yatra',
+  'દિ.': 'D.',
+  // Calendar and region names
+  'રવિવાર': 'Sunday', 'સોમવાર': 'Monday', 'મંગળવાર': 'Tuesday',
+  'બુધવાર': 'Wednesday', 'ગુરુવાર': 'Thursday', 'શુક્રવાર': 'Friday', 'શનિવાર': 'Saturday',
+  'જાન્યુઆરી': 'January', 'ફેબ્રુઆરી': 'February', 'માર્ચ': 'March',
+  'એપ્રિલ': 'April', 'મે': 'May', 'જૂન': 'June', 'જુલાઈ': 'July',
+  'ઓગસ્ટ': 'August', 'સપ્ટેમ્બર': 'September', 'ઓક્ટોબર': 'October',
+  'નવેમ્બર': 'November', 'ડિસેમ્બર': 'December',
+  'ગુજરાત': 'Gujarat', 'મહારાષ્ટ્ર': 'Maharashtra', 'ઓડિશા': 'Odisha',
+  'આંધ્રપ્રદેશ': 'Andhra Pradesh', 'તેલંગાણા': 'Telangana',
+  'તમિલનાડુ': 'Tamil Nadu', 'કેરળ': 'Kerala', 'કર્ણાટક': 'Karnataka',
+  // Consistent spelling of known destinations and temples
+  'મુન્દ્રા': 'Mundra', 'ભુજ': 'Bhuj', 'અમદાવાદ': 'Ahmedabad',
+  'મુંબઇ': 'Mumbai', 'મુંબઈ': 'Mumbai', 'ભુવનેશ્વર': 'Bhubaneswar',
+  'જગન્નાથપુરી': 'Jagannath Puri', 'માનસપુર (મંદાસા)': 'Manaspur (Mandasa)',
+  'માનસપુર': 'Manaspur', 'મંદાસા': 'Mandasa', 'શ્રીકાકુલમ': 'Srikakulam',
+  'શીકાકુલમ': 'Srikakulam', 'વિશાખાપટ્ટનમ્': 'Visakhapatnam',
+  'વિશાખાપટ્ટનમ': 'Visakhapatnam', 'હૈદ્રાબાદ': 'Hyderabad',
+  'હૈદરાબાદ': 'Hyderabad', 'શ્રીશૈલમ': 'Srisailam', 'તિરુપતિ': 'Tirupati',
+  'તિરૂપતિ': 'Tirupati', 'વેલુર': 'Vellore', 'કાંચીપુરમ્': 'Kanchipuram',
+  'ભૂતપૂરી': 'Bhoothapuri', 'મધુરાન્તકમ્': 'Maduranthakam',
+  'ચિદમ્બરમ્': 'Chidambaram', 'કુંભકોણમ્': 'Kumbakonam',
+  'શ્રીરંગક્ષેત્ર': 'Srirangam', 'તિરુકોષ્ટીયુર': 'Tirukoshtiyur',
+  'સુંદરરાજ': 'Sundararaja', 'મદુરાઇ': 'Madurai', 'મદુરાઈ': 'Madurai',
+  'રામેશ્વર': 'Rameshwaram', 'તોતાદ્રી': 'Totadri',
+  'લંબેનારાયણ': 'Lambenarayan', 'કન્યાકુમારી': 'Kanyakumari',
+  'સુચિન્દ્રમ્': 'Suchindram', 'તિરુવત્તાર': 'Thiruvattar',
+  'તિરુવતાર': 'Thiruvattar', 'ત્રિવેન્દ્રમ્': 'Trivandrum',
+  'વર્કલા': 'Varkala', 'કોચી': 'Kochi', 'ગુરુવાયુર': 'Guruvayur',
+  'કલ્પેટ્ટા વાયનાડ': 'Kalpetta Wayanad', 'મૈસુર': 'Mysuru',
+  'મેલકોટ': 'Melkote', 'મેલકૂટ': 'Melkote',
+  'શ્રીરંગપટ્ટના': 'Srirangapatna', 'બેંગ્લોર': 'Bengaluru',
+  'બેંગલોર': 'Bengaluru',
+  'પાર્લા વિશ્રાંતિ ભવન': 'Parla Rest House',
+  'કોણાર્ક સૂર્યમંદિર': 'Konark Sun Temple',
+  'સૂર્યમંદિર': 'Sun Temple',
+  'સાક્ષીગોપાલ': 'Sakshigopal',
+  'ઇન્દ્રદ્યુમ્ન સરોવર': 'Indradyumna Lake',
+  'ચક્રતીર્થ': 'Chakratirtha',
+  'જગન્નાથ મંદિર': 'Jagannath Temple',
+  'વાસુદેવ પેરુમલ મંદિર': 'Vasudeva Perumal Temple',
+  'આદિકૂર્મ': 'Adikurma', 'આદુકૂર્મ': 'Adikurma',
+  'સિંહાચલમ નરસિંહ ભગવાન': 'Simhachalam Narasimha Bhagwan',
+  'સિંહાચલમ': 'Simhachalam',
+  'નીલકંઠ ગુરુકુળ': 'Nilkanth Gurukul',
+  'સ્ટેચ્યુ ઓફ ઇક્વાલિટી (રામાનુજાચાર્ય)': 'Statue of Equality (Ramanujacharya)',
+  'રામાનુજાચાર્ય': 'Ramanujacharya',
+  'યાદવાગીરી ગુટ્ટા': 'Yadagirigutta',
+  'સુવર્ણગીરી': 'Suvarnagiri',
+  'મલ્લિકાર્જુન જ્યોતિર્લિંગ': 'Mallikarjuna Jyotirlinga',
+  'શ્રીકાલાસ્તી મંદિર': 'Srikalahasti Temple',
+  'શ્રીકાલાસ્તી': 'Srikalahasti',
+  'તિરુપતિ બાલાજી મંદિર': 'Tirupati Balaji Temple',
+  'લક્ષ્મીનારાયણી સુવર્ણ મંદિર': 'Lakshmi Narayani Golden Temple',
+  'મિનાક્ષી મંદિર': 'Meenakshi Temple',
+  'રામેશ્વર સ્વામિનારાયણ મંદિર': 'Rameshwaram Swaminarayan Temple',
+  'આદિકેશવ મંદિર': 'Adikeshava Temple',
+  'પદ્મનાભ મંદિર': 'Padmanabha Temple',
+  'જનાર્દન ભગવાન': 'Janardana Bhagwan',
+  'શ્રીકૃષ્ણ મંદિર': 'Shri Krishna Temple',
+  'શ્રીકૃષ્ણભગવાન': 'Shri Krishna Bhagwan',
+  'મૈસુર પેલેસ': 'Mysore Palace',
+  'વૃંદાવન ગાર્ડન': 'Brindavan Gardens',
+  'સંપતકુમાર મંદિર': 'Sampathkumara Temple',
+  'નરસિંહ મંદિર': 'Narasimha Temple',
+  'કોઈ': 'No',
+  'સ્થળો': 'Places',
+  'અંતર ઉમેર્યા': 'distances added',
+  'સમય બાકી': 'Missing times',
+  'હજુ': 'Yet',
+  'નથી': 'not',
+  'પસંદ': 'Select',
+  'અમે': 'We',
+};
+
+const GU_CONS = {
+  'ક':'k','ખ':'kh','ગ':'g','ઘ':'gh','ઙ':'ng',
+  'ચ':'ch','છ':'chh','જ':'j','ઝ':'jh','ઞ':'ny',
+  'ટ':'t','ઠ':'th','ડ':'d','ઢ':'dh','ણ':'n',
+  'ત':'t','થ':'th','દ':'d','ધ':'dh','ન':'n',
+  'પ':'p','ફ':'ph','બ':'b','ભ':'bh','મ':'m',
+  'ય':'y','ર':'r','લ':'l','વ':'v',
+  'શ':'sh','ષ':'sh','સ':'s','હ':'h','ળ':'l','ક્ષ':'ksh','જ્ઞ':'gn'
+};
+const GU_VOWELS = {'અ':'a','આ':'aa','ઇ':'i','ઈ':'ee','ઉ':'u','ઊ':'oo',
+  'ઋ':'ri','એ':'e','ઐ':'ai','ઓ':'o','ઔ':'au','ઍ':'e','ઑ':'o'};
+const GU_SIGNS = {'ા':'a','િ':'i','ી':'ee','ુ':'u','ૂ':'oo','ૃ':'ri',
+  'ે':'e','ૈ':'ai','ો':'o','ૌ':'au','ૅ':'e','ૉ':'o'};
+const GU_DIGIT_CHARS = '૦૧૨૩૪૫૬૭૮૯';
+const EN_ENTRIES = Object.entries(EN_WORDS).sort((a,b) => b[0].length - a[0].length);
+const RAW_INPUT = new WeakMap();
+const ORIGINAL_TEXT = new WeakMap();
+const ORIGINAL_ATTR = new WeakMap();
+const EN_TO_GU_SUGGESTION = new Map();
+const isEnglish = () => S && S.settings && S.settings.lang === 'en';
+
+function romanGujarati(s) {
+  // Only touch Gujarati runs; never alter already translated English words.
+  return String(s).replace(/[\u0A80-\u0AFF]+/g, run => {
+    const a = [...run]; let out = '';
+    for (let i = 0; i < a.length; i++) {
+      let c = a[i], two = c + (a[i+1] || '');
+      if (GU_CONS[two]) { c = two; i++; }
+      if (GU_CONS[c]) {
+        out += GU_CONS[c];
+        const n = a[i+1];
+        if (n === '્') i++;
+        else if (Object.prototype.hasOwnProperty.call(GU_SIGNS,n)) { out += GU_SIGNS[n]; i++; }
+        else out += 'a';
+      } else if (GU_VOWELS[c]) out += GU_VOWELS[c];
+      else if (c === 'ં' || c === 'ઁ') out += 'n';
+      else if (c === 'ઃ') out += 'h';
+      else if (GU_DIGIT_CHARS.includes(c)) out += GU_DIGIT_CHARS.indexOf(c);
+      else if (Object.prototype.hasOwnProperty.call(GU_SIGNS,c)) out += GU_SIGNS[c];
+      else out += c;
+    }
+    // An unmarked final Gujarati consonant usually has no audible 'a'.
+    if (GU_CONS[a[a.length-1]] && out.endsWith('a')) out = out.slice(0,-1);
+    return out;
+  });
+}
+function englishText(v) {
+  let s = String(v ?? '');
+  if (!/[\u0A80-\u0AFF]/.test(s)) return s;
+  for (const [gu,en] of EN_ENTRIES) if (s.includes(gu)) s = s.split(gu).join(en);
+  s = romanGujarati(s);
+  s = s.replace(/\b(\d+) Day\b/g, (_, n) => `${n} ${n === '1' ? 'Day' : 'Days'}`)
+       .replace(/\b(\d+) Activity\b/g, (_, n) => `${n} ${n === '1' ? 'Activity' : 'Activities'}`)
+       .replace(/\b1 hours\b/g, '1 hour')
+       .replace(/\b1 minutes\b/g, '1 minute');
+  return s.replace(/\s{2,}/g, ' ').replace(/\bto\s+(?=to\b)/g,'to ');
+}
+function shownText(v) { return isEnglish() ? englishText(v) : String(v ?? ''); }
+
+// Keep the unmodified source text for anything an English editor has not changed.
+function inputSource(el) {
+  const item = RAW_INPUT.get(el);
+  if (isEnglish() && item && el.value === item.shown) return item.original;
+  if (isEnglish() && EN_TO_GU_SUGGESTION.has(el.value)) return EN_TO_GU_SUGGESTION.get(el.value);
+  return el.value;
+}
+function localizeInput(el) {
+  if (!isEnglish() || el.type === 'file' || el.type === 'date' || el.type === 'checkbox' || el.type === 'radio') return;
+  const cached = RAW_INPUT.get(el);
+  const raw = cached && el.value === cached.shown ? cached.original : el.value;
+  const value = englishText(raw);
+  if (value !== el.value) el.value = value;
+  RAW_INPUT.set(el, { original: raw, shown: value });
+}
+function localizeNode(node) {
+  if (!isEnglish() || !node) return;
+  if (node.nodeType === Node.TEXT_NODE) {
+    if (node.parentElement && /^(TEXTAREA|SCRIPT|STYLE|OPTION)$/.test(node.parentElement.tagName) && node.parentElement.tagName !== 'OPTION') return;
+    const raw = node.nodeValue;
+    if (/[\u0A80-\u0AFF]/.test(raw)) {
+      ORIGINAL_TEXT.set(node,raw);
+      node.nodeValue = englishText(raw);
+    }
+  } else if (node.nodeType === Node.ELEMENT_NODE) {
+    const el = node;
+    // Keep data attributes, IDs, option IDs, href and form control values stable.
+    for (const attr of ['title','placeholder','aria-label']) {
+      const val = el.getAttribute(attr);
+      if (val && /[\u0A80-\u0AFF]/.test(val)) {
+        let memo = ORIGINAL_ATTR.get(el) || {};
+        memo[attr] = val; ORIGINAL_ATTR.set(el,memo);
+        el.setAttribute(attr, englishText(val));
+      }
+    }
+    if (el.tagName === 'OPTION' && el.parentElement?.tagName === 'DATALIST') {
+      const raw = el.getAttribute('value') || '';
+      if (/[\u0A80-\u0AFF]/.test(raw)) {
+        const shown = englishText(raw);
+        if (!EN_TO_GU_SUGGESTION.has(shown)) EN_TO_GU_SUGGESTION.set(shown,raw);
+        el.value = shown;
+      }
+    }
+    if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) localizeInput(el);
+  }
+}
+function localizeTree(root) {
+  if (!root || !isEnglish()) return;
+  localizeNode(root);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) localizeNode(walker.currentNode);
+}
+function restoreStaticHeader() {
+  const bar = document.querySelector('.appbar'); if (!bar) return;
+  const walker = document.createTreeWalker(bar, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.nodeType === Node.TEXT_NODE && ORIGINAL_TEXT.has(node)) node.nodeValue = ORIGINAL_TEXT.get(node);
+    else if (node.nodeType === Node.ELEMENT_NODE) {
+      const obj = ORIGINAL_ATTR.get(node);
+      if (obj) for (const [k,v] of Object.entries(obj)) node.setAttribute(k,v);
+    }
+  }
+}
+function refreshLanguageBar() {
+  const sel = document.getElementById('langSelect');
+  if (!sel) return;
+  sel.value = isEnglish() ? 'en' : 'gu';
+  sel.setAttribute('aria-label',isEnglish() ? 'Select language' : 'ભાષા પસંદ કરો');
+  sel.options[0].textContent = isEnglish() ? 'Gujarati' : 'ગુજરાતી';
+  sel.options[1].textContent = 'English';
+  document.documentElement.lang = isEnglish() ? 'en' : 'gu';
+  document.documentElement.classList.toggle('english', isEnglish());
+  document.title = isEnglish() ? 'Yatra Planner – Timetable' : 'યાત્રા આયોજક – ટાઇમટેબલ';
+}
+function setLanguage(lang) {
+  if (!S || (lang !== 'en' && lang !== 'gu')) return;
+  S.settings.lang = lang;
+  saveNow();
+  closeModal(); closeMenu(); closeSuggest();
+  if (!isEnglish()) restoreStaticHeader();
+  else localizeTree(document.querySelector('.appbar'));
+  refreshLanguageBar();
+  render();
+}
+// Draw changes in popup forms, live summaries, and toasts in the selected script.
+const languageObserver = new MutationObserver(records => {
+  if (!isEnglish()) return;
+  for (const r of records) {
+    if (r.type === 'characterData') localizeNode(r.target);
+    else if (r.type === 'attributes') localizeNode(r.target);
+    else for (const n of r.addedNodes) if (n.isConnected) localizeTree(n);
+  }
+});
+
 function boot() {
   load();
+  $('#langSelect').onchange = e => setLanguage(e.target.value);
+  if (isEnglish()) localizeTree($('.appbar'));
+  refreshLanguageBar();
+  languageObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['title','placeholder','aria-label']});
   $('#tabPlan').onclick = () => setTab('plan');
   $('#tabPlaces').onclick = () => setTab('places');
   $('#undoBtn').onclick = undo;
   $('#printBtn').onclick = printNow;
+  const originalConfirm = window.confirm.bind(window);
+  window.confirm = message => originalConfirm(shownText(message));
   render(); updateUndo();
   fontsReady().then(() => { renderPrint(Y()); setSticky(); });
 }
