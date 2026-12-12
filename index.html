@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="fonts/Bhujmandir-Hari.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Bhujmandir-Hari-B.ttf" as="font" type="font/ttf" crossorigin>
-<!-- બેકઅપ ફોન્ટ: Bhujmandir Hari માં ન હોય તેવા ચિહ્નો (→ • ✓) માટે -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<!-- Non-blocking optional fallback font: app must not wait for Google Fonts. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Cpath d='M32 12c5 7 5 12 0 17-5-5-5-10 0-17z' fill='%23E8891C'/%3E%3Cpath d='M12 34h40c-2 10-10 16-20 16S14 44 12 34z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Bhujmandir Hari';src:url('fonts/Bhujmandir-Hari.ttf') format('truetype');font-weight:300 500;font-display:swap;size-adjust:116%}
@@ -645,16 +645,23 @@ const dayPlaces = d => [...new Set(d.items.map(it => (it.place || '').trim()).fi
 const MQ = matchMedia('(max-width: 820px)');
 const mobile = () => MQ.matches;
 function render() {
+  // Pausing the observer prevents duplicate localization of a full re-render.
+  languageObserver.disconnect();
   const y = Y();
   $('#tabPlan').classList.toggle('on', tab === 'plan');
   $('#tabPlaces').classList.toggle('on', tab === 'places');
   renderDatalists();
   if (isEnglish()) { localizeTree($('#dlActs')); localizeTree($('#dlPlaces')); localizeTree($('#dlCities')); }
   $('#main').innerHTML = tab === 'plan' ? planHTML(y) : placesHTML();
-  renderPrint(y);
+  // Print pages are expensive to lay out; create them only when printing.
   if (isEnglish()) localizeTree($('#main'));
-  $$('#main textarea.det').forEach(grow);
+  // Batch textarea measurement: avoid a forced page layout for each row.
+  const textareas = $$('#main textarea.det');
+  textareas.forEach(t => { t.style.height = 'auto'; });
+  const heights = textareas.map(t => t.scrollHeight + 2);
+  textareas.forEach((t, i) => { t.style.height = heights[i] + 'px'; });
   setSticky(); spy(true);
+  languageObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['title','placeholder','aria-label']});
 }
 function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 
@@ -896,7 +903,10 @@ function fitPages() {
     pg.dataset.fs = fs;
   });
 }
-const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load('700 20px "Bhujmandir Hari"', 'ક'), document.fonts.load('400 20px "Bhujmandir Hari"', 'ક')]).then(() => document.fonts.ready).catch(() => { }) : Promise.resolve());
+const fontsReady = () => (document.fonts ? Promise.race([
+  Promise.all([document.fonts.load('700 20px "Bhujmandir Hari"', 'ક'), document.fonts.load('400 20px "Bhujmandir Hari"', 'ક')]).then(() => document.fonts.ready).catch(() => { }),
+  new Promise(resolve => setTimeout(resolve, 3500))
+]) : Promise.resolve());
 
 function printNow() {
   const go = async () => {
@@ -1386,7 +1396,7 @@ document.addEventListener('input', e => {
   const t = e.target, y = Y();
   if (t.dataset.y && t.type !== 'checkbox') {
     typingCommit(() => { y[t.dataset.y] = inputSource(t); });
-    if (t.dataset.y === 'startDate') render(); else renderPrint(y);
+    if (t.dataset.y === 'startDate') render();
     if (t.dataset.y === 'title' || t.dataset.y === 'subtitle') { const o = $(`#yatraSel option[value="${y.id}"]`); if (o) o.textContent = shownText(y.title + (y.subtitle ? ' – ' + y.subtitle : '')); }
     return;
   }
@@ -1417,10 +1427,9 @@ document.addEventListener('change', e => {
   if (t.dataset.it || t.dataset.day) {
     const di = +t.dataset.d;
     if (t.dataset.it === 'km') t.value = g(y.days[di].items[+t.dataset.k].km);
-    refreshDay(di); renderPrint(y);
+    refreshDay(di);
   }
   if (t.dataset.route) { const r = S.routes.find(x => x.id === t.dataset.route); t.value = g(r.km); }
-  if (t.dataset.y) renderPrint(y);
   if (isEnglish()) localizeInput(t);
 });
 document.addEventListener('click', e => {
@@ -2049,13 +2058,18 @@ function setLanguage(lang) {
   refreshLanguageBar();
   render();
 }
-// Draw changes in popup forms, live summaries, and toasts in the selected script.
+// Localize dynamic popup/form changes, but never walk the large hidden print DOM.
 const languageObserver = new MutationObserver(records => {
   if (!isEnglish()) return;
   for (const r of records) {
-    if (r.type === 'characterData') localizeNode(r.target);
-    else if (r.type === 'attributes') localizeNode(r.target);
-    else for (const n of r.addedNodes) if (n.isConnected) localizeTree(n);
+    const parent = r.target.nodeType === Node.ELEMENT_NODE ? r.target : r.target.parentElement;
+    if (parent?.closest?.('#printRoot')) continue;
+    if (r.type === 'attributes') localizeNode(r.target);
+    else for (const n of r.addedNodes) {
+      if (!n.isConnected) continue;
+      const host = n.nodeType === Node.ELEMENT_NODE ? n : n.parentElement;
+      if (!host?.closest?.('#printRoot')) localizeTree(n);
+    }
   }
 });
 
@@ -2064,7 +2078,7 @@ function boot() {
   $('#langSelect').onchange = e => setLanguage(e.target.value);
   if (isEnglish()) localizeTree($('.appbar'));
   refreshLanguageBar();
-  languageObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['title','placeholder','aria-label']});
+  languageObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['title','placeholder','aria-label']});
   $('#tabPlan').onclick = () => setTab('plan');
   $('#tabPlaces').onclick = () => setTab('places');
   $('#undoBtn').onclick = undo;
@@ -2072,7 +2086,7 @@ function boot() {
   const originalConfirm = window.confirm.bind(window);
   window.confirm = message => originalConfirm(shownText(message));
   render(); updateUndo();
-  fontsReady().then(() => { renderPrint(Y()); setSticky(); });
+  // Startup is ready after render(); no hidden PDF pagination on load.
 }
 boot();
 
